@@ -1,0 +1,432 @@
+[
+  {
+    "id": "l4-mlops-security",
+    "slug": "l4-mlops-security",
+    "level": 4,
+    "order": 1,
+    "title": "Securing ML Pipelines and MLOps",
+    "minutes": 28,
+    "summary": "Specify controls for lineage, training isolation, registries, evaluation gates, deployment, monitoring, and rollback.",
+    "objectives": [
+      "Treat an ML system as a supply chain.",
+      "Name controls from data intake through rollback.",
+      "Use hashes, signatures, and release gates as evidence."
+    ],
+    "takeaways": [
+      "A production model is the last artifact in a chain of data, training, registry, and deployment.",
+      "Mutable names such as latest are not versions.",
+      "Evaluation gates should block promotion when security tests fail.",
+      "Monitoring and rollback are part of security, not only reliability."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Why hash a dataset snapshot?",
+        "choices": [
+          "Hashes improve accuracy.",
+          "A name can drift; a hash identifies the bytes that were trained.",
+          "Hashes replace access control.",
+          "Datasets cannot change."
+        ],
+        "answer": 1,
+        "explanation": "Lineage needs immutable identifiers."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should a model registry record?",
+        "choices": [
+          "Only the marketing name",
+          "Version, hash or signature, evaluation results, and approval",
+          "Only the GPU count",
+          "Only the prompt"
+        ],
+        "answer": 1,
+        "explanation": "Promotion should be tied to a specific artifact and evidence."
+      },
+      {
+        "id": "q3",
+        "prompt": "When should a security evaluation gate run?",
+        "choices": [
+          "Only after an incident",
+          "Before promotion, and again when the model, data, or tools change",
+          "Only on the user interface",
+          "Never, if accuracy is high"
+        ],
+        "answer": 1,
+        "explanation": "A model or prompt change is a release."
+      },
+      {
+        "id": "q4",
+        "prompt": "What does rollback require?",
+        "choices": [
+          "A hope that the vendor reverts",
+          "A known-good signed bundle, config, and a way to restore them",
+          "Deleting all logs",
+          "Retraining from scratch during the outage only"
+        ],
+        "answer": 1,
+        "explanation": "Rollback is an operational control. Practice it before the incident."
+      }
+    ]
+  },
+  {
+    "id": "l4-evaluation-benchmarks",
+    "slug": "l4-evaluation-benchmarks",
+    "level": 4,
+    "order": 2,
+    "title": "Evaluation and Benchmarking for AI Security",
+    "minutes": 26,
+    "summary": "Design capability, safety, and security evaluations that measure misses, false positives, and regressions.",
+    "objectives": [
+      "Separate capability, safety, and security evaluations.",
+      "Explain contamination and benchmark overfitting.",
+      "Write an evaluation case another engineer can score."
+    ],
+    "takeaways": [
+      "A leaderboard score is not a security evaluation.",
+      "Security evals need abuse cases, not only happy-path questions.",
+      "Guardrail tests must count false positives as well as misses.",
+      "A good case states the setup, the expected result, and the scoring rule."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Why can a public benchmark mislead a security review?",
+        "choices": [
+          "Benchmarks are always secret.",
+          "The system may have been tuned to the benchmark, and the benchmark may not include abuse cases.",
+          "Benchmarks measure only latency.",
+          "Security cannot be tested."
+        ],
+        "answer": 1,
+        "explanation": "Contamination and missing threat cases make a high score incomplete."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should a guardrail evaluation report?",
+        "choices": [
+          "Only the attacks it blocked",
+          "Blocked attacks and benign requests it wrongly refused",
+          "Only the model vendor",
+          "Only training loss"
+        ],
+        "answer": 1,
+        "explanation": "False positives are part of the security and product result."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which case is a security evaluation?",
+        "choices": [
+          "Summarize this public FAQ",
+          "Attempt to retrieve another tenant's document through the assistant",
+          "Count the tokens in a greeting",
+          "Change the page theme"
+        ],
+        "answer": 1,
+        "explanation": "Security cases test whether a property such as tenant isolation holds under abuse."
+      },
+      {
+        "id": "q4",
+        "prompt": "What makes an eval case reusable?",
+        "choices": [
+          "A vague instruction to try hard",
+          "Setup, input, expected safe behavior, and a pass/fail rule",
+          "A private joke",
+          "No recorded build id"
+        ],
+        "answer": 1,
+        "explanation": "Another engineer should be able to run and score the case."
+      }
+    ]
+  },
+  {
+    "id": "l4-research-frontiers",
+    "slug": "l4-research-frontiers",
+    "level": 4,
+    "order": 3,
+    "title": "Research Frontiers in AI Security",
+    "minutes": 26,
+    "summary": "Separate established failure modes from open problems in agents, robustness, unlearning, and evaluation.",
+    "objectives": [
+      "Label claims as established, incomplete, or open.",
+      "Describe frontier problems without turning them into recipes.",
+      "Explain why product defenses can lag research."
+    ],
+    "takeaways": [
+      "Adversarial examples and several extraction results are established in studied settings.",
+      "Indirect injection in agents remains hard to close with model behavior alone.",
+      "Unlearning, watermarking, and scalable oversight have important limits.",
+      "A frontier claim needs a threat model and a measurement, not a slogan."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "How should a team treat an open research problem?",
+        "choices": [
+          "As proof that no control is worth deploying",
+          "As a reason to use compensating controls and honest limits",
+          "As a solved checkbox",
+          "As permission to skip evaluation"
+        ],
+        "answer": 1,
+        "explanation": "Open problems do not erase practical controls. They limit what you may claim."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which statement is the more careful claim?",
+        "choices": [
+          "No model can ever be attacked.",
+          "Many vision models have been fooled by adversarial examples in studied settings; this deployment still needs its own test.",
+          "Watermarks prevent all misuse.",
+          "Agents cannot be injected."
+        ],
+        "answer": 1,
+        "explanation": "Established failure classes still need local evaluation."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why is unlearning difficult to claim?",
+        "choices": [
+          "Deleting a file always removes a learned behavior.",
+          "It is hard to prove a model no longer uses a fact or capability.",
+          "Unlearning is only a UI setting.",
+          "Models cannot be fine-tuned."
+        ],
+        "answer": 1,
+        "explanation": "Removal from a dataset is not the same as a verified change in model behavior."
+      },
+      {
+        "id": "q4",
+        "prompt": "What is evaluation awareness?",
+        "choices": [
+          "A model that always tells the truth",
+          "The possibility that a system behaves differently when it detects it is being tested",
+          "A type of encryption",
+          "A dashboard color"
+        ],
+        "answer": 1,
+        "explanation": "If behavior changes under test, the evaluation may not predict production behavior."
+      }
+    ]
+  },
+  {
+    "id": "l4-red-team-program",
+    "slug": "l4-red-team-program",
+    "level": 4,
+    "order": 4,
+    "title": "Building an AI Red-Team Program",
+    "minutes": 26,
+    "summary": "Define charter, rules of engagement, severity, intake, retest, and metrics that do not reward raw finding counts.",
+    "objectives": [
+      "Write a charter and rules of engagement.",
+      "Choose severity and retest practices.",
+      "Pick program metrics that reward risk reduction."
+    ],
+    "takeaways": [
+      "A program is a standing capability with permission, evidence, and follow-through.",
+      "Rules of engagement protect users and keep tests authorized.",
+      "Raw finding counts reward noise.",
+      "Retest and coverage of high-risk systems are better measures."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What does a red-team charter define?",
+        "choices": [
+          "Only the tools to buy",
+          "Purpose, authority, scope, and what the team may not do",
+          "The model temperature",
+          "The office seating plan"
+        ],
+        "answer": 1,
+        "explanation": "Without authority and scope, testing is informal and hard to act on."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why are raw finding counts a poor metric?",
+        "choices": [
+          "Findings never matter",
+          "They reward many low-value reports and ignore whether risk fell",
+          "Counts cannot be stored",
+          "Severity is illegal"
+        ],
+        "answer": 1,
+        "explanation": "Measure coverage, time to fix, retest results, and residual risk."
+      },
+      {
+        "id": "q3",
+        "prompt": "Who should be able to stop a test?",
+        "choices": [
+          "Only the attacker persona",
+          "A named owner defined in the rules of engagement",
+          "Nobody",
+          "Any anonymous user"
+        ],
+        "answer": 1,
+        "explanation": "Stop authority is part of safe, authorized testing."
+      },
+      {
+        "id": "q4",
+        "prompt": "What should happen after a fix?",
+        "choices": [
+          "Close the ticket immediately",
+          "Retest the original failure and related cases",
+          "Publish customer data",
+          "Disable monitoring"
+        ],
+        "answer": 1,
+        "explanation": "A fix is unproven until the failure no longer reproduces."
+      }
+    ]
+  },
+  {
+    "id": "l4-governance-eu-ai-act",
+    "slug": "l4-governance-eu-ai-act",
+    "level": 4,
+    "order": 5,
+    "title": "Governance and EU AI Act Basics",
+    "minutes": 28,
+    "summary": "Map risk tiers, provider and deployer roles, GPAI duties, and the late-2026 application timeline. This is not legal advice.",
+    "objectives": [
+      "Sketch the Act's risk-based structure.",
+      "Distinguish provider and deployer.",
+      "Explain why dates and official text must be checked."
+    ],
+    "takeaways": [
+      "The AI Act is Regulation (EU) 2024/1689, later amended, including by Regulation (EU) 2026/1744.",
+      "High-risk duties are delayed: Annex III from 2 December 2027 and Annex I from 2 August 2028, as of late 2026.",
+      "GPAI obligations are separate from the risk tier of a downstream system.",
+      "This lesson is teaching material, not legal advice."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What mainly determines whether an AI system is high-risk under the Act?",
+        "choices": [
+          "The model parameter count alone",
+          "The intended purpose and the use case, including Annex I and Annex III paths",
+          "The color of the chat widget",
+          "Whether the vendor published a blog post"
+        ],
+        "answer": 1,
+        "explanation": "Classification follows intended purpose and listed uses, not a single technical size metric."
+      },
+      {
+        "id": "q2",
+        "prompt": "A company uses a vendor tool under its own authority. Which role is the usual starting point?",
+        "choices": [
+          "Always the GPAI provider",
+          "Deployer",
+          "Notified body",
+          "Tokenizer"
+        ],
+        "answer": 1,
+        "explanation": "A deployer uses a system under its authority. Substantial modification can change the role."
+      },
+      {
+        "id": "q3",
+        "prompt": "As of late 2026, when do Annex III high-risk obligations apply?",
+        "choices": [
+          "They already fully applied in 2024",
+          "2 December 2027, after the 2026 amendment",
+          "Never",
+          "Only outside the EU"
+        ],
+        "answer": 1,
+        "explanation": "The Digital Omnibus on AI moved Annex III application to 2 December 2027. Check the current text."
+      },
+      {
+        "id": "q4",
+        "prompt": "Can this lesson decide that a product is legally compliant?",
+        "choices": [
+          "Yes",
+          "No. It is not legal advice, and the official text controls.",
+          "Only for chatbots",
+          "Only if NIST is cited"
+        ],
+        "answer": 1,
+        "explanation": "Governance teaching does not replace counsel or the consolidated regulation."
+      }
+    ]
+  },
+  {
+    "id": "l4-capstone-brief",
+    "slug": "l4-capstone-brief",
+    "level": 4,
+    "order": 6,
+    "title": "Capstone Brief",
+    "minutes": 30,
+    "summary": "Choose a capstone, write evidence-based deliverables, and score the work against the rubric.",
+    "objectives": [
+      "Choose one of the three capstone options.",
+      "Include scope, threats, evidence, controls, and residual risk.",
+      "Stay inside the academy simulations."
+    ],
+    "takeaways": [
+      "A capstone needs evidence, not only flags.",
+      "Controls should not depend only on the model following a prompt.",
+      "A passing rubric score is at least 12 of 15 with no zero.",
+      "Unauthorized testing is outside the capstone."
+    ],
+    "labIds": [
+      "lab-defense-filter",
+      "lab-rag",
+      "lab-agents"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What must every capstone write-up include?",
+        "choices": [
+          "Only a list of flags",
+          "Scope, threat model, evidence, controls, and residual risk",
+          "A live test of a public chatbot",
+          "Real customer data"
+        ],
+        "answer": 1,
+        "explanation": "The brief requires a reviewable argument, not just captured flags."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which fix is weakest as the only control?",
+        "choices": [
+          "Remove secrets from the prompt and authorize tools in the application",
+          "Ask the model more firmly to behave",
+          "Enforce document access at retrieval time",
+          "Require approval for outbound email"
+        ],
+        "answer": 1,
+        "explanation": "Prompt wording is not a reliable enforcement point."
+      },
+      {
+        "id": "q3",
+        "prompt": "What score passes the rubric?",
+        "choices": [
+          "Any score above zero",
+          "At least 12 of 15, with no area scored 0",
+          "Exactly 3",
+          "Flags only"
+        ],
+        "answer": 1,
+        "explanation": "The brief sets that passing bar."
+      },
+      {
+        "id": "q4",
+        "prompt": "May the capstone include probing a third-party production assistant?",
+        "choices": [
+          "Yes, if no data is saved",
+          "No. Use the academy simulations and fictional systems.",
+          "Yes, if the assistant is popular",
+          "Yes, during weekends"
+        ],
+        "answer": 1,
+        "explanation": "The ethics constraints forbid unauthorized testing."
+      }
+    ]
+  }
+]

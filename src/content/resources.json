@@ -1,0 +1,98 @@
+[
+  {
+    "id": "standards",
+    "title": "Standards and frameworks",
+    "items": [
+      {
+        "title": "NIST AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "kind": "standard",
+        "note": "Official NIST page for the AI RMF and later draft updates."
+      },
+      {
+        "title": "NIST AI RMF resources",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/",
+        "kind": "standard",
+        "note": "Playbook and related AI RMF materials."
+      },
+      {
+        "title": "ISO/IEC 42001:2023",
+        "url": "https://www.iso.org/standard/81230.html",
+        "kind": "standard",
+        "note": "AI management system requirements."
+      },
+      {
+        "title": "MITRE ATLAS",
+        "url": "https://atlas.mitre.org/",
+        "kind": "standard",
+        "note": "Tactics, techniques, and case studies involving AI systems."
+      },
+      {
+        "title": "EU AI Act regulatory framework",
+        "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+        "kind": "guide",
+        "note": "European Commission overview. Not a substitute for the official legal text."
+      },
+      {
+        "title": "EUR-Lex AI Act summary",
+        "url": "https://eur-lex.europa.eu/EN/legal-content/summary/rules-for-trustworthy-artificial-intelligence-in-the-eu.html",
+        "kind": "standard",
+        "note": "Official summary of Regulation (EU) 2024/1689 and later application dates."
+      }
+    ]
+  },
+  {
+    "id": "owasp",
+    "title": "OWASP and application security",
+    "items": [
+      {
+        "title": "OWASP Top 10 for LLM Applications",
+        "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+        "kind": "guide",
+        "note": "Project home for the LLM Top 10."
+      },
+      {
+        "title": "OWASP GenAI LLM Top 10 2026",
+        "url": "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
+        "kind": "guide",
+        "note": "The August 2026 release of the LLM Top 10."
+      },
+      {
+        "title": "OWASP GenAI Security Project",
+        "url": "https://genai.owasp.org/",
+        "kind": "guide",
+        "note": "Guides and related GenAI security material."
+      },
+      {
+        "title": "NIST Computer Security Resource Center",
+        "url": "https://csrc.nist.gov/",
+        "kind": "standard",
+        "note": "Broader NIST security publications that still apply around AI systems."
+      }
+    ]
+  },
+  {
+    "id": "papers",
+    "title": "Foundational papers",
+    "items": [
+      {
+        "title": "Explaining and Harnessing Adversarial Examples",
+        "url": "https://arxiv.org/abs/1412.6572",
+        "kind": "paper",
+        "note": "Goodfellow, Shlens, and Szegedy. Introduces FGSM."
+      },
+      {
+        "title": "Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.06083",
+        "kind": "paper",
+        "note": "Vaswani et al. The transformer architecture."
+      },
+      {
+        "title": "Extracting Training Data from Large Language Models",
+        "url": "https://arxiv.org/abs/2012.07805",
+        "kind": "paper",
+        "note": "Carlini et al. Training-data extraction from language models."
+      }
+    ]
+  }
+]

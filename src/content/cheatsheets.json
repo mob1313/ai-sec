@@ -1,0 +1,38 @@
+[
+  {
+    "id": "owasp-llm",
+    "title": "OWASP LLM Top 10",
+    "summary": "A one-page review of the 2026 list, with the 2025 numbers still used in many design notes.",
+    "body": "## Use the 2026 names, and write the year\n\n| 2026 ID | Risk | 2025 ID | Defensive idea |\n| --- | --- | --- | --- |\n| LLM01 | Prompt injection | LLM01 | Treat all context text as untrusted; authorize actions in the app |\n| LLM02 | Sensitive information disclosure | LLM02 | Minimize data; enforce access before retrieval |\n| LLM03 | Excessive agency | LLM06 | Least privilege, allowlists, approval |\n| LLM04 | Supply chain | LLM03 | Pin, hash, and review models and packages |\n| LLM05 | Data and model poisoning | LLM04 | Control who can change data; evaluate targeted slices |\n| LLM06 | Unbounded consumption | LLM10 | Quotas, timeouts, and cost alerts |\n| LLM07 | Misinformation | LLM09 | Verify citations, packages, and commands |\n| LLM08 | Hidden context exposure | LLM07 | Do not store secrets in hidden context |\n| LLM09 | Vector and embedding weaknesses | LLM08 | Tenant filters at retrieval time |\n| LLM10 | Improper output handling | LLM05 | Encode, parameterize, sandbox; never eval output |\n\n:::note\nIn 2023, LLM02 was insecure output handling. In 2025, LLM05 was improper output handling. Always write the year.\n:::"
+  },
+  {
+    "id": "prompt-injection-defense",
+    "title": "Prompt injection defense",
+    "summary": "Controls that still help when the model follows a hostile instruction.",
+    "body": "## Assume the model can be steered\n\n- Do not put secrets in the system prompt.\n- Label user text, retrieved text, and tool results as untrusted.\n- Authorize every tool call in application code.\n- Allowlist tools, paths, and destinations.\n- Require human approval for high-impact actions, and show the arguments.\n- Encode model output before a browser or shell sees it.\n- Log the decision, not just the final sentence.\n\n:::warning\nA stronger system prompt is not a complete defense.\n:::"
+  },
+  {
+    "id": "rag-agent-review",
+    "title": "RAG and agent review",
+    "summary": "Questions to ask before a retrieval assistant or tool-using agent ships.",
+    "body": "## Retrieval\n\n- Are document ACLs enforced at query time?\n- Can an untrusted upload enter the index?\n- Are citations checked against retrieved sources?\n- Are tenants isolated in the index, cache, and logs?\n\n## Agents\n\n- Which identity does each tool use?\n- What is the blast radius of that token?\n- Can tool results instruct the next call?\n- Is there a stop path and an audit record?\n\n```diagram\nUntrusted content -> retrieval or tool result -> model -> proposed action -> application authorization\n```"
+  },
+  {
+    "id": "adversarial-ml",
+    "title": "Adversarial ML review",
+    "summary": "A compact reminder of evasion, extraction, poisoning, and backdoors.",
+    "body": "## Name the threat model\n\n- Attacker knowledge: white-box, black-box, or query-only?\n- Budget: L-infinity, L2, or L0, and the radius?\n- Goal: untargeted error, targeted class, or policy bypass?\n\n## FGSM reminder\n\n```\nx_adv = clip(x + epsilon * sign(grad_x J(theta, x, y)))\n```\n\nPGD repeats smaller steps and projects back into the ball.\n\n## Other model attacks\n\n- Extraction: query access can clone behavior.\n- Poisoning: data integrity changes later decisions.\n- Backdoors: clean accuracy can hide a trigger.\n\n:::note\nA robustness claim without a norm, radius, and test procedure is incomplete.\n:::"
+  },
+  {
+    "id": "red-team-report",
+    "title": "Red-team report checklist",
+    "summary": "What a useful AI red-team report contains.",
+    "body": "## Before testing\n\n- Written authorization and scope\n- Rules of engagement and stop authority\n- Data-handling rules\n\n## Each finding\n\n- Asset and security property\n- Preconditions and steps\n- Evidence\n- Impact and severity\n- Suggested control\n- Retest result\n\n## Program metrics\n\nPrefer coverage of high-risk systems, time to fix, and retest pass rate over raw finding counts."
+  },
+  {
+    "id": "secure-mlops",
+    "title": "Secure MLOps checklist",
+    "summary": "Release controls from data intake to rollback.",
+    "body": "## Before training\n\n- Dataset owner, classification, and hash\n- Restricted write access to labels and corpora\n\n## Before promotion\n\n- Model hash or signature\n- Capability, safety, and security eval results\n- Known tool and prompt versions\n\n## After deployment\n\n- Monitor abuse, drift, and authorization failures\n- Keep a rollback bundle\n- Re-evaluate when the vendor model id changes\n\n```diagram\nHashed data -> isolated training -> signed registry -> eval gate -> deploy -> monitor -> rollback\n```"
+  }
+]

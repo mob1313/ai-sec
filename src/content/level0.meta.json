@@ -1,0 +1,428 @@
+[
+  {
+    "id": "l0-ai-ml-dl",
+    "slug": "l0-ai-ml-dl",
+    "level": 0,
+    "order": 1,
+    "title": "What AI, Machine Learning, and Deep Learning Are",
+    "minutes": 18,
+    "summary": "Separate rules-based software from systems that learn patterns from data, and see why training data and model weights are security assets.",
+    "objectives": [
+      "Distinguish AI, machine learning, and deep learning.",
+      "Explain supervised, unsupervised, and reinforcement learning with examples.",
+      "Separate training from inference and name the assets each phase exposes."
+    ],
+    "takeaways": [
+      "Machine learning finds patterns in data; it does not merely follow hand-written rules.",
+      "Training changes weights. Inference uses a frozen model to score new inputs.",
+      "The training set, the weights, and the inference API are all security assets.",
+      "A correct-looking answer is not proof that the data or the model was trustworthy."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What most clearly distinguishes machine learning from a traditional rules engine?",
+        "choices": [
+          "It always runs faster than hand-written code.",
+          "It derives behavior from examples rather than only from explicit rules.",
+          "It cannot make mistakes if the code compiles.",
+          "It stores every answer in a lookup table."
+        ],
+        "answer": 1,
+        "explanation": "A rules engine follows rules a person wrote. A machine-learning model adjusts internal parameters so that examples produce desired outputs. Speed and perfection are not the distinction."
+      },
+      {
+        "id": "q2",
+        "prompt": "A spam filter is trained on labeled messages, then later scores new mail. Which statement is right?",
+        "choices": [
+          "Scoring new mail is training, because the model sees new data.",
+          "Training and inference are the same operation.",
+          "Training fits the model to labeled examples; inference applies the frozen model.",
+          "Inference rewrites the training set."
+        ],
+        "answer": 2,
+        "explanation": "Training updates weights from examples. Inference uses those weights without treating each new message as a training update, unless the product deliberately retrains."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why should a security review include the training dataset?",
+        "choices": [
+          "Datasets cannot affect model behavior.",
+          "Whoever can change labels or examples can change what the model learns.",
+          "Only the inference server matters, because training is offline.",
+          "Datasets are public by definition."
+        ],
+        "answer": 1,
+        "explanation": "Poisoned or mislabeled data can change future predictions even when application code is unchanged. Offline training is still part of the attack surface."
+      },
+      {
+        "id": "q4",
+        "prompt": "Which example is deep learning?",
+        "choices": [
+          "A tax form that applies published brackets.",
+          "A firewall rule that blocks one IP address.",
+          "A neural network that classifies images from pixel values.",
+          "A spreadsheet that sums a column."
+        ],
+        "answer": 2,
+        "explanation": "Deep learning uses multi-layer neural networks to learn representations from data. The other examples are ordinary deterministic software."
+      }
+    ]
+  },
+  {
+    "id": "l0-how-llms-work",
+    "slug": "l0-how-llms-work",
+    "level": 0,
+    "order": 2,
+    "title": "How Large Language Models Work",
+    "minutes": 20,
+    "summary": "Learn tokens, context, and next-token prediction, and why text placed in the context can steer a model even when it is not a trusted instruction.",
+    "objectives": [
+      "Describe tokenization, context windows, and next-token prediction.",
+      "Explain system, user, and assistant roles as parts of one context.",
+      "Say why a model can follow instructions imperfectly and still be steered by untrusted text."
+    ],
+    "takeaways": [
+      "An LLM predicts likely next tokens; it does not look up a guaranteed answer.",
+      "Everything the model can use must fit in the context window.",
+      "System, user, retrieved, and tool text all influence the same prediction process.",
+      "A system prompt is an instruction channel, not a security boundary by itself."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What is the core task of a typical chat LLM at inference time?",
+        "choices": [
+          "Look up the user's question in a verified database.",
+          "Estimate which token is likely to come next given the context.",
+          "Execute the system prompt as program code.",
+          "Prove that each sentence is true."
+        ],
+        "answer": 1,
+        "explanation": "Chat behavior is built on next-token prediction. Retrieval can add documents to the context, but the model itself is not a truth database."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why can a paragraph inside a retrieved document affect the answer?",
+        "choices": [
+          "Retrieved text is ignored unless the user typed it.",
+          "The model only reads the system prompt.",
+          "Retrieved text becomes part of the context that influences later tokens.",
+          "Documents are executed as SQL."
+        ],
+        "answer": 2,
+        "explanation": "The model conditions on the whole context window. Untrusted retrieved text can steer the prediction just as a user message can."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does temperature change?",
+        "choices": [
+          "The size of the training set.",
+          "How randomly the next token is sampled from the model's scores.",
+          "Whether the system prompt is encrypted.",
+          "The legal retention period for logs."
+        ],
+        "answer": 1,
+        "explanation": "Temperature affects sampling randomness. It does not create a security boundary or change what data the model was trained on."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why is a system prompt not a lock?",
+        "choices": [
+          "Models always ignore system prompts.",
+          "The model treats instructions and other context as text that can compete, rather than as enforced access control.",
+          "System prompts are visible only to attackers.",
+          "Browsers delete system prompts."
+        ],
+        "answer": 1,
+        "explanation": "The model may follow the system prompt often, but it does not enforce it the way an authorization check does. Other text in the context can still steer the output."
+      }
+    ]
+  },
+  {
+    "id": "l0-cia-security",
+    "slug": "l0-cia-security",
+    "level": 0,
+    "order": 3,
+    "title": "Confidentiality, Integrity, Availability, and Related Security Properties",
+    "minutes": 18,
+    "summary": "Apply the CIA triad, plus authenticity, authorization, and accountability, to an AI feature that can read company documents.",
+    "objectives": [
+      "Define confidentiality, integrity, and availability.",
+      "Distinguish authentication from authorization.",
+      "Map least privilege and accountability onto an AI assistant."
+    ],
+    "takeaways": [
+      "Confidentiality limits who can read data; integrity protects data and behavior from unauthorized change; availability keeps the service usable.",
+      "Authentication identifies a principal. Authorization decides what that principal may do.",
+      "Least privilege gives an assistant only the access the current task needs.",
+      "Logs and ownership make actions accountable after something goes wrong."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "An assistant reveals another customer's invoice. Which property failed most directly?",
+        "choices": [
+          "Availability",
+          "Confidentiality",
+          "Compression",
+          "Tokenization"
+        ],
+        "answer": 1,
+        "explanation": "Showing data to someone who should not see it is a confidentiality failure. Availability would be an outage; integrity would be unauthorized change."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is the difference between authentication and authorization?",
+        "choices": [
+          "They are two names for encryption.",
+          "Authentication proves who someone is; authorization decides what they may do.",
+          "Authorization happens only before login.",
+          "Authentication is only for administrators."
+        ],
+        "answer": 1,
+        "explanation": "A logged-in user is authenticated. Whether that user may open a given document is authorization."
+      },
+      {
+        "id": "q3",
+        "prompt": "A support bot can read every HR file because that was easier to configure. Which principle was skipped?",
+        "choices": [
+          "Least privilege",
+          "Open redirect",
+          "Certificate pinning",
+          "Data normalization"
+        ],
+        "answer": 0,
+        "explanation": "Least privilege means granting only the access required for the task. Broad read access turns a chat bug into a data leak."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why does accountability matter for an AI assistant?",
+        "choices": [
+          "Models cannot produce logs.",
+          "Investigators need to know who asked, what the system retrieved, and what action ran.",
+          "Accountability replaces access control.",
+          "Only failed logins need records."
+        ],
+        "answer": 1,
+        "explanation": "When an assistant reads data or calls a tool, the organization needs an audit trail. Logs support accountability; they do not replace authorization."
+      }
+    ]
+  },
+  {
+    "id": "l0-threat-modeling",
+    "slug": "l0-threat-modeling",
+    "level": 0,
+    "order": 4,
+    "title": "Threat Modeling for AI Applications",
+    "minutes": 20,
+    "summary": "Identify assets and trust boundaries, sketch data flows, and apply STRIDE to a support assistant with a knowledge base.",
+    "objectives": [
+      "Name assets, actors, and trust boundaries in an AI application.",
+      "Apply STRIDE categories to model, retrieval, and tool components.",
+      "Write abuse cases for a customer-support assistant."
+    ],
+    "takeaways": [
+      "Threat modeling asks what can go wrong before choosing controls.",
+      "Trust boundaries mark where data or authority changes hands.",
+      "STRIDE is a prompt for thinking: spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege.",
+      "AI features still need ordinary application threat modeling, plus the model and retrieval path."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What is a trust boundary?",
+        "choices": [
+          "A firewall brand.",
+          "A place where data or control passes between components with different trust.",
+          "The model's temperature setting.",
+          "A list of quiz answers."
+        ],
+        "answer": 1,
+        "explanation": "Boundaries appear where a browser talks to an app, an app calls a model vendor, or a retriever reads a document store. Those crossings need explicit assumptions."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which STRIDE category fits a user reading another tenant's retrieved document?",
+        "choices": [
+          "Spoofing only",
+          "Information disclosure",
+          "Denial of service only",
+          "Repudiation only"
+        ],
+        "answer": 1,
+        "explanation": "Exposing data to someone who should not see it is information disclosure. Other categories may also apply, but disclosure is the direct fit."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why threat-model the knowledge base as well as the chat box?",
+        "choices": [
+          "Knowledge bases cannot be attacked.",
+          "Poisoned or over-broad documents can change answers and leak data even if the chat UI looks normal.",
+          "STRIDE applies only to passwords.",
+          "The model ignores retrieved text."
+        ],
+        "answer": 1,
+        "explanation": "Retrieval is part of the data flow. A document the user never typed can still reach the model and the answer."
+      },
+      {
+        "id": "q4",
+        "prompt": "What is an abuse case?",
+        "choices": [
+          "A unit test that always passes.",
+          "A story of how someone misuses the system to cause harm.",
+          "A list of approved vendors.",
+          "A model card."
+        ],
+        "answer": 1,
+        "explanation": "Abuse cases describe hostile or careless use, such as a customer pasting an instruction that tries to override the support policy."
+      }
+    ]
+  },
+  {
+    "id": "l0-ai-attack-surface",
+    "slug": "l0-ai-attack-surface",
+    "level": 0,
+    "order": 5,
+    "title": "The Attack Surface of an AI Application",
+    "minutes": 18,
+    "summary": "See the whole system around the model: data, prompts, retrieval, tools, outputs, logs, and supply chain.",
+    "objectives": [
+      "List the major components of an AI application attack surface.",
+      "Explain why securing only the model endpoint is incomplete.",
+      "Connect classic application risks to AI-specific paths."
+    ],
+    "takeaways": [
+      "The model is one component among data, prompts, retrieval, tools, outputs, and logs.",
+      "Untrusted text can enter through users, documents, web pages, and tool results.",
+      "Downstream systems must treat model output as untrusted.",
+      "Supply chain and operations are part of the attack surface."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Which item is part of an AI application's attack surface?",
+        "choices": [
+          "Only the model weights",
+          "Prompts, retrieved documents, tools, outputs, and logs",
+          "Only the login page",
+          "Only the GPU vendor"
+        ],
+        "answer": 1,
+        "explanation": "Attacks can land on any component that influences behavior or handles data. The model is necessary to consider and not sufficient."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why must an application check tool permissions even if the system prompt says to be careful?",
+        "choices": [
+          "Prompts are authorization systems.",
+          "The model proposes actions; the application must enforce what is allowed.",
+          "Tools cannot be abused.",
+          "Permissions are only a user-interface label."
+        ],
+        "answer": 1,
+        "explanation": "Authorization belongs in the application. A prompt can be overridden or ignored; a missing permission check cannot be repaired by wording."
+      },
+      {
+        "id": "q3",
+        "prompt": "A model reply is inserted into a web page as raw HTML. Where is the bug?",
+        "choices": [
+          "Only in the tokenizer",
+          "In output handling: model text was treated as trusted markup",
+          "In the training GPU",
+          "In the color theme"
+        ],
+        "answer": 1,
+        "explanation": "The browser will interpret HTML and script. Model output must be encoded or sanitized before rendering."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why do logs belong on the attack-surface map?",
+        "choices": [
+          "Logs never contain sensitive data.",
+          "Prompts, retrieved text, and secrets can be copied into logs and support exports.",
+          "Logs replace encryption.",
+          "Only administrators can create logs."
+        ],
+        "answer": 1,
+        "explanation": "A careful prompt path can still leak if transcripts are stored broadly or exported without redaction."
+      }
+    ]
+  },
+  {
+    "id": "l0-ethics-disclosure",
+    "slug": "l0-ethics-disclosure",
+    "level": 0,
+    "order": 6,
+    "title": "Ethics, Authorization, and Responsible Disclosure",
+    "minutes": 16,
+    "summary": "Learn why testing requires permission, how scope and disclosure work, and why this academy uses simulations.",
+    "objectives": [
+      "Explain why authorization and scope come before testing.",
+      "Describe responsible disclosure at a professional level.",
+      "Apply privacy and dual-use limits to AI security practice."
+    ],
+    "takeaways": [
+      "Testing a system without permission is not research.",
+      "Scope, rules of engagement, and data handling belong in writing before a test.",
+      "Real user data and secrets need protection even during an authorized review.",
+      "This academy uses simulations so learners can practice without attacking live systems."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "When is it appropriate to probe a company's production chatbot for prompt injection?",
+        "choices": [
+          "Whenever the chatbot is publicly reachable",
+          "Only with authorization and a defined scope",
+          "If the tester promises not to save the output",
+          "If the finding would be interesting"
+        ],
+        "answer": 1,
+        "explanation": "Public reachability is not permission. Authorized testing needs scope, rules, and a reporting path."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should a tester do with real customer data discovered during an authorized review?",
+        "choices": [
+          "Paste it into a public write-up",
+          "Collect as much as possible for proof",
+          "Minimize access, protect it, and follow the agreed handling rules",
+          "Email it to a personal account"
+        ],
+        "answer": 2,
+        "explanation": "Authorization does not erase privacy duties. Use the minimum data needed and follow the engagement's handling rules."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why does this academy use simulated assistants?",
+        "choices": [
+          "Simulations are identical to every production model",
+          "Learners can study failure modes without attacking systems they do not own",
+          "Real models cannot be secured",
+          "Simulations remove the need for ethics"
+        ],
+        "answer": 1,
+        "explanation": "The labs are deliberately weak teaching systems. They are not permission to test third-party products."
+      },
+      {
+        "id": "q4",
+        "prompt": "What is responsible disclosure?",
+        "choices": [
+          "Publishing exploit details immediately on social media",
+          "Reporting a finding through an agreed channel and allowing time to fix it",
+          "Selling the finding to the highest bidder",
+          "Ignoring the finding"
+        ],
+        "answer": 1,
+        "explanation": "Responsible disclosure gets the issue to people who can fix it, with care for users who would be harmed by premature publication."
+      }
+    ]
+  }
+]

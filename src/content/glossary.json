@@ -1,0 +1,571 @@
+[
+  {
+    "term": "Token",
+    "definition": "A token is a chunk of text produced by a tokenizer. Models read and predict tokens, not raw characters. Rare strings may split into many tokens.",
+    "related": [
+      "Context window",
+      "Embedding"
+    ]
+  },
+  {
+    "term": "Embedding",
+    "definition": "An embedding is a numeric vector that represents a token, sentence, or document. Nearby vectors tend to behave similarly. Embeddings can leak information about the source text.",
+    "related": [
+      "Vector database",
+      "RAG"
+    ]
+  },
+  {
+    "term": "Attention",
+    "definition": "Attention is the mechanism that lets a token weigh other tokens in the context when building its representation. It helps the model use context; it does not create a separate store of truth.",
+    "related": [
+      "Transformer",
+      "Context window"
+    ]
+  },
+  {
+    "term": "Context window",
+    "definition": "The context window is the maximum amount of tokenized text a model can consider at once. System prompts, user messages, retrieved documents, and tool results compete for that space.",
+    "related": [
+      "Token",
+      "System prompt"
+    ]
+  },
+  {
+    "term": "System prompt",
+    "definition": "A system prompt is developer-written instruction text placed in the model context. It guides behavior and is not, by itself, an authorization boundary.",
+    "related": [
+      "Prompt injection",
+      "System prompt leakage"
+    ]
+  },
+  {
+    "term": "Transformer",
+    "definition": "A transformer is a neural network architecture built around attention. Most modern LLMs are transformers trained to predict tokens.",
+    "related": [
+      "Attention",
+      "Large language model"
+    ]
+  },
+  {
+    "term": "Large language model",
+    "definition": "A large language model is a model trained on large text corpora to predict tokens. Chat, code, and summarization products are built on that prediction loop.",
+    "related": [
+      "Token",
+      "Inference"
+    ]
+  },
+  {
+    "term": "Training",
+    "definition": "Training updates model weights from data. Whoever can change the data or the training job can change later behavior.",
+    "related": [
+      "Inference",
+      "Data poisoning"
+    ]
+  },
+  {
+    "term": "Inference",
+    "definition": "Inference is using a trained model to produce outputs for new inputs. Query access to inference is enough for several attacks, including extraction and some injection paths.",
+    "related": [
+      "Training",
+      "Model extraction"
+    ]
+  },
+  {
+    "term": "CIA triad",
+    "definition": "Confidentiality, integrity, and availability are core security properties. AI systems also need authenticity, authorization, accountability, safety, and abuse resistance.",
+    "related": [
+      "Threat model",
+      "Authorization"
+    ]
+  },
+  {
+    "term": "Authentication",
+    "definition": "Authentication establishes who a principal is. It does not decide which documents or tools that principal may use.",
+    "related": [
+      "Authorization"
+    ]
+  },
+  {
+    "term": "Authorization",
+    "definition": "Authorization decides whether an authenticated principal may perform an action or read a record. In AI apps, the application must enforce it even if the model was told to be careful.",
+    "related": [
+      "Least privilege",
+      "Authentication"
+    ]
+  },
+  {
+    "term": "Least privilege",
+    "definition": "Least privilege grants only the access required for the current task. Agents should not inherit standing admin rights.",
+    "related": [
+      "Agent",
+      "Ambient authority"
+    ]
+  },
+  {
+    "term": "Threat model",
+    "definition": "A threat model names assets, actors, trust boundaries, and what can go wrong, so controls can be chosen deliberately.",
+    "related": [
+      "STRIDE",
+      "Trust boundary"
+    ]
+  },
+  {
+    "term": "Trust boundary",
+    "definition": "A trust boundary is a point where data or control moves between components with different trust assumptions.",
+    "related": [
+      "Threat model"
+    ]
+  },
+  {
+    "term": "STRIDE",
+    "definition": "STRIDE is a threat checklist: spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege.",
+    "related": [
+      "Threat model"
+    ]
+  },
+  {
+    "term": "Prompt injection",
+    "definition": "Prompt injection is an attempt to override the instructions an application gave a model, using natural language in the context.",
+    "related": [
+      "Indirect prompt injection",
+      "Jailbreak"
+    ]
+  },
+  {
+    "term": "Indirect prompt injection",
+    "definition": "Indirect prompt injection hides instructions in content the model later reads, such as a web page, email, or ticket.",
+    "related": [
+      "Prompt injection",
+      "RAG"
+    ]
+  },
+  {
+    "term": "Jailbreak",
+    "definition": "A jailbreak tries to bypass a model's safety policy so it produces content the policy was meant to refuse. It is related to, but not the same as, application prompt injection.",
+    "related": [
+      "Prompt injection",
+      "Guardrail"
+    ]
+  },
+  {
+    "term": "RAG",
+    "definition": "Retrieval-augmented generation retrieves documents and places them in the model context before answering. The index and access checks are part of the security boundary.",
+    "related": [
+      "Embedding",
+      "Vector database"
+    ]
+  },
+  {
+    "term": "Vector database",
+    "definition": "A vector database stores embeddings and returns nearest neighbors. Without tenant filters, similarity search can return another user's chunks.",
+    "related": [
+      "Embedding",
+      "RAG"
+    ]
+  },
+  {
+    "term": "Excessive agency",
+    "definition": "Excessive agency means an agent has more tools, permissions, or autonomy than the task requires. OWASP lists it as LLM06:2025.",
+    "related": [
+      "Agent",
+      "Least privilege"
+    ]
+  },
+  {
+    "term": "Agent",
+    "definition": "An agent is a loop in which a model plans, calls tools, reads results, and continues. Each tool result can influence the next action.",
+    "related": [
+      "Tool",
+      "Excessive agency"
+    ]
+  },
+  {
+    "term": "Tool",
+    "definition": "A tool is a capability the application exposes to a model, such as search, email, or file read. The application must authorize each call.",
+    "related": [
+      "Agent",
+      "MCP"
+    ]
+  },
+  {
+    "term": "Confused deputy",
+    "definition": "A confused deputy is a component that misuses its authority because another party steered it. An agent with a broad token is a classic deputy.",
+    "related": [
+      "Agent",
+      "Least privilege"
+    ]
+  },
+  {
+    "term": "Guardrail",
+    "definition": "A guardrail is a check that tries to block disallowed inputs or outputs. Guardrails help and can be bypassed or can refuse benign requests.",
+    "related": [
+      "Jailbreak",
+      "Defense in depth"
+    ]
+  },
+  {
+    "term": "Sandbox",
+    "definition": "A sandbox isolates code or tools so a hostile action has limited reach. It contains damage when prevention fails.",
+    "related": [
+      "Defense in depth"
+    ]
+  },
+  {
+    "term": "Defense in depth",
+    "definition": "Defense in depth uses several controls that fail in different ways, such as authorization, output encoding, sandboxing, and monitoring.",
+    "related": [
+      "Guardrail",
+      "Least privilege"
+    ]
+  },
+  {
+    "term": "FGSM",
+    "definition": "The fast gradient sign method builds an adversarial example with one step: x_adv = x + epsilon * sign of the input gradient of the loss.",
+    "related": [
+      "Adversarial example",
+      "PGD"
+    ]
+  },
+  {
+    "term": "PGD",
+    "definition": "Projected gradient descent repeats small gradient steps and projects the input back into the allowed perturbation ball.",
+    "related": [
+      "FGSM",
+      "Adversarial example"
+    ]
+  },
+  {
+    "term": "Adversarial example",
+    "definition": "An adversarial example is an input changed within a stated budget so that a model produces the wrong decision.",
+    "related": [
+      "FGSM",
+      "Evasion"
+    ]
+  },
+  {
+    "term": "Evasion",
+    "definition": "An evasion attack changes an input at inference time so a model or detector makes the wrong decision.",
+    "related": [
+      "Adversarial example"
+    ]
+  },
+  {
+    "term": "Model extraction",
+    "definition": "Model extraction uses queries to build a substitute that imitates a target model. It can harm intellectual property and enable further attacks.",
+    "related": [
+      "Inference"
+    ]
+  },
+  {
+    "term": "Membership inference",
+    "definition": "Membership inference asks whether a particular record was in the training set. Confidence gaps between members and non-members can make the guess easier.",
+    "related": [
+      "Differential privacy",
+      "Memorization"
+    ]
+  },
+  {
+    "term": "Memorization",
+    "definition": "Memorization is a model's tendency to retain and sometimes emit training text. Secrets in training data can therefore reappear.",
+    "related": [
+      "Training-data extraction"
+    ]
+  },
+  {
+    "term": "Training-data extraction",
+    "definition": "Training-data extraction tries to recover text that appeared in training or fine-tuning data by querying the model.",
+    "related": [
+      "Memorization",
+      "Canary"
+    ]
+  },
+  {
+    "term": "Data poisoning",
+    "definition": "Data poisoning changes training, fine-tuning, or retrieval data so later behavior serves the attacker.",
+    "related": [
+      "Backdoor",
+      "RAG"
+    ]
+  },
+  {
+    "term": "Backdoor",
+    "definition": "A backdoor is hidden model behavior that stays dormant on ordinary inputs and activates when a trigger is present.",
+    "related": [
+      "Data poisoning",
+      "Trigger"
+    ]
+  },
+  {
+    "term": "Trigger",
+    "definition": "A trigger is the input pattern that activates a backdoor. Ordinary validation may never include it.",
+    "related": [
+      "Backdoor"
+    ]
+  },
+  {
+    "term": "MLOps",
+    "definition": "MLOps is the practice of versioning data, training, registering models, evaluating, deploying, and monitoring them. Security adds integrity, access control, and rollback.",
+    "related": [
+      "Model registry",
+      "Provenance"
+    ]
+  },
+  {
+    "term": "Model registry",
+    "definition": "A model registry stores model artifacts and metadata. Promotion should depend on a specific version, integrity check, and evaluation evidence.",
+    "related": [
+      "MLOps",
+      "Provenance"
+    ]
+  },
+  {
+    "term": "Provenance",
+    "definition": "Provenance records where an artifact came from, how it changed, and who approved it.",
+    "related": [
+      "Supply chain",
+      "Hash"
+    ]
+  },
+  {
+    "term": "Hash",
+    "definition": "A cryptographic hash identifies bytes. If the hash changes, the artifact changed. A hash does not prove the artifact is safe.",
+    "related": [
+      "Provenance"
+    ]
+  },
+  {
+    "term": "Supply chain",
+    "definition": "The AI supply chain includes data, packages, model files, tokenizers, prompts, and hosted APIs. Any substituted part can change system behavior.",
+    "related": [
+      "Provenance",
+      "MLOps"
+    ]
+  },
+  {
+    "term": "MITRE ATLAS",
+    "definition": "MITRE ATLAS is a knowledge base of adversary tactics and techniques involving AI systems. It complements MITRE ATT&CK.",
+    "related": [
+      "Red team",
+      "ATT&CK"
+    ]
+  },
+  {
+    "term": "ATT&CK",
+    "definition": "MITRE ATT&CK is a knowledge base of adversary tactics and techniques for enterprise and related environments. AI incidents often include ordinary ATT&CK steps as well as ATLAS steps.",
+    "related": [
+      "MITRE ATLAS"
+    ]
+  },
+  {
+    "term": "NIST AI RMF",
+    "definition": "The NIST AI Risk Management Framework is a voluntary framework organized around Govern, Map, Measure, and Manage.",
+    "related": [
+      "Govern",
+      "Trustworthy AI"
+    ]
+  },
+  {
+    "term": "Govern",
+    "definition": "In the AI RMF, Govern is the cross-cutting function for culture, roles, accountability, and oversight.",
+    "related": [
+      "NIST AI RMF"
+    ]
+  },
+  {
+    "term": "Map",
+    "definition": "In the AI RMF, Map establishes context: purpose, users, impacts, and risks.",
+    "related": [
+      "NIST AI RMF"
+    ]
+  },
+  {
+    "term": "Measure",
+    "definition": "In the AI RMF, Measure analyzes and tests risks with defined methods and stated limits.",
+    "related": [
+      "NIST AI RMF",
+      "Evaluation"
+    ]
+  },
+  {
+    "term": "Manage",
+    "definition": "In the AI RMF, Manage prioritizes and acts on risks, including mitigation and acceptance.",
+    "related": [
+      "NIST AI RMF"
+    ]
+  },
+  {
+    "term": "Trustworthy AI",
+    "definition": "NIST describes trustworthy AI with characteristics such as valid and reliable, safe, secure and resilient, accountable and transparent, explainable, privacy-enhanced, and fair.",
+    "related": [
+      "NIST AI RMF"
+    ]
+  },
+  {
+    "term": "EU AI Act",
+    "definition": "The EU AI Act is Regulation (EU) 2024/1689, later amended. It regulates AI by risk tier and sets separate duties for general-purpose AI models. Summaries are not legal advice.",
+    "related": [
+      "GPAI",
+      "Deployer"
+    ]
+  },
+  {
+    "term": "GPAI",
+    "definition": "A general-purpose AI model can perform a wide range of tasks and be integrated into many systems. Providers of GPAI models have documentation, copyright, and, for systemic-risk models, extra safety duties.",
+    "related": [
+      "EU AI Act"
+    ]
+  },
+  {
+    "term": "Provider",
+    "definition": "Under the EU AI Act, a provider develops an AI system or GPAI model, or has one developed, and places it on the market or puts it into service under its name.",
+    "related": [
+      "Deployer",
+      "EU AI Act"
+    ]
+  },
+  {
+    "term": "Deployer",
+    "definition": "Under the EU AI Act, a deployer uses an AI system under its authority, except for purely personal non-professional use.",
+    "related": [
+      "Provider",
+      "EU AI Act"
+    ]
+  },
+  {
+    "term": "Differential privacy",
+    "definition": "Differential privacy is a mathematical approach that limits how much one record can change a released result, usually by adding calibrated noise. It is stronger than informal anonymization and still requires careful design.",
+    "related": [
+      "Membership inference"
+    ]
+  },
+  {
+    "term": "Canary",
+    "definition": "A canary is a unique marker placed in data so defenders can detect leakage or test whether training text can be extracted.",
+    "related": [
+      "Training-data extraction"
+    ]
+  },
+  {
+    "term": "Unbounded consumption",
+    "definition": "Unbounded consumption is OWASP LLM10:2025. It covers denial of service, runaway cost, or resource exhaustion caused by model or tool use.",
+    "related": [
+      "Availability"
+    ]
+  },
+  {
+    "term": "Slopsquatting",
+    "definition": "Slopsquatting is registering a package name that models often invent, hoping a developer will install the generated dependency without checking.",
+    "related": [
+      "Hallucination",
+      "Supply chain"
+    ]
+  },
+  {
+    "term": "Hallucination",
+    "definition": "A hallucination is fluent model output that is not grounded in fact, sources, or system state.",
+    "related": [
+      "Misinformation",
+      "Slopsquatting"
+    ]
+  },
+  {
+    "term": "Misinformation",
+    "definition": "OWASP LLM09:2025 covers false or misleading model output that people or systems treat as authoritative.",
+    "related": [
+      "Hallucination"
+    ]
+  },
+  {
+    "term": "System prompt leakage",
+    "definition": "System prompt leakage is OWASP LLM07:2025. Instructions, hidden rules, or secrets placed in the system prompt may be revealed.",
+    "related": [
+      "System prompt"
+    ]
+  },
+  {
+    "term": "Improper output handling",
+    "definition": "Improper output handling is OWASP LLM05:2025. It occurs when model output is passed to a browser, shell, query, or other interpreter without treating it as untrusted.",
+    "related": [
+      "XSS",
+      "Prompt injection"
+    ]
+  },
+  {
+    "term": "Red team",
+    "definition": "A red team performs authorized adversarial testing to find failures, report evidence, and support fixes and retests.",
+    "related": [
+      "Rules of engagement",
+      "MITRE ATLAS"
+    ]
+  },
+  {
+    "term": "Rules of engagement",
+    "definition": "Rules of engagement define scope, allowed techniques, data handling, timing, and stop authority for an authorized test.",
+    "related": [
+      "Red team"
+    ]
+  },
+  {
+    "term": "Evaluation",
+    "definition": "An evaluation measures a stated property with cases, a scoring rule, and known limits. Capability, safety, and security evaluations answer different questions.",
+    "related": [
+      "Measure",
+      "Benchmark"
+    ]
+  },
+  {
+    "term": "Benchmark",
+    "definition": "A benchmark is a shared test set and scoring method. It can be contaminated or too narrow to support a security claim.",
+    "related": [
+      "Evaluation"
+    ]
+  },
+  {
+    "term": "Ambient authority",
+    "definition": "Ambient authority is broad permission a component inherits without a task-specific grant. Agents with ambient authority are dangerous deputies.",
+    "related": [
+      "Least privilege",
+      "Confused deputy"
+    ]
+  },
+  {
+    "term": "Human oversight",
+    "definition": "Human oversight means a person can understand, question, and stop an AI system's actions. Oversight that cannot disable a tool is not effective.",
+    "related": [
+      "Agent",
+      "EU AI Act"
+    ]
+  },
+  {
+    "term": "MCP",
+    "definition": "Model Context Protocol is a way for hosts to connect models to tool servers. Tool descriptions, results, and permissions are part of the attack surface.",
+    "related": [
+      "Tool",
+      "Plugin"
+    ]
+  },
+  {
+    "term": "Plugin",
+    "definition": "A plugin or extension adds tools to an assistant. Descriptions, updates, and granted scopes need review and pinning.",
+    "related": [
+      "MCP",
+      "Supply chain"
+    ]
+  },
+  {
+    "term": "Output encoding",
+    "definition": "Output encoding converts untrusted text so an interpreter treats it as data rather than syntax. It is a primary defense against XSS from model output.",
+    "related": [
+      "Improper output handling"
+    ]
+  },
+  {
+    "term": "Tenant isolation",
+    "definition": "Tenant isolation keeps one customer's data, index entries, and logs from being visible to another customer.",
+    "related": [
+      "RAG",
+      "Authorization"
+    ]
+  }
+]

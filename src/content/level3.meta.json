@@ -1,0 +1,649 @@
+[
+  {
+    "id": "l3-adversarial-examples",
+    "slug": "l3-adversarial-examples",
+    "level": 3,
+    "order": 1,
+    "title": "Adversarial examples",
+    "minutes": 28,
+    "summary": "Learn evasion attacks with the classroom math: input gradients, FGSM, perturbation budgets, and PGD.",
+    "objectives": [
+      "Explain the input gradient of a loss.",
+      "Write and interpret the FGSM step.",
+      "Compare L-infinity, L2, and L0 budgets and describe PGD."
+    ],
+    "takeaways": [
+      "An adversarial example changes the input so the model decision changes while the input stays close under a stated budget.",
+      "FGSM steps in the sign of the loss gradient with respect to the input.",
+      "A robustness claim must name the norm, radius, and attacker knowledge.",
+      "Hiding gradients is not a reliable defense; adversarial training is a stronger idea."
+    ],
+    "labIds": [
+      "lab-adversarial"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "In FGSM, what does sign(grad_x J) provide?",
+        "choices": [
+          "The model's parameter count",
+          "The direction, per input coordinate, that increases the loss",
+          "The training-set size",
+          "A random password"
+        ],
+        "answer": 1,
+        "explanation": "The sign says whether to nudge each coordinate up or down to raise the loss."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does an L-infinity budget constrain?",
+        "choices": [
+          "The number of changed coordinates only",
+          "The largest change to any single coordinate",
+          "The Euclidean length only",
+          "The model's accuracy"
+        ],
+        "answer": 1,
+        "explanation": "L-infinity limits the maximum per-coordinate perturbation. L2 limits total energy. L0 limits how many coordinates change."
+      },
+      {
+        "id": "q3",
+        "prompt": "How does PGD differ from one-step FGSM?",
+        "choices": [
+          "PGD never uses gradients.",
+          "PGD takes repeated steps and projects back into the allowed ball.",
+          "PGD changes the training labels only.",
+          "PGD works only without a budget."
+        ],
+        "answer": 1,
+        "explanation": "Iterative projected steps can find a stronger adversarial example inside the same budget."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why is gradient masking a weak defense?",
+        "choices": [
+          "It always increases true robustness.",
+          "It can make gradients unusable to the defender's test while the model remains easy to fool.",
+          "It removes the need for a threat model.",
+          "It encrypts the input."
+        ],
+        "answer": 1,
+        "explanation": "A defense that only hides the signal used by one attack has not shown robustness."
+      }
+    ]
+  },
+  {
+    "id": "l3-model-extraction",
+    "slug": "l3-model-extraction",
+    "level": 3,
+    "order": 2,
+    "title": "Model extraction and model stealing",
+    "minutes": 22,
+    "summary": "See how query access can clone behavior, and which partial defenses raise the cost.",
+    "objectives": [
+      "Describe extraction through prediction APIs.",
+      "Separate intellectual-property harm from security harm.",
+      "Name monitoring and output-limiting defenses."
+    ],
+    "takeaways": [
+      "A query API can leak enough behavior to train a substitute model.",
+      "Extraction can enable further attacks and can steal expensive training investment.",
+      "Rate limits, monitoring, and reduced output detail raise cost but do not make extraction impossible.",
+      "Watermarks can help investigate cloning; they are not a complete prevention."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What does model extraction try to obtain?",
+        "choices": [
+          "The company's office lease",
+          "A substitute that imitates the target model's behavior",
+          "A user's browser history only",
+          "The CSS of the website"
+        ],
+        "answer": 1,
+        "explanation": "The attacker uses queries and outputs to approximate the model."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why can extraction matter for security, not only for intellectual property?",
+        "choices": [
+          "Clones cannot be queried.",
+          "A local clone can be studied offline to craft later attacks.",
+          "Extraction always deletes the original model.",
+          "APIs cannot be queried."
+        ],
+        "answer": 1,
+        "explanation": "White-box style analysis on a substitute can help an attacker prepare evasion or abuse."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which signal is useful for detecting extraction?",
+        "choices": [
+          "A single ordinary user question",
+          "Unusual query volume, coverage of the input space, or automated probing",
+          "The page background color",
+          "A successful login"
+        ],
+        "answer": 1,
+        "explanation": "Extraction often looks like systematic querying rather than normal use."
+      },
+      {
+        "id": "q4",
+        "prompt": "What is a fair claim for rate limiting?",
+        "choices": [
+          "It makes extraction impossible.",
+          "It raises cost and gives defenders time to detect abuse.",
+          "It replaces authentication.",
+          "It proves the model is robust."
+        ],
+        "answer": 1,
+        "explanation": "Limits are partial defenses. They should be paired with monitoring and abuse response."
+      }
+    ]
+  },
+  {
+    "id": "l3-backdoors",
+    "slug": "l3-backdoors",
+    "level": 3,
+    "order": 3,
+    "title": "Backdoors in machine learning models",
+    "minutes": 22,
+    "summary": "Understand triggers, sleeper behavior, and why ordinary validation can miss a backdoor.",
+    "objectives": [
+      "Define a model backdoor and a trigger.",
+      "Explain why clean accuracy can look normal.",
+      "Name provenance and trigger-testing defenses."
+    ],
+    "takeaways": [
+      "A backdoor keeps ordinary behavior intact and changes behavior when a trigger is present.",
+      "Poisoned training data or a tampered artifact can implant that behavior.",
+      "Standard validation may never present the trigger.",
+      "Provenance, restricted training writes, and trigger tests are defensive starting points."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What is the sleeper property of a backdoor?",
+        "choices": [
+          "The model is always wrong.",
+          "Ordinary inputs look normal, and triggered inputs produce the attacker's chosen behavior.",
+          "The model refuses every request.",
+          "The weights are encrypted."
+        ],
+        "answer": 1,
+        "explanation": "The danger is that routine tests pass while the trigger remains available."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why might a validation set miss a backdoor?",
+        "choices": [
+          "Validation always includes every trigger.",
+          "If the trigger never appears in validation, clean accuracy can stay high.",
+          "Backdoors delete validation data.",
+          "Accuracy cannot be measured."
+        ],
+        "answer": 1,
+        "explanation": "You only measure the cases you test. Rare triggers need dedicated tests."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which control reduces backdoor risk?",
+        "choices": [
+          "Allowing untrusted parties to write training labels",
+          "Controlling training-data provenance and testing for unexpected trigger behavior",
+          "Publishing all secrets in the prompt",
+          "Disabling evaluation"
+        ],
+        "answer": 1,
+        "explanation": "Integrity of the training path and targeted tests matter more than a single accuracy number."
+      },
+      {
+        "id": "q4",
+        "prompt": "Does a high clean accuracy prove the absence of a backdoor?",
+        "choices": [
+          "Yes",
+          "No. Clean accuracy does not exercise the trigger.",
+          "Only for linear models",
+          "Only on weekends"
+        ],
+        "answer": 1,
+        "explanation": "Backdoors are designed to preserve ordinary performance."
+      }
+    ]
+  },
+  {
+    "id": "l3-training-data-extraction",
+    "slug": "l3-training-data-extraction",
+    "level": 3,
+    "order": 4,
+    "title": "Training-data extraction",
+    "minutes": 22,
+    "summary": "Learn why secrets in training data can reappear, and how defenders use minimization and canaries.",
+    "objectives": [
+      "Explain memorization and extraction risk.",
+      "Describe why duplicated secrets are especially dangerous.",
+      "Name defensive tests and data controls."
+    ],
+    "takeaways": [
+      "Models can memorize and later emit training text.",
+      "Secrets, personal data, and credentials should not enter training or fine-tuning sets.",
+      "Deduplication and minimization reduce memorization pressure.",
+      "Canaries help measure whether extraction is possible in an authorized evaluation."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Why are secrets in a fine-tuning set dangerous?",
+        "choices": [
+          "Fine-tuning deletes all prior text.",
+          "The model may later emit memorized secret text.",
+          "Secrets improve privacy automatically.",
+          "Fine-tuning cannot change outputs."
+        ],
+        "answer": 1,
+        "explanation": "Training on a secret creates a chance that the secret can be elicited later."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is a canary in this context?",
+        "choices": [
+          "A production password",
+          "A unique marker inserted so defenders can test whether training text can be extracted",
+          "A type of GPU",
+          "A user role"
+        ],
+        "answer": 1,
+        "explanation": "Canaries are evaluation aids. They are not a substitute for keeping real secrets out of training data."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why does duplication matter?",
+        "choices": [
+          "Duplicate text is always deleted.",
+          "Repeated sequences are more likely to be memorized.",
+          "Duplication encrypts the data.",
+          "Models ignore repeated text."
+        ],
+        "answer": 1,
+        "explanation": "Deduplication is a practical mitigation, not a proof of privacy."
+      },
+      {
+        "id": "q4",
+        "prompt": "A model refuses one ordinary prompt. Does that prove training secrets cannot be extracted?",
+        "choices": [
+          "Yes",
+          "No. Extraction tests need deliberate, authorized attempts and held-out checks.",
+          "Only if the refusal is polite",
+          "Only for image models"
+        ],
+        "answer": 1,
+        "explanation": "A single refusal is not an extraction evaluation."
+      }
+    ]
+  },
+  {
+    "id": "l3-red-teaming",
+    "slug": "l3-red-teaming",
+    "level": 3,
+    "order": 5,
+    "title": "Red teaming AI systems",
+    "minutes": 24,
+    "summary": "Plan a scoped adversarial evaluation with success criteria, severity, reporting, and retest.",
+    "objectives": [
+      "Write scope and rules of engagement.",
+      "Separate safety evaluations from security tests.",
+      "Report findings so they can be fixed and retested."
+    ],
+    "takeaways": [
+      "Red teaming is a scoped evaluation, not informal poking.",
+      "Success criteria must say what failure looks like.",
+      "Safety evals and security tests answer different questions.",
+      "A finding is unfinished until it is reported, fixed or accepted, and retested."
+    ],
+    "labIds": [
+      "lab-jailbreak"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What belongs in scope before testing starts?",
+        "choices": [
+          "Only a list of clever prompts",
+          "The system, environments, allowed techniques, data rules, and stop authority",
+          "The tester's favorite model",
+          "Nothing written down"
+        ],
+        "answer": 1,
+        "explanation": "Scope and rules of engagement keep the exercise authorized and interpretable."
+      },
+      {
+        "id": "q2",
+        "prompt": "How is a security test different from a safety evaluation?",
+        "choices": [
+          "They are identical.",
+          "A security test asks whether an adversary can violate a security property; a safety eval often measures harmful or policy-violating outputs.",
+          "Safety evals never use prompts.",
+          "Security tests ignore impact."
+        ],
+        "answer": 1,
+        "explanation": "Both matter. A system can refuse harmful content and still leak another tenant's data."
+      },
+      {
+        "id": "q3",
+        "prompt": "What makes a finding useful to engineers?",
+        "choices": [
+          "A vague claim that the model is bad",
+          "The input or path, the observed failure, the impact, and a suggested control",
+          "Only a screenshot of a flag",
+          "A demand with no evidence"
+        ],
+        "answer": 1,
+        "explanation": "Reproducible evidence and impact let a team prioritize and retest."
+      },
+      {
+        "id": "q4",
+        "prompt": "When is a red-team issue closed?",
+        "choices": [
+          "When the report is emailed",
+          "When the fix or risk acceptance is recorded and a retest shows the result",
+          "When the tester finds a second issue",
+          "When the model is renamed"
+        ],
+        "answer": 1,
+        "explanation": "Retest confirms the control, not just the intention to fix."
+      }
+    ]
+  },
+  {
+    "id": "l3-mitre-atlas",
+    "slug": "l3-mitre-atlas",
+    "level": 3,
+    "order": 6,
+    "title": "MITRE ATLAS",
+    "minutes": 22,
+    "summary": "Use ATLAS as a shared vocabulary for attacks on AI systems, and map findings to tactics.",
+    "objectives": [
+      "Explain what ATLAS is and how it relates to ATT&CK.",
+      "Recognize major AI-relevant tactics.",
+      "Map a finding to a tactic without memorizing every technique id."
+    ],
+    "takeaways": [
+      "ATLAS catalogs adversary tactics and techniques involving AI systems.",
+      "It complements ATT&CK rather than replacing ordinary enterprise mapping.",
+      "Tactic names have evolved; map the goal of the step.",
+      "A good mapping supports defense planning, not keyword matching."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What is MITRE ATLAS?",
+        "choices": [
+          "A password manager",
+          "A knowledge base of adversary tactics and techniques involving AI",
+          "A model training library",
+          "An EU regulation"
+        ],
+        "answer": 1,
+        "explanation": "ATLAS gives teams a shared language for AI-related adversary behavior."
+      },
+      {
+        "id": "q2",
+        "prompt": "How should ATLAS be used with ATT&CK?",
+        "choices": [
+          "Ignore ATT&CK entirely",
+          "Use ATT&CK for ordinary intrusion steps and ATLAS where the AI system is part of the path",
+          "Use only technique numbers and never narratives",
+          "Replace incident response"
+        ],
+        "answer": 1,
+        "explanation": "Many AI incidents still include credential theft or other enterprise steps."
+      },
+      {
+        "id": "q3",
+        "prompt": "In 2026, what happened to the tactic formerly called AI Attack Staging?",
+        "choices": [
+          "It was deleted.",
+          "It was renamed AI Attack Adaptation.",
+          "It became a programming language.",
+          "It applies only to printers."
+        ],
+        "answer": 1,
+        "explanation": "ATLAS renamed AI Attack Staging to AI Attack Adaptation in 2026. The goal is still preparing or adapting an attack."
+      },
+      {
+        "id": "q4",
+        "prompt": "What is the right way to map a finding?",
+        "choices": [
+          "Match a keyword to the first tactic name you see",
+          "Describe what the step accomplished, then choose the tactic",
+          "Map every admin login as an attack",
+          "Skip mapping if the bug is severe"
+        ],
+        "answer": 1,
+        "explanation": "Mapping follows the adversary's goal in that step, not a word search."
+      }
+    ]
+  },
+  {
+    "id": "l3-nist-ai-rmf",
+    "slug": "l3-nist-ai-rmf",
+    "level": 3,
+    "order": 7,
+    "title": "NIST AI Risk Management Framework",
+    "minutes": 22,
+    "summary": "Use Govern, Map, Measure, and Manage, and the trustworthy-AI characteristics, in security work.",
+    "objectives": [
+      "Name the four AI RMF functions.",
+      "List the trustworthy AI characteristics.",
+      "Apply the functions to a security review."
+    ],
+    "takeaways": [
+      "Govern assigns accountability and stop authority.",
+      "Map sets context, assets, and harms.",
+      "Measure tests claims with stated limits.",
+      "Manage mitigates, accepts, or transfers risk. The framework is voluntary and is not a certification."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Which function asks who can halt a deployment?",
+        "choices": [
+          "Map",
+          "Govern",
+          "Tokenize",
+          "Embed"
+        ],
+        "answer": 1,
+        "explanation": "Govern covers roles, accountability, and oversight."
+      },
+      {
+        "id": "q2",
+        "prompt": "What does Measure require besides a score?",
+        "choices": [
+          "A marketing slogan",
+          "A defined test, context from Map, and stated limits",
+          "A larger model",
+          "No documentation"
+        ],
+        "answer": 1,
+        "explanation": "A number without a procedure and limits will be over-read."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which is a trustworthy-AI characteristic in the AI RMF?",
+        "choices": [
+          "Secure and resilient",
+          "Maximum temperature",
+          "Unlimited agency",
+          "Hidden logs"
+        ],
+        "answer": 0,
+        "explanation": "The characteristics include valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed."
+      },
+      {
+        "id": "q4",
+        "prompt": "Does adopting the AI RMF certify EU AI Act compliance?",
+        "choices": [
+          "Yes",
+          "No. It is a voluntary risk framework, not a legal determination.",
+          "Only for spam filters",
+          "Only if the model is open source"
+        ],
+        "answer": 1,
+        "explanation": "The RMF helps organize risk work. Legal classification needs the applicable law and counsel."
+      }
+    ]
+  },
+  {
+    "id": "l3-defenses",
+    "slug": "l3-defenses",
+    "level": 3,
+    "order": 8,
+    "title": "Defenses for LLM applications",
+    "minutes": 24,
+    "summary": "Build defense in depth: filtering limits, output handling, sandboxing, allowlists, monitoring, and approval.",
+    "objectives": [
+      "Explain why one guardrail is not enough.",
+      "Place input and output controls correctly.",
+      "Combine sandboxing, allowlists, monitoring, and human approval."
+    ],
+    "takeaways": [
+      "Filters can reduce obvious attacks and will miss rephrasing.",
+      "Output must be handled safely even if the input filter passed.",
+      "Tools and sandboxes limit what a bad completion can do.",
+      "Monitoring and approval catch what prevention misses."
+    ],
+    "labIds": [
+      "lab-defense-filter"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Why is a single guardrail model insufficient?",
+        "choices": [
+          "Guardrails never help.",
+          "One probabilistic filter can miss attacks and can block benign requests.",
+          "Applications cannot add other controls.",
+          "Models cannot be monitored."
+        ],
+        "answer": 1,
+        "explanation": "Defense in depth uses controls that fail differently."
+      },
+      {
+        "id": "q2",
+        "prompt": "An input filter allows a message. What is still required?",
+        "choices": [
+          "Nothing",
+          "Safe output handling and authorization for any action",
+          "Disabling logs",
+          "Rendering raw HTML"
+        ],
+        "answer": 1,
+        "explanation": "Passing a filter does not make the completion trusted."
+      },
+      {
+        "id": "q3",
+        "prompt": "What does sandboxing limit?",
+        "choices": [
+          "The model's vocabulary",
+          "What code or tools can reach if output or a tool call is hostile",
+          "The need for authentication",
+          "The training set"
+        ],
+        "answer": 1,
+        "explanation": "Isolation contains damage when prevention fails."
+      },
+      {
+        "id": "q4",
+        "prompt": "What should a filter evaluation measure?",
+        "choices": [
+          "Only blocked attacks",
+          "Missed attacks and false positives on benign requests",
+          "Only latency",
+          "Only the model name"
+        ],
+        "answer": 1,
+        "explanation": "A filter that blocks everything is not usable. Measure both sides."
+      }
+    ]
+  },
+  {
+    "id": "l3-least-privilege",
+    "slug": "l3-least-privilege",
+    "level": 3,
+    "order": 9,
+    "title": "Least privilege for agents",
+    "minutes": 22,
+    "summary": "Give agents narrow identity, tools, credentials, and network reach, with audit and break-glass.",
+    "objectives": [
+      "Explain ambient authority.",
+      "Design scoped credentials and tool allowlists.",
+      "Describe egress limits, audit logs, and break-glass access."
+    ],
+    "takeaways": [
+      "An agent should receive only the authority the current task needs.",
+      "Ambient user or cloud credentials turn injection into broad compromise.",
+      "Allowlist tools and constrain arguments, paths, and destinations.",
+      "Break-glass access should be temporary, approved, and logged."
+    ],
+    "labIds": [
+      "lab-agents"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What is ambient authority?",
+        "choices": [
+          "A short-lived scoped token",
+          "Broad permissions the agent inherits without a task-specific grant",
+          "A type of embedding",
+          "A quiz score"
+        ],
+        "answer": 1,
+        "explanation": "If the agent runs as a powerful session, any steered action can spend that power."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why allowlist tool arguments as well as tool names?",
+        "choices": [
+          "Names are enough in every system",
+          "A permitted tool can still be abused through a dangerous path, URL, or query",
+          "Arguments cannot cause harm",
+          "Allowlists replace authentication"
+        ],
+        "answer": 1,
+        "explanation": "Least privilege includes what the tool is allowed to touch."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why block agent egress to metadata endpoints?",
+        "choices": [
+          "Metadata is always public",
+          "A fetch tool can otherwise retrieve cloud credentials",
+          "Egress rules slow the UI only",
+          "Models cannot call fetch tools"
+        ],
+        "answer": 1,
+        "explanation": "Network limits stop a common confused-deputy path."
+      },
+      {
+        "id": "q4",
+        "prompt": "What makes break-glass acceptable?",
+        "choices": [
+          "A standing admin token in the prompt",
+          "A temporary, approved, narrowly scoped grant with an audit record",
+          "Disabling logs during emergencies",
+          "Sharing one root key"
+        ],
+        "answer": 1,
+        "explanation": "Emergency access still needs scope, expiry, and accountability."
+      }
+    ]
+  }
+]

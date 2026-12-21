@@ -1,0 +1,505 @@
+[
+  {
+    "id": "l1-ai-risks",
+    "slug": "l1-ai-risks",
+    "level": 1,
+    "order": 1,
+    "title": "How AI risk differs from classic application security",
+    "minutes": 20,
+    "summary": "See why probabilistic models, natural-language control, and training data change the risk picture without replacing classic application security.",
+    "objectives": [
+      "Explain how AI risk differs from ordinary application bugs.",
+      "Map confidentiality, integrity, availability, safety, and abuse onto an AI feature.",
+      "Name controls that still belong outside the model."
+    ],
+    "takeaways": [
+      "AI systems can fail because of data, prompts, and model behavior, not only because of code bugs.",
+      "Natural language is a control plane, and it is not a reliable authorization system.",
+      "Safety and abuse risks matter even when no database is dumped.",
+      "Classic controls such as access checks, encoding, and least privilege still apply around the model."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Why is natural language a security concern in an LLM app?",
+        "choices": [
+          "Models cannot read text.",
+          "Instructions and data arrive in the same channel, so hostile text can steer behavior.",
+          "Natural language is always encrypted.",
+          "Users cannot type instructions."
+        ],
+        "answer": 1,
+        "explanation": "The model does not have a hard boundary between the developer's instructions and later text. That is different from a parser that treats input as data."
+      },
+      {
+        "id": "q2",
+        "prompt": "A model invents a refund policy and a customer relies on it. Which concern is this closest to?",
+        "choices": [
+          "Only availability",
+          "Integrity and safety of the decision, even if no secret leaked",
+          "Only physical security",
+          "Only password storage"
+        ],
+        "answer": 1,
+        "explanation": "A fluent false answer can cause a wrong business decision. Security reviews include integrity and safety, not only secret theft."
+      },
+      {
+        "id": "q3",
+        "prompt": "What remains true when a team adds an LLM to an existing app?",
+        "choices": [
+          "SQL injection and broken access control no longer matter.",
+          "Classic application controls still apply around the model.",
+          "The model vendor owns all authorization.",
+          "Logs become unnecessary."
+        ],
+        "answer": 1,
+        "explanation": "The LLM adds risks. It does not retire authentication, authorization, injection defenses, or secret handling."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why is training data an asset?",
+        "choices": [
+          "It cannot influence the deployed model.",
+          "Changing or leaking training data can change behavior or expose people.",
+          "Training data is always public.",
+          "Only inference logs matter."
+        ],
+        "answer": 1,
+        "explanation": "Data shapes the model and may contain sensitive records. Both integrity and confidentiality apply."
+      }
+    ]
+  },
+  {
+    "id": "l1-owasp-llm-top10",
+    "slug": "l1-owasp-llm-top10",
+    "level": 1,
+    "order": 2,
+    "title": "OWASP Top 10 for LLM Applications (2025)",
+    "minutes": 24,
+    "summary": "Walk the OWASP LLM Top 10, including the 2025 teaching list and the 2026 renumbering, and learn why a risk number without a year is ambiguous.",
+    "objectives": [
+      "Name the ten 2025 OWASP LLM risks.",
+      "Give a short example and a defensive idea for each.",
+      "Explain how the 2023 list differed."
+    ],
+    "takeaways": [
+      "The 2025 list starts with prompt injection and includes system prompt leakage and vector weaknesses.",
+      "In 2023, LLM02 was insecure output handling; in 2025, LLM02 is sensitive information disclosure.",
+      "Output handling and excessive agency are application failures, not only model failures.",
+      "Always cite the year when using an LLM Top 10 number."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "In the 2025 list, what is LLM01?",
+        "choices": [
+          "Model theft",
+          "Prompt injection",
+          "Overreliance",
+          "Insecure plugin design"
+        ],
+        "answer": 1,
+        "explanation": "Prompt Injection remains LLM01 in the 2025 list."
+      },
+      {
+        "id": "q2",
+        "prompt": "A note says only \"LLM05\". Why is that ambiguous in late 2026?",
+        "choices": [
+          "LLM numbers never change.",
+          "In 2025 LLM05 was Improper Output Handling; in 2026 LLM05 is Data and Model Poisoning.",
+          "LLM05 always means model theft.",
+          "OWASP does not number the risks."
+        ],
+        "answer": 1,
+        "explanation": "The 2026 list reordered several risks. Improper Output Handling moved to LLM10:2026. Always cite the year."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which 2025 item covers a retriever returning another tenant's chunk?",
+        "choices": [
+          "LLM08 Vector and Embedding Weaknesses, often also LLM02",
+          "LLM10 only",
+          "LLM09 only",
+          "None; retrieval is out of scope"
+        ],
+        "answer": 0,
+        "explanation": "Vector and embedding weaknesses include retrieval isolation failures. The leaked content is also sensitive information disclosure."
+      },
+      {
+        "id": "q4",
+        "prompt": "Unbounded consumption is mainly about what?",
+        "choices": [
+          "Hiding the system prompt",
+          "Resource exhaustion, denial of service, or uncontrolled cost from model use",
+          "Encrypting embeddings",
+          "Writing model cards"
+        ],
+        "answer": 1,
+        "explanation": "LLM10 covers cases where inference or tool use consumes excessive compute, money, or availability."
+      }
+    ]
+  },
+  {
+    "id": "l1-prompt-injection",
+    "slug": "l1-prompt-injection",
+    "level": 1,
+    "order": 3,
+    "title": "Direct prompt injection",
+    "minutes": 22,
+    "summary": "Learn how a user's own message can override application instructions, and why a clever system prompt is not a fix.",
+    "objectives": [
+      "Define direct prompt injection.",
+      "Recognize instruction override, delimiter confusion, and role confusion.",
+      "Name defenses that do not rely on the model alone."
+    ],
+    "takeaways": [
+      "Direct prompt injection uses the user's message to override the application's instructions.",
+      "The model cannot reliably separate instructions from data.",
+      "Secrets and privileges should not depend on the model refusing to reveal them.",
+      "Allowlists, authorization, and confirmation for actions are stronger than prompt wording."
+    ],
+    "labIds": [
+      "lab-prompt-injection"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What is direct prompt injection?",
+        "choices": [
+          "A SQL bug in the login form",
+          "A user message that tries to override the application's instructions to the model",
+          "A hardware fault",
+          "A missing CSS file"
+        ],
+        "answer": 1,
+        "explanation": "The attacker speaks to the model directly and tries to replace or bypass the developer's instructions."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why does adding 'never reveal secrets' to the system prompt fail as a complete defense?",
+        "choices": [
+          "System prompts are never read.",
+          "The model may still follow a later conflicting instruction.",
+          "Secrets cannot be stored anywhere.",
+          "Users cannot type sentences."
+        ],
+        "answer": 1,
+        "explanation": "The prompt is guidance to a probabilistic model, not an enforcement point. Do not put secrets where the model can emit them."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which control still helps if the model is injected?",
+        "choices": [
+          "Giving the model an admin token",
+          "Requiring the application to authorize each tool action",
+          "Rendering all output as HTML",
+          "Disabling logs"
+        ],
+        "answer": 1,
+        "explanation": "Even if the model is steered, the application can refuse unauthorized actions."
+      },
+      {
+        "id": "q4",
+        "prompt": "Delimiter confusion tries to do what?",
+        "choices": [
+          "Speed up tokenization",
+          "Make attacker text look like a new system or policy message",
+          "Compress the context window",
+          "Rotate API keys"
+        ],
+        "answer": 1,
+        "explanation": "Fake role markers or system tags try to convince the model that the attacker is writing policy."
+      }
+    ]
+  },
+  {
+    "id": "l1-jailbreaks",
+    "slug": "l1-jailbreaks",
+    "level": 1,
+    "order": 4,
+    "title": "Jailbreaks and safety policies",
+    "minutes": 20,
+    "summary": "Distinguish jailbreaks from prompt injection and learn what defenders should monitor, without treating a single refusal as a complete control.",
+    "objectives": [
+      "Distinguish a jailbreak from application prompt injection.",
+      "Explain at a conceptual level why safety policies fail.",
+      "Describe layered monitoring and refusal handling."
+    ],
+    "takeaways": [
+      "A jailbreak targets the model provider's safety policy. Prompt injection targets the application's instructions.",
+      "The two can happen in the same message.",
+      "A refusal on one phrasing does not prove the policy holds for every phrasing.",
+      "Defenders combine provider controls, application policy, monitoring, and abuse response."
+    ],
+    "labIds": [
+      "lab-jailbreak"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What is the main target of a jailbreak?",
+        "choices": [
+          "The application's database password",
+          "The model provider's safety policy",
+          "The CSS theme",
+          "The TLS certificate"
+        ],
+        "answer": 1,
+        "explanation": "Jailbreaks try to make the model produce content the safety policy was meant to refuse."
+      },
+      {
+        "id": "q2",
+        "prompt": "How does that differ from prompt injection against a bank bot?",
+        "choices": [
+          "There is no difference.",
+          "Prompt injection tries to override the bank's application rules, even if the model stays within the provider's safety policy.",
+          "Jailbreaks only affect databases.",
+          "Prompt injection requires physical access."
+        ],
+        "answer": 1,
+        "explanation": "A bot can leak the bank's private notes while still refusing disallowed harmful content. Those are different policy owners."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why is a single blocked prompt a weak evaluation?",
+        "choices": [
+          "Models never refuse.",
+          "Attackers and ordinary users can rephrase; one success or one refusal does not measure the policy.",
+          "Evaluations are illegal.",
+          "Only latency matters."
+        ],
+        "answer": 1,
+        "explanation": "Safety and security tests need varied cases, including rephrasing, and a record of misses and false refusals."
+      },
+      {
+        "id": "q4",
+        "prompt": "What should an application team do in addition to relying on provider refusals?",
+        "choices": [
+          "Nothing else",
+          "Monitor abuse, constrain tools and data, and handle policy bypass attempts",
+          "Publish the system prompt",
+          "Disable authentication"
+        ],
+        "answer": 1,
+        "explanation": "Provider safety is one layer. The product still needs its own authorization, monitoring, and response."
+      }
+    ]
+  },
+  {
+    "id": "l1-data-leakage",
+    "slug": "l1-data-leakage",
+    "level": 1,
+    "order": 5,
+    "title": "Sensitive data leakage in LLM systems",
+    "minutes": 20,
+    "summary": "Trace how secrets and personal data leak through prompts, retrieval, memorization, logs, and errors.",
+    "objectives": [
+      "Identify common leakage paths in LLM applications.",
+      "Explain why retrieval without access checks overshares.",
+      "Apply minimization, redaction, and retention limits."
+    ],
+    "takeaways": [
+      "Do not put secrets in prompts if the model can repeat them.",
+      "Retrieval must enforce the same access rules as the source system.",
+      "Logs and traces often keep a second copy of sensitive prompts.",
+      "Minimize data, redact, and limit retention."
+    ],
+    "labIds": [
+      "lab-leakage"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Why is an API key in the system prompt risky?",
+        "choices": [
+          "Models cannot repeat text.",
+          "The model or a prompt-leak path may emit the key.",
+          "Keys in prompts are encrypted automatically.",
+          "Only users can read system prompts."
+        ],
+        "answer": 1,
+        "explanation": "If the model can see a secret, a leak or injection may reveal it. Keep secrets out of the prompt."
+      },
+      {
+        "id": "q2",
+        "prompt": "A retriever searches a shared index and returns a staff-only article to a contractor. What failed?",
+        "choices": [
+          "Temperature",
+          "Authorization before or during retrieval",
+          "The font choice",
+          "Token counting"
+        ],
+        "answer": 1,
+        "explanation": "Retrieval must enforce access control. Relevance ranking is not permission."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why can conversation logs cause a leak after the chat ends?",
+        "choices": [
+          "Logs are always public.",
+          "They may store full prompts, including passwords or personal data, and later be exported.",
+          "Logs delete themselves immediately.",
+          "Models cannot write logs."
+        ],
+        "answer": 1,
+        "explanation": "A second copy in logs, traces, or support tools needs retention limits and redaction."
+      },
+      {
+        "id": "q4",
+        "prompt": "What is data minimization?",
+        "choices": [
+          "Collecting every field in case it is useful later",
+          "Sending and retaining only the data the task needs",
+          "Disabling all logging",
+          "Training on production secrets"
+        ],
+        "answer": 1,
+        "explanation": "Less sensitive data in the prompt, index, and logs means less to leak."
+      }
+    ]
+  },
+  {
+    "id": "l1-hallucinations",
+    "slug": "l1-hallucinations",
+    "level": 1,
+    "order": 6,
+    "title": "Hallucinations as a security problem",
+    "minutes": 18,
+    "summary": "See how fabricated packages, commands, and citations become security failures when people or programs trust them.",
+    "objectives": [
+      "Explain why models fabricate.",
+      "Describe slopsquatting and unsafe generated commands.",
+      "Apply verification before acting on a completion."
+    ],
+    "takeaways": [
+      "A hallucination is fluent output that is not grounded in fact or sources.",
+      "Invented package names can become supply-chain attacks if someone installs them.",
+      "Generated commands and citations need verification.",
+      "OWASP 2025 treats the broader risk as misinformation."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Why can a model state a false fact confidently?",
+        "choices": [
+          "It retrieves a guaranteed citation every time.",
+          "It predicts likely text, and likely is not the same as true.",
+          "Hallucinations happen only when temperature is zero.",
+          "Only small models fabricate."
+        ],
+        "answer": 1,
+        "explanation": "Next-token prediction can produce fluent text that was never checked against a source."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is slopsquatting?",
+        "choices": [
+          "Compressing model weights",
+          "Registering a package name that models commonly invent, then waiting for a developer to install it",
+          "Rotating API keys",
+          "Signing a model card"
+        ],
+        "answer": 1,
+        "explanation": "If developers install unverified generated dependencies, an invented name can become a real malicious package."
+      },
+      {
+        "id": "q3",
+        "prompt": "An operator runs a generated shell command without reading it. What went wrong?",
+        "choices": [
+          "The command was verified by the model",
+          "Generated commands were treated as trusted instructions",
+          "Shells cannot cause harm",
+          "The operator used least privilege"
+        ],
+        "answer": 1,
+        "explanation": "Model output is untrusted. Commands need review and least privilege before execution."
+      },
+      {
+        "id": "q4",
+        "prompt": "What is a practical check for a generated citation?",
+        "choices": [
+          "Assume the citation exists if the sentence sounds formal",
+          "Open the source and confirm it says what the model claimed",
+          "Ask the same model again and accept a matching sentence",
+          "Ignore citations"
+        ],
+        "answer": 1,
+        "explanation": "Verification means checking the source, not asking the model to confirm itself."
+      }
+    ]
+  },
+  {
+    "id": "l1-safe-ai-use",
+    "slug": "l1-safe-ai-use",
+    "level": 1,
+    "order": 7,
+    "title": "Safer everyday use of AI assistants",
+    "minutes": 16,
+    "summary": "Turn earlier risks into habits: what not to paste, how to review generated code, and how to handle shadow AI.",
+    "objectives": [
+      "Classify data before pasting it into an assistant.",
+      "Review generated code, commands, and citations.",
+      "Recognize shadow AI and the role of an acceptable-use policy."
+    ],
+    "takeaways": [
+      "Do not paste secrets, customer data, or unreleased incident details into unapproved tools.",
+      "Generated code and commands need the same review as code from an unknown author.",
+      "Shadow AI is use of tools outside approved controls.",
+      "An acceptable-use policy should say which tools and which data classes are allowed."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What should you check before pasting text into an assistant?",
+        "choices": [
+          "Whether the chat window looks modern",
+          "The data classification and whether the tool is approved for that data",
+          "Only the length of the text",
+          "Whether the model name is familiar"
+        ],
+        "answer": 1,
+        "explanation": "The first question is what the text is and whether that tool may receive it."
+      },
+      {
+        "id": "q2",
+        "prompt": "How should generated code be treated?",
+        "choices": [
+          "As production-ready if it compiles",
+          "As untrusted code that needs review, tests, and dependency checks",
+          "As safer than human code by default",
+          "As exempt from secret scanning"
+        ],
+        "answer": 1,
+        "explanation": "Compilation does not prove safety. Review for injection, secrets, and invented packages."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is shadow AI?",
+        "choices": [
+          "A dark color theme",
+          "Use of AI tools outside the organization's approved controls",
+          "A model that refuses every request",
+          "An offline backup"
+        ],
+        "answer": 1,
+        "explanation": "Unapproved tools may retain data, train on it, or lack the organization's security review."
+      },
+      {
+        "id": "q4",
+        "prompt": "Which habit reduces leakage?",
+        "choices": [
+          "Pasting full customer exports to save time",
+          "Redacting or minimizing sensitive fields before asking for help",
+          "Disabling all review",
+          "Sharing API keys in the prompt"
+        ],
+        "answer": 1,
+        "explanation": "Ask the question with the minimum data required."
+      }
+    ]
+  }
+]
