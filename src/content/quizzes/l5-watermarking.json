@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "A statistical text watermark detector mainly checks:",
+    "choices": [
+      "Whether the prose is true",
+      "Whether a keyed signal, such as a green-token bias, is present",
+      "Whether the author is famous",
+      "Whether the file is encrypted"
+    ],
+    "answer": 1,
+    "explanation": "Kirchenbauer and colleagues described a green-list watermark and detector in 2023."
+  },
+  {
+    "id": "q2",
+    "prompt": "A short passage is hard to watermark because:",
+    "choices": [
+      "Short text cannot be tokenized",
+      "There may be too little signal for a confident detection",
+      "Detectors refuse short text by law",
+      "Keys do not work below 100 pages"
+    ],
+    "answer": 1,
+    "explanation": "Detection confidence depends on having enough marked tokens."
+  },
+  {
+    "id": "q3",
+    "prompt": "Missing C2PA credentials prove that a photo is fake.",
+    "choices": [
+      "True",
+      "False, many legitimate files have never carried credentials",
+      "True if the photo is old",
+      "True if the caption is short"
+    ],
+    "answer": 1,
+    "explanation": "Absence of credentials is not evidence of fakery."
+  },
+  {
+    "id": "q4",
+    "prompt": "A valid content credential proves:",
+    "choices": [
+      "That the depicted event happened",
+      "That a key signed a statement about a file, which a verifier can check",
+      "That the publisher is unbiased",
+      "That no edit occurred unless the manifest says so and the signature holds"
+    ],
+    "answer": 1,
+    "explanation": "Credentials bind a signed claim to a file. They do not make the claim true by themselves."
+  },
+  {
+    "id": "q5",
+    "prompt": "Why does a watermark false positive matter?",
+    "choices": [
+      "It slows the GPU",
+      "It can wrongly accuse a person of using a generator",
+      "It deletes the key",
+      "It improves fluency"
+    ],
+    "answer": 1,
+    "explanation": "An accusation needs the detector's error rate, not only a positive result."
+  },
+  {
+    "id": "q6",
+    "prompt": "A model hash in a registry helps you detect:",
+    "choices": [
+      "Whether the model is fair",
+      "Whether the deployed file matches the artifact that was evaluated",
+      "Whether users liked the answer",
+      "Whether epsilon is small"
+    ],
+    "answer": 1,
+    "explanation": "Provenance of weights starts with integrity of the artifact."
+  },
+  {
+    "id": "q7",
+    "prompt": "Paraphrase can weaken a text watermark because:",
+    "choices": [
+      "It changes the page font",
+      "It can replace the token choices that carried the signal",
+      "It adds a C2PA manifest",
+      "It increases epsilon"
+    ],
+    "answer": 1,
+    "explanation": "Editing that changes tokens can reduce the detectable signal."
+  }
+]

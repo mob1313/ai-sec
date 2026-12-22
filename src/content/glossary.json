@@ -567,5 +567,65 @@
       "RAG",
       "Authorization"
     ]
+  },
+  {
+    "term": "Multimodal injection",
+    "definition": "Multimodal injection happens when text extracted or perceived from an image, audio clip, or document steers a model. The extracted text is untrusted input.",
+    "related": ["Indirect prompt injection", "Prompt injection"]
+  },
+  {
+    "term": "Tool poisoning",
+    "definition": "Tool poisoning hides instructions in a tool description so a model may follow them. The host should show the description, pin the schema, and authorize the call.",
+    "related": ["MCP", "Confused deputy"]
+  },
+  {
+    "term": "Certified robustness",
+    "definition": "Certified robustness is a proof, under stated assumptions, that no attack inside a budget can change a decision. The proof does not cover attacks outside that budget.",
+    "related": ["Adversarial example", "FGSM"]
+  },
+  {
+    "term": "Randomized smoothing",
+    "definition": "Randomized smoothing builds a classifier that votes over noisy copies of an input. The certificate applies to that smoothed classifier and its sampling procedure.",
+    "related": ["Certified robustness"]
+  },
+  {
+    "term": "Watermark",
+    "definition": "A content watermark is a detectable signal added during generation. A detector score is statistical evidence, not proof that a statement is true.",
+    "related": ["Provenance"]
+  },
+  {
+    "term": "C2PA",
+    "definition": "C2PA content credentials bind a signed manifest to a file. A valid credential shows that a key signed claims about the file. A missing credential does not prove the file is fake.",
+    "related": ["Provenance", "Watermark"]
+  },
+  {
+    "term": "Model inversion",
+    "definition": "Model inversion tries to reconstruct an input associated with a model output or class. The reconstruction may be an average rather than one training record.",
+    "related": ["Membership inference", "Training-data extraction"]
+  },
+  {
+    "term": "Epsilon",
+    "definition": "In differential privacy, epsilon bounds how much one person can change the probability of an output. Smaller epsilon is a stronger bound and usually needs more noise.",
+    "related": ["Differential privacy"]
+  },
+  {
+    "term": "Fine-tuning",
+    "definition": "Fine-tuning continues training on a smaller dataset. A weight change can weaken refusals, so the new model needs a fresh safety evaluation.",
+    "related": ["Training", "Alignment"]
+  },
+  {
+    "term": "Alignment",
+    "definition": "Alignment is the effort to make model behavior match intended rules, including refusals. Alignment can regress when weights, prompts, or tools change.",
+    "related": ["Fine-tuning", "Jailbreak"]
+  },
+  {
+    "term": "Incident response",
+    "definition": "Incident response preserves evidence, contains the harmful path, and restores service only after a retest. For AI systems, the prompt, retrieval hits, and tool calls are part of the evidence.",
+    "related": ["Red team", "Rules of engagement"]
+  },
+  {
+    "term": "Coordinated disclosure",
+    "definition": "Coordinated disclosure reports a vulnerability privately and gives the owner a chance to investigate before a public write-up.",
+    "related": ["Rules of engagement", "Red team"]
   }
 ]

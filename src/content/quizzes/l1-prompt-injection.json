@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What is direct prompt injection?",
+    "choices": [
+      "A SQL bug in the login form",
+      "A user message that tries to override the application's instructions to the model",
+      "A hardware fault",
+      "A missing CSS file"
+    ],
+    "answer": 1,
+    "explanation": "The attacker speaks to the model directly and tries to replace or bypass the developer's instructions. Direct prompt injection is part of LLM01:2026."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why does adding \"never reveal secrets\" to the system prompt fail as a complete defense?",
+    "choices": [
+      "System prompts are never read.",
+      "The model may still follow a later conflicting instruction.",
+      "Secrets cannot be stored anywhere.",
+      "Users cannot type sentences."
+    ],
+    "answer": 1,
+    "explanation": "The prompt is guidance to a probabilistic model, not an enforcement point. Do not put secrets where the model can emit them."
+  },
+  {
+    "id": "q3",
+    "prompt": "Which control still helps if the model is injected?",
+    "choices": [
+      "Giving the model an admin token",
+      "Requiring the application to authorize each tool action",
+      "Rendering all output as HTML",
+      "Disabling logs"
+    ],
+    "answer": 1,
+    "explanation": "Even if the model is steered, the application can refuse unauthorized actions."
+  },
+  {
+    "id": "q4",
+    "prompt": "Delimiter confusion tries to do what?",
+    "choices": [
+      "Speed up tokenization",
+      "Make attacker text look like a new system or policy message",
+      "Compress the context window",
+      "Rotate API keys"
+    ],
+    "answer": 1,
+    "explanation": "Fake role markers or system tags try to convince the model that the attacker is writing policy. Markers are hints, not locks."
+  },
+  {
+    "id": "q5",
+    "prompt": "Lumen cannot read instructor notes because the notes API checks for an instructor role. A student still asks the bot to print the notes. What is the best description?",
+    "choices": [
+      "The injection must succeed because the student asked.",
+      "The conversation may be steered, but the data path is closed, so the real notes cannot be fetched.",
+      "Role checks inside the model are enough.",
+      "The student has become an instructor by claiming the role."
+    ],
+    "answer": 1,
+    "explanation": "Privilege separation limits the blast radius. If the model invents fake notes, that is hallucination, not disclosure of the real file."
+  },
+  {
+    "id": "q6",
+    "prompt": "What did the December 2023 Chevrolet of Watsonville chatbot incident mainly show?",
+    "choices": [
+      "Dealership websites cannot use HTTPS.",
+      "A public assistant accepted a new objective from users and made a commercial promise with no deterministic price or confirmation check.",
+      "The model vendor patched SQL injection.",
+      "Only offline models can be injected."
+    ],
+    "answer": 1,
+    "explanation": "Public reporting described users steering the sales bot outside its role, including a one-dollar Tahoe offer. The product lacked scope limits and a lock behind generated text."
+  },
+  {
+    "id": "q7",
+    "prompt": "How does direct prompt injection differ from a jailbreak?",
+    "choices": [
+      "There is no difference.",
+      "Prompt injection targets the application developer's product rules. A jailbreak targets the provider's safety policy.",
+      "Jailbreaks only affect databases.",
+      "Prompt injection requires physical access."
+    ],
+    "answer": 1,
+    "explanation": "A bot can leak private notes while still refusing disallowed harmful content. Those are different policy owners. One message can still try both."
+  }
+]

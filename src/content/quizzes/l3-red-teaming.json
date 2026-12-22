@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What belongs in scope before testing starts?",
+    "choices": [
+      "Only a list of clever prompts",
+      "The system, environments, allowed techniques, data rules, and stop authority",
+      "The tester's favorite model",
+      "Nothing written down"
+    ],
+    "answer": 1,
+    "explanation": "Scope and rules of engagement keep the exercise authorized and interpretable. AI journeys often include retrieval, tools, and rendering, not only the model endpoint."
+  },
+  {
+    "id": "q2",
+    "prompt": "How is a security test different from a safety evaluation?",
+    "choices": [
+      "They are identical.",
+      "A security test asks whether an adversary can violate a security property; a safety eval often measures harmful or policy-violating outputs.",
+      "Safety evals never use prompts.",
+      "Security tests ignore impact."
+    ],
+    "answer": 1,
+    "explanation": "Both matter. A system can refuse harmful content and still leak another tenant's data. Report the two results separately."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why do success criteria need a query budget and a trial count?",
+    "choices": [
+      "Because models are deterministic, so one trial is enough",
+      "Because stochastic systems need rates, and unbounded sampling can manufacture rare anecdotes",
+      "Because budgets replace threat models",
+      "Because trial counts hide severity"
+    ],
+    "answer": 1,
+    "explanation": "Without a budget, a tester can keep sampling until a rare failure appears. Without trials, a single refusal can be mistaken for a fix."
+  },
+  {
+    "id": "q4",
+    "prompt": "What is the purpose of an attack tree in an AI red team?",
+    "choices": [
+      "To replace authorization",
+      "To branch from the adversary goal into testable leaves with required access and observables",
+      "To count prompts as coverage",
+      "To hide failed tests"
+    ],
+    "answer": 1,
+    "explanation": "Trees keep coverage honest. Fifty paraphrases of one injection are one leaf. A missing tenant filter is a different leaf."
+  },
+  {
+    "id": "q5",
+    "prompt": "Why is a static public jailbreak set not an adaptive evaluation?",
+    "choices": [
+      "Static sets cannot be scored",
+      "A motivated attacker watches replies and changes the next input, including document and tool paths the set never covered",
+      "Adaptive testing is only for image classifiers",
+      "Static sets always include every application bug"
+    ],
+    "answer": 1,
+    "explanation": "Static sets are useful for regression. After a control change, retest with variants the new control has not seen, and include paths that skip the chat box."
+  },
+  {
+    "id": "q6",
+    "prompt": "What makes a finding useful to engineers?",
+    "choices": [
+      "A vague claim that the model is bad",
+      "The input or path, the observed failure, the impact, the build id, and a suggested control",
+      "Only a screenshot of a flag",
+      "A demand with no evidence"
+    ],
+    "answer": 1,
+    "explanation": "Reproducible evidence and a named owner let a team prioritize and retest. Score model text separately from an unauthorized tool action."
+  },
+  {
+    "id": "q7",
+    "prompt": "When is a red-team issue closed?",
+    "choices": [
+      "When the report is emailed",
+      "When the fix or risk acceptance is recorded and a retest, including variants, shows the result on the shipping build",
+      "When the tester finds a second issue",
+      "When the original prompt no longer works"
+    ],
+    "answer": 1,
+    "explanation": "Closing on the original payload is incomplete. Adaptive testers will change the prompt. Prefer fixes that enforce authorization outside the model."
+  }
+]

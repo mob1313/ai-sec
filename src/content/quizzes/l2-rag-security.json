@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "When must a RAG system enforce document access?",
+    "choices": [
+      "Only in the user interface after the answer is shown.",
+      "Never, because embeddings are anonymous.",
+      "At retrieval time, before chunks enter the prompt.",
+      "Only for administrators."
+    ],
+    "answer": 2,
+    "explanation": "If a forbidden chunk reaches the prompt, the model may reveal it. Filter before retrieval results are used. Hiding the citation later does not undo the leak."
+  },
+  {
+    "id": "q2",
+    "prompt": "In the 2026 OWASP list, which identifier covers vector and embedding weaknesses?",
+    "choices": [
+      "LLM08:2026",
+      "LLM09:2026",
+      "LLM05:2026",
+      "LLM02:2026"
+    ],
+    "answer": 1,
+    "explanation": "Vector and Embedding Weaknesses is LLM09:2026. In 2025 the same risk was LLM08:2025. In 2026, LLM08 is Hidden Context Exposure."
+  },
+  {
+    "id": "q3",
+    "prompt": "What did the PoisonedRAG research show about corpus size?",
+    "choices": [
+      "A corpus with millions of texts cannot be influenced by a few planted documents.",
+      "Poisoning requires retraining the base model.",
+      "Citations automatically block poisoned documents.",
+      "A few injected texts can still steer answers for chosen questions because retrieval returns nearest neighbors, not a uniform sample."
+    ],
+    "answer": 3,
+    "explanation": "Similarity search can rank a small planted set first for a target question. Size of the corpus is not a defense by itself."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why should stored embeddings be treated as sensitive?",
+    "choices": [
+      "Research on embedding inversion showed that vectors can reveal much of the original text, including personal details.",
+      "Embeddings are one-way hashes that cannot be related to text.",
+      "Only images can be inverted.",
+      "Vector databases cannot be copied."
+    ],
+    "answer": 0,
+    "explanation": "Morris et al. recovered a large share of short inputs from embeddings. Treat vectors and any API that returns them like the chunk text."
+  },
+  {
+    "id": "q5",
+    "prompt": "Why is a model-written citation not proof?",
+    "choices": [
+      "Citations are always verified by the model.",
+      "Citations replace access control.",
+      "The model can cite a document loosely or invent a trusted-looking source name.",
+      "Users cannot read citations."
+    ],
+    "answer": 2,
+    "explanation": "Build citations from retrieval metadata, then check that the cited span exists in that version and supports the claim."
+  },
+  {
+    "id": "q6",
+    "prompt": "A tenant filter runs only in the citation UI after generation. What can still go wrong?",
+    "choices": [
+      "Nothing, because the user never sees the other tenant's title.",
+      "The model may already have quoted or paraphrased another tenant's chunk.",
+      "The embedding model will refuse the query.",
+      "The index will delete the foreign chunk automatically."
+    ],
+    "answer": 1,
+    "explanation": "Authorization after generation is a display rule. The leak happens when the unauthorized chunk enters the prompt."
+  },
+  {
+    "id": "q7",
+    "prompt": "Source document permissions change after chunks were indexed. What should the RAG system do?",
+    "choices": [
+      "Keep serving the old chunks until the next annual rebuild.",
+      "Ask the model to remember the old ACL.",
+      "Return raw vectors so the client can filter.",
+      "Update or rebuild affected chunks, and re-check the source system when a citation is opened."
+    ],
+    "answer": 3,
+    "explanation": "Indexed copies have their own lifetime. Stale ACL labels can keep a revoked document retrievable unless the index and the source check stay in sync."
+  }
+]

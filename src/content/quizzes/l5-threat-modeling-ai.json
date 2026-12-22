@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What should an AI threat model start from?",
+    "choices": [
+      "The model brand name",
+      "The decision the system influences and the assets around it",
+      "The color palette",
+      "The number of GPUs"
+    ],
+    "answer": 1,
+    "explanation": "Impact depends on the decision, not on the model label."
+  },
+  {
+    "id": "q2",
+    "prompt": "Which asset is easy to miss in a classic web threat model?",
+    "choices": [
+      "The login form",
+      "Training data, prompts, retrieved documents, and tool credentials",
+      "The home page title",
+      "The favicon"
+    ],
+    "answer": 1,
+    "explanation": "AI systems add assets that ordinary web reviews often skip."
+  },
+  {
+    "id": "q3",
+    "prompt": "A resume that contains hidden instructions is primarily:",
+    "choices": [
+      "A font problem",
+      "An untrusted-input abuse case against the hiring assistant",
+      "Proof the candidate is qualified",
+      "A network outage"
+    ],
+    "answer": 1,
+    "explanation": "The document can steer the summary or a tool if the application trusts it."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why rank abuse cases?",
+    "choices": [
+      "So every case gets the same slogan",
+      "So impact and reachability decide what to test and fix first",
+      "So the model can rank them unsupervised",
+      "So logs can be deleted"
+    ],
+    "answer": 1,
+    "explanation": "Engineering time should follow harm and reachability."
+  },
+  {
+    "id": "q5",
+    "prompt": "When should the threat model be updated?",
+    "choices": [
+      "Only at the annual audit",
+      "When tools, data sources, callers, memory, or file types change",
+      "Only if the UI color changes",
+      "Never, if the first model was reviewed"
+    ],
+    "answer": 1,
+    "explanation": "A new input path is a new threat model."
+  },
+  {
+    "id": "q6",
+    "prompt": "ATLAS is most useful in threat modeling when:",
+    "choices": [
+      "It replaces the list of assets",
+      "It helps name AI-specific steps after the abuse case is written",
+      "It certifies the product",
+      "It sets the EU AI Act dates"
+    ],
+    "answer": 1,
+    "explanation": "Taxonomy supports the model. It does not replace it."
+  },
+  {
+    "id": "q7",
+    "prompt": "A control that exists only as a prompt sentence should be marked:",
+    "choices": [
+      "Enforced",
+      "Unenforced until code or configuration backs it",
+      "Certified",
+      "Out of scope"
+    ],
+    "answer": 1,
+    "explanation": "A request to the model is not the same as an application control."
+  }
+]

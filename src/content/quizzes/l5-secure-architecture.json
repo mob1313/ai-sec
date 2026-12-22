@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Where should a customer-facing app decide whether a refund is allowed?",
+    "choices": [
+      "In the model proposal only",
+      "In the application service that owns refunds",
+      "In the chat transcript",
+      "In the CSS"
+    ],
+    "answer": 1,
+    "explanation": "The model may propose. The service that owns the action decides."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why is asking the model to filter unauthorized documents a weak control?",
+    "choices": [
+      "Models cannot read documents",
+      "The retriever should never have returned unauthorized documents",
+      "Filters make retrieval faster",
+      "Documents have no owners"
+    ],
+    "answer": 1,
+    "explanation": "Authorization belongs in retrieval, before the text reaches the model."
+  },
+  {
+    "id": "q3",
+    "prompt": "What is wrong with putting an API key in the system prompt?",
+    "choices": [
+      "Prompts are always public, and the model may reveal or misuse the secret",
+      "Keys make prompts shorter",
+      "Models cannot read keys",
+      "TLS stops working"
+    ],
+    "answer": 0,
+    "explanation": "A secret in the prompt is available to the model context and can leak."
+  },
+  {
+    "id": "q4",
+    "prompt": "Long-term memory is risky when:",
+    "choices": [
+      "It is stored on disk",
+      "One session can write text that later becomes another session's instruction",
+      "It uses UTF-8",
+      "It is backed up"
+    ],
+    "answer": 1,
+    "explanation": "Memory can persist injection and cross account boundaries."
+  },
+  {
+    "id": "q5",
+    "prompt": "Which output path needs encoding or sanitizing?",
+    "choices": [
+      "Only outputs shown to administrators",
+      "Any path where model text is interpreted by a browser, shell, or query",
+      "Only image outputs",
+      "Only empty outputs"
+    ],
+    "answer": 1,
+    "explanation": "The destination determines the injection risk."
+  },
+  {
+    "id": "q6",
+    "prompt": "A guardrail classifier is best described as:",
+    "choices": [
+      "A complete architecture",
+      "One layer that can miss paraphrases and still needs privilege limits behind it",
+      "A replacement for authentication",
+      "A database index"
+    ],
+    "answer": 1,
+    "explanation": "Filters help and fail open in places. They should not be the only control."
+  },
+  {
+    "id": "q7",
+    "prompt": "What belongs in the security log?",
+    "choices": [
+      "Only the final sentence",
+      "Caller, retrieval ids, tool arguments, and the authorization decision",
+      "The user password",
+      "The page theme"
+    ],
+    "answer": 1,
+    "explanation": "The decision trail matters more than the prose alone."
+  }
+]

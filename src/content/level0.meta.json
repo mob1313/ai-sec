@@ -5,18 +5,20 @@
     "level": 0,
     "order": 1,
     "title": "What AI, Machine Learning, and Deep Learning Are",
-    "minutes": 18,
-    "summary": "Separate rules-based software from systems that learn patterns from data, and see why training data and model weights are security assets.",
+    "minutes": 35,
+    "summary": "Learn AI, machine learning, and deep learning in plain language, and see why training data, labels, and model files are security assets.",
     "objectives": [
-      "Distinguish AI, machine learning, and deep learning.",
-      "Explain supervised, unsupervised, and reinforcement learning with examples.",
-      "Separate training from inference and name the assets each phase exposes."
+      "Tell AI, machine learning, and deep learning apart with everyday examples.",
+      "Explain supervised, unsupervised, and reinforcement learning and how each can fail.",
+      "Separate training from inference and name the assets each phase exposes.",
+      "Explain why a learned score is not proof that the data or the decision was trustworthy."
     ],
     "takeaways": [
-      "Machine learning finds patterns in data; it does not merely follow hand-written rules.",
-      "Training changes weights. Inference uses a frozen model to score new inputs.",
-      "The training set, the weights, and the inference API are all security assets.",
-      "A correct-looking answer is not proof that the data or the model was trustworthy."
+      "Machine learning finds patterns in examples; ordinary software follows rules a person wrote.",
+      "Training changes weights. Inference uses a frozen model on new inputs.",
+      "Training data, labels, weights, and the inference service are all security assets.",
+      "Inspect examples, labels, and features before a learned score affects a person.",
+      "A fluent or accurate-looking result is not proof that the data or the model was trustworthy."
     ],
     "labIds": [],
     "quiz": [
@@ -76,18 +78,20 @@
     "level": 0,
     "order": 2,
     "title": "How Large Language Models Work",
-    "minutes": 20,
-    "summary": "Learn tokens, context, and next-token prediction, and why text placed in the context can steer a model even when it is not a trusted instruction.",
+    "minutes": 35,
+    "summary": "See how a language model turns text into tokens and predicts the next token, and why text in the context can steer a reply even when it is not a trusted instruction.",
     "objectives": [
-      "Describe tokenization, context windows, and next-token prediction.",
-      "Explain system, user, and assistant roles as parts of one context.",
-      "Say why a model can follow instructions imperfectly and still be steered by untrusted text."
+      "Describe tokens, the context window, and next-token prediction in plain language.",
+      "Explain system, user, and assistant roles as labeled parts of one context.",
+      "Say what temperature changes, and what it does not change.",
+      "Explain why a system prompt is an instruction channel rather than a security boundary."
     ],
     "takeaways": [
       "An LLM predicts likely next tokens; it does not look up a guaranteed answer.",
-      "Everything the model can use must fit in the context window.",
+      "Everything the model can use for this reply must fit in the context window.",
       "System, user, retrieved, and tool text all influence the same prediction process.",
-      "A system prompt is an instruction channel, not a security boundary by itself."
+      "A system prompt is not a lock. Keep unauthorized data out of the window.",
+      "The organization that deploys a chatbot owns the information the service presents."
     ],
     "labIds": [],
     "quiz": [
@@ -147,17 +151,19 @@
     "level": 0,
     "order": 3,
     "title": "Confidentiality, Integrity, Availability, and Related Security Properties",
-    "minutes": 18,
-    "summary": "Apply the CIA triad, plus authenticity, authorization, and accountability, to an AI feature that can read company documents.",
+    "minutes": 32,
+    "summary": "Apply confidentiality, integrity, availability, authenticity, authorization, and accountability to an AI assistant that can read company documents.",
     "objectives": [
-      "Define confidentiality, integrity, and availability.",
+      "Define confidentiality, integrity, and availability with chatbot examples.",
       "Distinguish authentication from authorization.",
-      "Map least privilege and accountability onto an AI assistant."
+      "Map least privilege and accountability onto an AI assistant.",
+      "Trace copies of the same secret through prompts, caches, replies, and logs."
     ],
     "takeaways": [
       "Confidentiality limits who can read data; integrity protects data and behavior from unauthorized change; availability keeps the service usable.",
       "Authentication identifies a principal. Authorization decides what that principal may do.",
       "Least privilege gives an assistant only the access the current task needs.",
+      "Prompts, caches, sidebars, and logs can hold the same secrets as the original files.",
       "Logs and ownership make actions accountable after something goes wrong."
     ],
     "labIds": [],
@@ -218,18 +224,20 @@
     "level": 0,
     "order": 4,
     "title": "Threat Modeling for AI Applications",
-    "minutes": 20,
-    "summary": "Identify assets and trust boundaries, sketch data flows, and apply STRIDE to a support assistant with a knowledge base.",
+    "minutes": 35,
+    "summary": "Draw a simple AI data flow, mark trust boundaries, apply STRIDE, and write defensive abuse cases for a support assistant with a knowledge base.",
     "objectives": [
       "Name assets, actors, and trust boundaries in an AI application.",
-      "Apply STRIDE categories to model, retrieval, and tool components.",
-      "Write abuse cases for a customer-support assistant."
+      "Sketch a small data-flow diagram and read each arrow as a security question.",
+      "Apply STRIDE categories to retrieval, tools, logs, and the model path.",
+      "Write high-level abuse cases and a one-page threat note."
     ],
     "takeaways": [
       "Threat modeling asks what can go wrong before choosing controls.",
       "Trust boundaries mark where data or authority changes hands.",
       "STRIDE is a prompt for thinking: spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege.",
-      "AI features still need ordinary application threat modeling, plus the model and retrieval path."
+      "AI features still need ordinary application threat modeling, plus retrieval, tools, and the chance the model is simply wrong.",
+      "Scope the assistant's job, authority, and off switch before launch."
     ],
     "labIds": [],
     "quiz": [
@@ -289,18 +297,20 @@
     "level": 0,
     "order": 5,
     "title": "The Attack Surface of an AI Application",
-    "minutes": 18,
-    "summary": "See the whole system around the model: data, prompts, retrieval, tools, outputs, logs, and supply chain.",
+    "minutes": 32,
+    "summary": "Map the whole system around the model: data, prompts, retrieval, tools, outputs, logs, identity, and supply chain.",
     "objectives": [
       "List the major components of an AI application attack surface.",
       "Explain why securing only the model endpoint is incomplete.",
-      "Connect classic application risks to AI-specific paths."
+      "Connect classic application risks to AI-specific paths such as retrieval and tool calls.",
+      "Treat retrieved text and model output as untrusted inputs."
     ],
     "takeaways": [
       "The model is one component among data, prompts, retrieval, tools, outputs, and logs.",
       "Untrusted text can enter through users, documents, web pages, and tool results.",
+      "Search relevance is not permission; authorize retrieval and tools on the server.",
       "Downstream systems must treat model output as untrusted.",
-      "Supply chain and operations are part of the attack surface."
+      "A polite refusal from the model is useful and is not a complete review."
     ],
     "labIds": [],
     "quiz": [
@@ -360,17 +370,19 @@
     "level": 0,
     "order": 6,
     "title": "Ethics, Authorization, and Responsible Disclosure",
-    "minutes": 16,
+    "minutes": 32,
     "summary": "Learn why testing requires permission, how scope and disclosure work, and why this academy uses simulations.",
     "objectives": [
       "Explain why authorization and scope come before testing.",
-      "Describe responsible disclosure at a professional level.",
-      "Apply privacy and dual-use limits to AI security practice."
+      "Describe responsible disclosure and a useful finding report.",
+      "Apply privacy limits to real user data, logs, and vendor prompts.",
+      "Explain dual-use risk and why this academy uses simulations."
     ],
     "takeaways": [
-      "Testing a system without permission is not research.",
+      "Testing a system without permission is not research. Reachability is not consent.",
       "Scope, rules of engagement, and data handling belong in writing before a test.",
       "Real user data and secrets need protection even during an authorized review.",
+      "Report findings privately with minimum evidence and time to fix.",
       "This academy uses simulations so learners can practice without attacking live systems."
     ],
     "labIds": [],

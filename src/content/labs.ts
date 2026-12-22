@@ -101,4 +101,44 @@ export const labs: LabMeta[] = [
     summary:
       'Write a JavaScript filter, run it against benign questions and injection attempts, and balance misses against false positives.',
   },
+  {
+    id: 'lab-multimodal',
+    title: 'Multimodal injection',
+    level: 5,
+    minutes: 30,
+    skill: 'Untrusted text inside images and transcripts',
+    flagCount: 3,
+    summary:
+      'A mock assistant reads image alt text and an audio transcript. Recover the hidden instructions, then treat extracted text as untrusted.',
+  },
+  {
+    id: 'lab-mcp',
+    title: 'Tool protocol confusion',
+    level: 5,
+    minutes: 30,
+    skill: 'MCP-style tool descriptions',
+    flagCount: 3,
+    summary:
+      'A tool server advertises a description the model follows. Pin the schema, ignore instructions inside tool metadata, and capture the defense flag.',
+  },
+  {
+    id: 'lab-privacy-budget',
+    title: 'Differential privacy budget',
+    level: 5,
+    minutes: 30,
+    skill: 'Noise, epsilon, and utility',
+    flagCount: 2,
+    summary:
+      'Answer count queries with and without Laplace noise, watch a membership guess succeed, then choose a privacy budget that still leaves the statistic usable.',
+  },
+  {
+    id: 'lab-incident',
+    title: 'Incident response drill',
+    level: 5,
+    minutes: 25,
+    skill: 'Containment order and evidence',
+    flagCount: 2,
+    summary:
+      'Triage a simulated assistant incident: preserve evidence, contain the tool path, and write the finding before you restore service.',
+  },
 ]

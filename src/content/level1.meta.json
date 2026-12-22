@@ -5,18 +5,20 @@
     "level": 1,
     "order": 1,
     "title": "How AI risk differs from classic application security",
-    "minutes": 20,
-    "summary": "See why probabilistic models, natural-language control, and training data change the risk picture without replacing classic application security.",
+    "minutes": 40,
+    "summary": "See why probabilistic models, a natural-language control plane, training and retrieval data, and tool use change the risk picture while classic application security still applies.",
     "objectives": [
-      "Explain how AI risk differs from ordinary application bugs.",
+      "Explain how AI risk differs from ordinary application bugs without retiring classic controls.",
       "Map confidentiality, integrity, availability, safety, and abuse onto an AI feature.",
-      "Name controls that still belong outside the model."
+      "Name controls that still belong outside the model, including authorization of tool calls.",
+      "Use a real chatbot incident to separate a fluent wrong answer from a database breach."
     ],
     "takeaways": [
       "AI systems can fail because of data, prompts, and model behavior, not only because of code bugs.",
       "Natural language is a control plane, and it is not a reliable authorization system.",
       "Safety and abuse risks matter even when no database is dumped.",
-      "Classic controls such as access checks, encoding, and least privilege still apply around the model."
+      "Classic controls such as access checks, encoding, and least privilege still apply around the model.",
+      "A company chatbot's words can still be the company's words, as Moffatt v. Air Canada showed."
     ],
     "labIds": [],
     "quiz": [
@@ -75,19 +77,21 @@
     "slug": "l1-owasp-llm-top10",
     "level": 1,
     "order": 2,
-    "title": "OWASP Top 10 for LLM Applications (2025)",
-    "minutes": 24,
-    "summary": "Walk the OWASP LLM Top 10, including the 2025 teaching list and the 2026 renumbering, and learn why a risk number without a year is ambiguous.",
+    "title": "OWASP Top 10 for LLM Applications (2026)",
+    "minutes": 45,
+    "summary": "Walk the OWASP LLM Top 10 2026, keep the 2025 list for older notes, and learn why a risk number without a year is ambiguous.",
     "objectives": [
-      "Name the ten 2025 OWASP LLM risks.",
-      "Give a short example and a defensive idea for each.",
-      "Explain how the 2023 list differed."
+      "Name the ten 2026 OWASP LLM risks in order, with the year attached.",
+      "Translate 2025 identifiers, including System Prompt Leakage, to the 2026 list.",
+      "Give a short example and a defensive idea for each 2026 risk.",
+      "Explain why 2023 numbering still appears in old advisories."
     ],
     "takeaways": [
-      "The 2025 list starts with prompt injection and includes system prompt leakage and vector weaknesses.",
-      "In 2023, LLM02 was insecure output handling; in 2025, LLM02 is sensitive information disclosure.",
-      "Output handling and excessive agency are application failures, not only model failures.",
-      "Always cite the year when using an LLM Top 10 number."
+      "OWASP published the LLM Top 10 2026 on 4 August 2026. Prompt Injection and Sensitive Information Disclosure stayed first and second.",
+      "Excessive Agency is LLM03:2026. In 2025 it was LLM06:2025.",
+      "System Prompt Leakage from 2025 was broadened to LLM08:2026 Hidden Context Exposure.",
+      "Always cite the year when using an LLM Top 10 number. LLM05:2025 and LLM05:2026 are different risks.",
+      "The official 2026 page is https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/."
     ],
     "labIds": [],
     "quiz": [
@@ -147,18 +151,20 @@
     "level": 1,
     "order": 3,
     "title": "Direct prompt injection",
-    "minutes": 22,
-    "summary": "Learn how a user's own message can override application instructions, and why a clever system prompt is not a fix.",
+    "minutes": 40,
+    "summary": "Learn how a user's own message can override application instructions, why a clever system prompt is not a fix, and how the Chevrolet of Watsonville chatbot showed the blast radius of an unlocked public assistant.",
     "objectives": [
-      "Define direct prompt injection.",
+      "Define direct prompt injection and distinguish it from indirect injection and jailbreaks.",
       "Recognize instruction override, delimiter confusion, and role confusion.",
-      "Name defenses that do not rely on the model alone."
+      "Name defenses that do not rely on the model alone: privilege separation, allowlists, and confirmation.",
+      "Explain why a public sales chatbot could be steered into an unauthorized commercial promise."
     ],
     "takeaways": [
-      "Direct prompt injection uses the user's message to override the application's instructions.",
+      "Direct prompt injection uses the user's message to override the application's instructions. It is part of LLM01:2026.",
       "The model cannot reliably separate instructions from data.",
       "Secrets and privileges should not depend on the model refusing to reveal them.",
-      "Allowlists, authorization, and confirmation for actions are stronger than prompt wording."
+      "Allowlists, authorization, and confirmation for actions are stronger than prompt wording.",
+      "The 2023 dealership chatbot incident showed that generated text must not create a binding offer without a deterministic check."
     ],
     "labIds": [
       "lab-prompt-injection"
@@ -220,18 +226,20 @@
     "level": 1,
     "order": 4,
     "title": "Jailbreaks and safety policies",
-    "minutes": 20,
-    "summary": "Distinguish jailbreaks from prompt injection and learn what defenders should monitor, without treating a single refusal as a complete control.",
+    "minutes": 38,
+    "summary": "Distinguish jailbreaks from prompt injection, learn why safety training fails at a conceptual level, and see what defenders should monitor without treating a single refusal as a complete control.",
     "objectives": [
-      "Distinguish a jailbreak from application prompt injection.",
-      "Explain at a conceptual level why safety policies fail.",
-      "Describe layered monitoring and refusal handling."
+      "Distinguish a jailbreak from application prompt injection and from product abuse policy.",
+      "Explain competing objectives and mismatched generalization as reasons safety policies fail.",
+      "Describe layered monitoring, over-refusal, and refusal handling.",
+      "Keep defensive testing focused on categories and rates rather than published bypass strings."
     ],
     "takeaways": [
       "A jailbreak targets the model provider's safety policy. Prompt injection targets the application's instructions.",
       "The two can happen in the same message.",
       "A refusal on one phrasing does not prove the policy holds for every phrasing.",
-      "Defenders combine provider controls, application policy, monitoring, and abuse response."
+      "Wei, Haghtalab, and Steinhardt describe competing objectives and mismatched generalization as core reasons safety training fails.",
+      "Defenders combine provider controls, application policy, monitoring, least-privilege tools, and abuse response."
     ],
     "labIds": [
       "lab-jailbreak"
@@ -293,18 +301,20 @@
     "level": 1,
     "order": 5,
     "title": "Sensitive data leakage in LLM systems",
-    "minutes": 20,
-    "summary": "Trace how secrets and personal data leak through prompts, retrieval, memorization, logs, and errors.",
+    "minutes": 40,
+    "summary": "Trace how secrets and personal data leak through prompts, retrieval, memorization, logs, and errors, using LLM02:2026 and real incidents from Samsung, training-data extraction research, and a ChatGPT cache bug.",
     "objectives": [
-      "Identify common leakage paths in LLM applications.",
+      "Identify common leakage paths in LLM applications, including logs, caches, and vendor retention.",
       "Explain why retrieval without access checks overshares.",
-      "Apply minimization, redaction, and retention limits."
+      "Apply minimization, redaction, tenant isolation, and retention limits.",
+      "Connect memorization research and the Samsung ChatGPT reports to everyday paste and training decisions."
     ],
     "takeaways": [
-      "Do not put secrets in prompts if the model can repeat them.",
+      "Sensitive information disclosure is LLM02:2026. Do not put secrets in prompts if the model can repeat them.",
       "Retrieval must enforce the same access rules as the source system.",
       "Logs and traces often keep a second copy of sensitive prompts.",
-      "Minimize data, redact, and limit retention."
+      "Carlini et al. showed that language models can emit memorized training strings, including personal data.",
+      "Minimize data, redact, isolate tenants, and limit retention."
     ],
     "labIds": [
       "lab-leakage"
@@ -366,18 +376,20 @@
     "level": 1,
     "order": 6,
     "title": "Hallucinations as a security problem",
-    "minutes": 18,
-    "summary": "See how fabricated packages, commands, and citations become security failures when people or programs trust them.",
+    "minutes": 38,
+    "summary": "See how fabricated packages, commands, citations, and policies become security failures when people or programs trust them. Misinformation is LLM07:2026.",
     "objectives": [
-      "Explain why models fabricate.",
-      "Describe slopsquatting and unsafe generated commands.",
-      "Apply verification before acting on a completion."
+      "Explain why models fabricate and why fluency is not evidence.",
+      "Describe slopsquatting, unsafe generated commands, and false incident reports.",
+      "Apply verification before acting on a completion, including registry and source checks.",
+      "Use Mata v. Avianca and package-hallucination research as reasons to open the official record."
     ],
     "takeaways": [
       "A hallucination is fluent output that is not grounded in fact or sources.",
       "Invented package names can become supply-chain attacks if someone installs them.",
-      "Generated commands and citations need verification.",
-      "OWASP 2025 treats the broader risk as misinformation."
+      "Generated commands and citations need verification in the official source.",
+      "OWASP 2026 treats the broader risk as LLM07:2026 Misinformation. In 2025 it was LLM09:2025.",
+      "Asking the same model to confirm its citation is not verification."
     ],
     "labIds": [],
     "quiz": [
@@ -437,18 +449,20 @@
     "level": 1,
     "order": 7,
     "title": "Safer everyday use of AI assistants",
-    "minutes": 16,
-    "summary": "Turn earlier risks into habits: what not to paste, how to review generated code, and how to handle shadow AI.",
+    "minutes": 36,
+    "summary": "Turn earlier risks into habits: classify data before pasting, review generated code, verify citations, handle shadow AI, and report a mistaken paste quickly.",
     "objectives": [
-      "Classify data before pasting it into an assistant.",
-      "Review generated code, commands, and citations.",
-      "Recognize shadow AI and the role of an acceptable-use policy."
+      "Classify data before pasting it into an assistant and choose an approved tool.",
+      "Review generated code, commands, and citations before acting.",
+      "Recognize shadow AI and the role of an acceptable-use policy.",
+      "Rotate and report secrets that entered a prompt, even in an approved tool."
     ],
     "takeaways": [
       "Do not paste secrets, customer data, or unreleased incident details into unapproved tools.",
       "Generated code and commands need the same review as code from an unknown author.",
       "Shadow AI is use of tools outside approved controls.",
-      "An acceptable-use policy should say which tools and which data classes are allowed."
+      "An acceptable-use policy should say which tools and which data classes are allowed.",
+      "Workplace measurements such as Cyberhaven's 2023 reports show that confidential pastes are common, so classification has to happen before the paste."
     ],
     "labIds": [],
     "quiz": [

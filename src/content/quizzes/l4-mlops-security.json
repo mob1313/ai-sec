@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Why is a mutable dataset name such as latest a weak version identifier?",
+    "choices": [
+      "Names always improve model accuracy.",
+      "The bytes behind the name can change, so lineage needs an immutable snapshot hash.",
+      "Hashes replace access control.",
+      "Training jobs cannot read object storage."
+    ],
+    "answer": 1,
+    "explanation": "A pointer can drift. A hash identifies the bytes that were actually trained or evaluated."
+  },
+  {
+    "id": "q2",
+    "prompt": "What should a signed release bundle include besides model weights?",
+    "choices": [
+      "Only the marketing name of the model",
+      "Tokenizer, prompt, config, evaluation report, and other behavior-changing sidecars",
+      "Only the GPU count used in training",
+      "Only the chat widget color"
+    ],
+    "answer": 1,
+    "explanation": "An unsigned prompt, adapter, or index can change behavior while a weight signature still verifies."
+  },
+  {
+    "id": "q3",
+    "prompt": "Which identity should be allowed to promote a model to production?",
+    "choices": [
+      "The same training job that wrote the candidate",
+      "A separate promotion path that verifies the signature and the evaluation gate",
+      "Any developer laptop with registry read access",
+      "The inference service itself"
+    ],
+    "answer": 1,
+    "explanation": "Separation of duties stops a compromised training job from shipping its own output."
+  },
+  {
+    "id": "q4",
+    "prompt": "When should a security evaluation gate run?",
+    "choices": [
+      "Only after a public incident",
+      "Before promotion, and again when the model, prompt, data, tools, or index change",
+      "Only on the user-interface theme",
+      "Never, if average accuracy is high"
+    ],
+    "answer": 1,
+    "explanation": "A prompt edit, index rebuild, or vendor model change is a release for gating purposes."
+  },
+  {
+    "id": "q5",
+    "prompt": "What does a fail-closed evaluation gate do if the report is missing or the evaluator crashes?",
+    "choices": [
+      "It promotes the candidate to avoid delay.",
+      "It blocks promotion until a valid result exists.",
+      "It deletes the previous production bundle.",
+      "It lowers the threshold automatically."
+    ],
+    "answer": 1,
+    "explanation": "A missing or crashed gate is not evidence of safety. Promotion waits."
+  },
+  {
+    "id": "q6",
+    "prompt": "Why must rollback include more than model weights?",
+    "choices": [
+      "Weights never affect behavior.",
+      "A bad prompt, config, or poisoned index can survive a weight-only rollback.",
+      "Rollback is only a documentation exercise.",
+      "Caches cannot store model outputs."
+    ],
+    "answer": 1,
+    "explanation": "Restore the signed bundle together with config, prompt, and dependent indexes, then confirm monitors."
+  },
+  {
+    "id": "q7",
+    "prompt": "What is the security purpose of a canary token in a restricted document?",
+    "choices": [
+      "To improve retrieval ranking",
+      "To detect isolation failure if the token appears in logs or answers",
+      "To replace access-control lists",
+      "To train the model on secrets"
+    ],
+    "answer": 1,
+    "explanation": "A canary is a tripwire. A hit means the confidentiality property failed and the incident path should start."
+  }
+]

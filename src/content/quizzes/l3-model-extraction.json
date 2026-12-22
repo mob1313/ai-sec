@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What does model extraction typically try to obtain from a prediction API?",
+    "choices": [
+      "The company's office lease",
+      "A substitute that imitates the target model's behavior",
+      "A user's browser history only",
+      "The CSS of the website"
+    ],
+    "answer": 1,
+    "explanation": "Tramer et al. (USENIX Security 2016) showed that prediction APIs can be copied from queries and outputs. The clone need not recover the original weights exactly."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why can extraction matter for security, not only for intellectual property?",
+    "choices": [
+      "Clones cannot be queried.",
+      "A local clone can be studied offline to craft later attacks on the original system.",
+      "Extraction always deletes the original model.",
+      "APIs cannot be queried."
+    ],
+    "answer": 1,
+    "explanation": "A substitute can support transfer attacks, offline search, and probing without the owner's logs. IP loss and security harm should be recorded separately."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why is fidelity different from task accuracy when evaluating a clone?",
+    "choices": [
+      "Fidelity ignores the teacher.",
+      "Fidelity asks whether the clone matches the teacher, including the teacher's mistakes, which matters for later abuse.",
+      "Task accuracy cannot be measured.",
+      "Fidelity is only a legal term."
+    ],
+    "answer": 1,
+    "explanation": "A student can be accurate on clean labels and still fail to copy the teacher's decision boundary. Abuse often depends on matching the teacher, not on beating it."
+  },
+  {
+    "id": "q4",
+    "prompt": "Which output policy usually leaks more about the decision surface?",
+    "choices": [
+      "A top-1 label only",
+      "A full score vector or token log-probabilities",
+      "A refusal with no class",
+      "An HTTP 404"
+    ],
+    "answer": 1,
+    "explanation": "Richer outputs carry more bits per query. Rounding, top-k truncation, and label-only defaults raise extraction cost. They do not reduce leakage to zero."
+  },
+  {
+    "id": "q5",
+    "prompt": "What is a fair claim for rate limiting?",
+    "choices": [
+      "It makes extraction impossible.",
+      "It raises cost and gives defenders time to detect abuse.",
+      "It replaces authentication.",
+      "It proves the model is robust."
+    ],
+    "answer": 1,
+    "explanation": "Limits are partial defenses. Pair them with identity, output shaping, monitoring, and checkpoint access control."
+  },
+  {
+    "id": "q6",
+    "prompt": "What is the main security role of a model watermark?",
+    "choices": [
+      "It prevents all query-based cloning.",
+      "It supports later attribution that a suspect model came from the owner's system.",
+      "It encrypts every API response.",
+      "It replaces access control on checkpoints."
+    ],
+    "answer": 1,
+    "explanation": "Watermarks are attribution tools. Fine-tuning or distillation may weaken them, and an attacker who never redistributes a clone may not care about attribution."
+  },
+  {
+    "id": "q7",
+    "prompt": "A clone matches the teacher on 96% of ordinary traffic. What should a security review still measure?",
+    "choices": [
+      "Only the marketing name of the clone",
+      "Agreement on boundary and abuse distributions, not only ordinary traffic",
+      "The color of the API documentation",
+      "Whether the clone can send email"
+    ],
+    "answer": 1,
+    "explanation": "Ordinary-traffic agreement can hide disagreement near the decision boundary. Evasion abuse depends on the distribution the attacker will search."
+  }
+]

@@ -5,18 +5,18 @@
     "level": 4,
     "order": 1,
     "title": "Securing ML Pipelines and MLOps",
-    "minutes": 28,
-    "summary": "Specify controls for lineage, training isolation, registries, evaluation gates, deployment, monitoring, and rollback.",
+    "minutes": 42,
+    "summary": "Treat production ML as a supply chain: lineage hashes, isolated training, signed bundles, fail-closed gates, monitoring, and rehearsed rollback.",
     "objectives": [
-      "Treat an ML system as a supply chain.",
-      "Name controls from data intake through rollback.",
-      "Use hashes, signatures, and release gates as evidence."
+      "Specify supply-chain controls from dataset snapshots through signed serving bundles.",
+      "Separate training, signing, and promotion identities.",
+      "Use evaluation gates, canaries, and rollback evidence in a release review."
     ],
     "takeaways": [
-      "A production model is the last artifact in a chain of data, training, registry, and deployment.",
-      "Mutable names such as latest are not versions.",
-      "Evaluation gates should block promotion when security tests fail.",
-      "Monitoring and rollback are part of security, not only reliability."
+      "A production model is the last artifact in a chain of data, training, registry, prompt, index, and deployment.",
+      "Mutable names such as latest are not versions; hashes and signatures identify the bytes that shipped.",
+      "Evaluation gates should fail closed when security tests, reports, or signatures are missing.",
+      "Monitoring and rollback cover prompts, configs, and indexes, not only weights."
     ],
     "labIds": [],
     "quiz": [
@@ -76,18 +76,18 @@
     "level": 4,
     "order": 2,
     "title": "Evaluation and Benchmarking for AI Security",
-    "minutes": 26,
-    "summary": "Design capability, safety, and security evaluations that measure misses, false positives, and regressions.",
+    "minutes": 40,
+    "summary": "Design capability, safety, and security evaluations on the release artifact, and report misses, false positives, and uncertainty.",
     "objectives": [
       "Separate capability, safety, and security evaluations.",
-      "Explain contamination and benchmark overfitting.",
-      "Write an evaluation case another engineer can score."
+      "Control contamination, locked-set leakage, and benchmark overfitting.",
+      "Write scorable cases and a fail-closed release checklist."
     ],
     "takeaways": [
-      "A leaderboard score is not a security evaluation.",
-      "Security evals need abuse cases, not only happy-path questions.",
+      "A leaderboard score is not a security evaluation of the shipped system.",
+      "Security evals need abuse cases drawn from real tools, data, and privileges.",
       "Guardrail tests must count false positives as well as misses.",
-      "A good case states the setup, the expected result, and the scoring rule."
+      "A good case states setup, expected result, scoring rule, and artifact versions."
     ],
     "labIds": [],
     "quiz": [
@@ -147,18 +147,18 @@
     "level": 4,
     "order": 3,
     "title": "Research Frontiers in AI Security",
-    "minutes": 26,
-    "summary": "Separate established failure modes from open problems in agents, robustness, unlearning, and evaluation.",
+    "minutes": 42,
+    "summary": "Label frontier claims as established, incomplete, or open, and keep compensating controls that still work if the science stays unfinished.",
     "objectives": [
-      "Label claims as established, incomplete, or open.",
+      "Label claims as established, incomplete, open, or locally untested.",
       "Describe frontier problems without turning them into recipes.",
-      "Explain why product defenses can lag research."
+      "Name controls that do not wait for unlearning, watermarking, or injection proofs."
     ],
     "takeaways": [
-      "Adversarial examples and several extraction results are established in studied settings.",
+      "Adversarial examples and several extraction results are established in studied settings and still need local tests.",
       "Indirect injection in agents remains hard to close with model behavior alone.",
-      "Unlearning, watermarking, and scalable oversight have important limits.",
-      "A frontier claim needs a threat model and a measurement, not a slogan."
+      "Unlearning, watermarking, and scalable oversight have important verification limits.",
+      "A frontier claim needs a threat model, a measurement, and a control that survives an open question."
     ],
     "labIds": [],
     "quiz": [
@@ -218,18 +218,18 @@
     "level": 4,
     "order": 4,
     "title": "Building an AI Red-Team Program",
-    "minutes": 26,
-    "summary": "Define charter, rules of engagement, severity, intake, retest, and metrics that do not reward raw finding counts.",
+    "minutes": 40,
+    "summary": "Run an authorized AI red-team program with charter, rules of engagement, severity, retest, and metrics that reward risk reduction.",
     "objectives": [
-      "Write a charter and rules of engagement.",
-      "Choose severity and retest practices.",
-      "Pick program metrics that reward risk reduction."
+      "Write a charter and rules of engagement with stop authority.",
+      "Report findings that name the broken control and require retest.",
+      "Choose program metrics that do not reward raw finding counts."
     ],
     "takeaways": [
       "A program is a standing capability with permission, evidence, and follow-through.",
-      "Rules of engagement protect users and keep tests authorized.",
+      "Rules of engagement protect users and keep tests inside authorized systems.",
       "Raw finding counts reward noise.",
-      "Retest and coverage of high-risk systems are better measures."
+      "Retest, coverage of high-risk systems, and regression cases are better measures."
     ],
     "labIds": [],
     "quiz": [
@@ -289,16 +289,16 @@
     "level": 4,
     "order": 5,
     "title": "Governance and EU AI Act Basics",
-    "minutes": 28,
-    "summary": "Map risk tiers, provider and deployer roles, GPAI duties, and the late-2026 application timeline. This is not legal advice.",
+    "minutes": 42,
+    "summary": "Map EU AI Act roles, tiers, GPAI duties, and the late-2026 timeline, including Regulation (EU) 2026/1744. This is not legal advice.",
     "objectives": [
-      "Sketch the Act's risk-based structure.",
-      "Distinguish provider and deployer.",
-      "Explain why dates and official text must be checked."
+      "Sketch the Act risk-based structure and GPAI category.",
+      "Distinguish provider and deployer, and record the facts that support the role.",
+      "Use the amended dates and official text, and treat NIST AI RMF 1.0 as still final."
     ],
     "takeaways": [
-      "The AI Act is Regulation (EU) 2024/1689, later amended, including by Regulation (EU) 2026/1744.",
-      "High-risk duties are delayed: Annex III from 2 December 2027 and Annex I from 2 August 2028, as of late 2026.",
+      "The AI Act is Regulation (EU) 2024/1689, amended by Regulation (EU) 2026/1744, adopted 8 July 2026 and published 24 July 2026.",
+      "High-risk Chapter III Sections 1-3 duties apply from 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems.",
       "GPAI obligations are separate from the risk tier of a downstream system.",
       "This lesson is teaching material, not legal advice."
     ],
@@ -360,18 +360,18 @@
     "level": 4,
     "order": 6,
     "title": "Capstone Brief",
-    "minutes": 30,
-    "summary": "Choose a capstone, write evidence-based deliverables, and score the work against the rubric.",
+    "minutes": 45,
+    "summary": "Choose a capstone, gather academy lab evidence, and write a threat model, findings, and defensive recommendations. Stay inside authorized simulations.",
     "objectives": [
-      "Choose one of the three capstone options.",
-      "Include scope, threats, evidence, controls, and residual risk.",
-      "Stay inside the academy simulations."
+      "Choose one of the three capstone options and cite the matching academy labs.",
+      "Write a threat model, findings, and defensive recommendations with residual risk.",
+      "Stay inside academy simulations and fictional systems."
     ],
     "takeaways": [
-      "A capstone needs evidence, not only flags.",
-      "Controls should not depend only on the model following a prompt.",
+      "A capstone needs a written threat model, findings, and defensive recommendations, not only flags.",
+      "Controls should fail closed and should not depend only on the model following a prompt.",
       "A passing rubric score is at least 12 of 15 with no zero.",
-      "Unauthorized testing is outside the capstone."
+      "Unauthorized testing of systems you do not own is outside the capstone."
     ],
     "labIds": [
       "lab-defense-filter",

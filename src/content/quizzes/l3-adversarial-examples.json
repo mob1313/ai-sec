@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "In untargeted FGSM, what does sign(grad_x J) contribute to the update?",
+    "choices": [
+      "The model's parameter count",
+      "The per-coordinate direction that increases the true-label loss",
+      "The training-set size",
+      "A random projection of the labels"
+    ],
+    "answer": 1,
+    "explanation": "Goodfellow, Shlens, and Szegedy (2014) take one step of size epsilon in the sign of the input gradient, so each moved coordinate is nudged in the direction that raises the loss."
+  },
+  {
+    "id": "q2",
+    "prompt": "What does an L-infinity budget constrain?",
+    "choices": [
+      "The number of changed coordinates only",
+      "The largest change to any single coordinate",
+      "The Euclidean length only",
+      "The model's clean accuracy"
+    ],
+    "answer": 1,
+    "explanation": "L-infinity limits the maximum per-coordinate perturbation. L2 limits total Euclidean length. L0 limits how many coordinates change."
+  },
+  {
+    "id": "q3",
+    "prompt": "How does PGD, as used by Madry et al. (2017), differ from one-step FGSM?",
+    "choices": [
+      "PGD never uses gradients.",
+      "PGD takes repeated steps and projects back into the allowed set.",
+      "PGD changes the training labels only.",
+      "PGD works only without a budget."
+    ],
+    "answer": 1,
+    "explanation": "PGD is constrained first-order maximization: step, project into the budget and valid range, and often restart. It is a stronger empirical attack than one FGSM step at the same radius."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why is a failed white-box FGSM run weak evidence of robustness?",
+    "choices": [
+      "FGSM always proves robustness when it fails.",
+      "A one-step attack can miss failures that iterative PGD, restarts, or transfer attacks still find.",
+      "FGSM requires no threat model.",
+      "FGSM encrypts the input."
+    ],
+    "answer": 1,
+    "explanation": "The gradient is a local linear approximation. A single finite step can undershoot. Robustness claims need a stronger attack matched to the budget and the defense."
+  },
+  {
+    "id": "q5",
+    "prompt": "What is gradient masking in a defense evaluation?",
+    "choices": [
+      "A certified radius from randomized smoothing",
+      "A defense that breaks the attacker's local gradient signal while the model remains easy to fool",
+      "A proof that the model is robust under every norm",
+      "A method that removes the need for a budget"
+    ],
+    "answer": 1,
+    "explanation": "Athalye, Carlini, and Wagner (2018) showed that obfuscated gradients can make naive white-box attacks fail without creating real robustness. Adaptive and gradient-free checks are required."
+  },
+  {
+    "id": "q6",
+    "prompt": "Why does a defense claim need an adaptive evaluation?",
+    "choices": [
+      "Because the attacker is allowed to know the defense and redesign the attack around it",
+      "Because adaptive attacks ignore the budget",
+      "Because only black-box APIs can be evaluated",
+      "Because clean accuracy already measures robustness"
+    ],
+    "answer": 0,
+    "explanation": "A non-adaptive attack designed for the undefended model can understate risk. The evaluation must assume knowledge of the defense, including randomness and preprocessing."
+  },
+  {
+    "id": "q7",
+    "prompt": "What does Madry et al. (2017) adversarial training optimize?",
+    "choices": [
+      "Only clean accuracy on unperturbed inputs",
+      "A saddle-point objective: minimize expected worst-case loss inside the perturbation set",
+      "The number of parameters, with no attack model",
+      "A watermark in the weights"
+    ],
+    "answer": 1,
+    "explanation": "The inner problem seeks a high-loss perturbation inside the budget, often approximated by PGD. The outer problem updates parameters so those perturbed inputs are classified correctly. The guarantee is budget-specific and still needs adaptive evaluation."
+  }
+]

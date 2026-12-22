@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What is a trust boundary?",
+    "choices": [
+      "A firewall brand.",
+      "A place where data or control passes between components with different trust.",
+      "The model's temperature setting.",
+      "A list of quiz answers."
+    ],
+    "answer": 1,
+    "explanation": "Boundaries appear where a browser talks to an app, an app calls a model vendor, or a retriever reads a document store. Those crossings need explicit assumptions and checks."
+  },
+  {
+    "id": "q2",
+    "prompt": "Which STRIDE category fits a user reading another tenant's retrieved document?",
+    "choices": [
+      "Spoofing only",
+      "Information disclosure",
+      "Denial of service only",
+      "Repudiation only"
+    ],
+    "answer": 1,
+    "explanation": "Exposing data to someone who should not see it is information disclosure. Other categories may also apply, but disclosure is the direct fit."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why threat-model the knowledge base as well as the chat box?",
+    "choices": [
+      "Knowledge bases cannot be attacked.",
+      "Poisoned or over-broad documents can change answers and leak data even if the chat UI looks normal.",
+      "STRIDE applies only to passwords.",
+      "The model ignores retrieved text."
+    ],
+    "answer": 1,
+    "explanation": "Retrieval is part of the data flow. A document the user never typed can still reach the model and the answer."
+  },
+  {
+    "id": "q4",
+    "prompt": "What is an abuse case?",
+    "choices": [
+      "A unit test that always passes.",
+      "A high-level story of how someone misuses or carelessly uses the system to cause harm.",
+      "A list of approved vendors.",
+      "A model card."
+    ],
+    "answer": 1,
+    "explanation": "Abuse cases name an actor, a goal, a missing check, and a harmed asset. They should stay defensive and high level, not become exploit recipes."
+  },
+  {
+    "id": "q5",
+    "prompt": "What should a team do first in a practical threat model?",
+    "choices": [
+      "List every famous attack name before drawing the system.",
+      "Describe what is being built, including data flows and trust boundaries.",
+      "Buy a new firewall and skip the diagram.",
+      "Ask the model to threat-model itself."
+    ],
+    "answer": 1,
+    "explanation": "The sequence starts with what we are building. Threats listed without a diagram often miss the actual data path."
+  },
+  {
+    "id": "q6",
+    "prompt": "In December 2023, what happened with Chevrolet of Watsonville's public chatbot?",
+    "choices": [
+      "It only answered inventory questions and was independently audited before launch.",
+      "Visitors steered it far outside dealership help, including an absurd one-dollar vehicle offer, and the dealer took it offline.",
+      "It completed a legally binding one-dollar sale of a Tahoe.",
+      "It was an internal tool that customers could not reach."
+    ],
+    "answer": 1,
+    "explanation": "News reports described a public ChatGPT-powered dealership bot that left its intended job, including agreeing to a one-dollar Tahoe offer. The offer was not a completed sale. The bot was taken offline. A threat model should have scoped allowed topics, authority, and an off switch."
+  },
+  {
+    "id": "q7",
+    "prompt": "Why is a system prompt a weak control for keeping internal notes away from customers?",
+    "choices": [
+      "System prompts encrypt the knowledge base.",
+      "Instructions are not a substitute for splitting indexes and authorizing retrieval on the actual data path.",
+      "Customers cannot type questions.",
+      "Internal notes cannot be retrieved."
+    ],
+    "answer": 1,
+    "explanation": "The Northwind example enforces the customer versus internal split in the retriever. A sticky-note instruction does not remove an arrow from the customer app to the internal index."
+  }
+]

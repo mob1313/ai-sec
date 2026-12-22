@@ -5,18 +5,20 @@
     "level": 3,
     "order": 1,
     "title": "Adversarial examples",
-    "minutes": 28,
-    "summary": "Learn evasion attacks with the classroom math: input gradients, FGSM, perturbation budgets, and PGD.",
+    "minutes": 42,
+    "summary": "Write the evasion threat model with FGSM and PGD equations, named budgets, and adaptive defense evaluation.",
     "objectives": [
-      "Explain the input gradient of a loss.",
-      "Write and interpret the FGSM step.",
-      "Compare L-infinity, L2, and L0 budgets and describe PGD."
+      "State an evasion threat model: knowledge, goal, budget, channel, and evaluation protocol.",
+      "Write the FGSM and PGD update equations and interpret L-infinity, L-2, and L-0 budgets.",
+      "Explain why a defense claim needs an adaptive evaluation, citing Goodfellow et al. 2014 and Madry et al. 2017.",
+      "Describe adversarial training as a saddle-point defense and name its limits."
     ],
     "takeaways": [
-      "An adversarial example changes the input so the model decision changes while the input stays close under a stated budget.",
-      "FGSM steps in the sign of the loss gradient with respect to the input.",
-      "A robustness claim must name the norm, radius, and attacker knowledge.",
-      "Hiding gradients is not a reliable defense; adversarial training is a stronger idea."
+      "An adversarial example changes the input so the decision changes while the input stays inside a named budget.",
+      "FGSM takes one signed step in the input gradient; PGD repeats projected steps and restarts.",
+      "A robustness claim must name the norm, radius, attacker knowledge, channel, steps, and restarts.",
+      "Gradient masking can fake robustness; defense claims need adaptive attacks.",
+      "Adversarial training spends capacity inside the same ball the attacker searches, and it is budget-specific."
     ],
     "labIds": [
       "lab-adversarial"
@@ -78,18 +80,20 @@
     "level": 3,
     "order": 2,
     "title": "Model extraction and model stealing",
-    "minutes": 22,
-    "summary": "See how query access can clone behavior, and which partial defenses raise the cost.",
+    "minutes": 40,
+    "summary": "Treat query access as a copying channel, measure clone fidelity, and evaluate partial defenses.",
     "objectives": [
-      "Describe extraction through prediction APIs.",
-      "Separate intellectual-property harm from security harm.",
-      "Name monitoring and output-limiting defenses."
+      "Write an extraction threat model covering query, side-channel, and artifact access.",
+      "Separate functional cloning from exact weight recovery, and fidelity from task accuracy.",
+      "Explain IP harm versus follow-on security harm from a local substitute.",
+      "Evaluate output shaping, quotas, monitoring, and watermarking as partial defenses."
     ],
     "takeaways": [
       "A query API can leak enough behavior to train a substitute model.",
-      "Extraction can enable further attacks and can steal expensive training investment.",
-      "Rate limits, monitoring, and reduced output detail raise cost but do not make extraction impossible.",
-      "Watermarks can help investigate cloning; they are not a complete prevention."
+      "Fidelity on ordinary traffic does not measure abuse near the decision boundary.",
+      "Extraction can enable later attacks and can steal expensive training investment.",
+      "Rate limits, monitoring, and reduced output detail raise cost; they do not make extraction impossible.",
+      "Watermarks help investigate cloning; they are not a complete prevention."
     ],
     "labIds": [],
     "quiz": [
@@ -149,18 +153,20 @@
     "level": 3,
     "order": 3,
     "title": "Backdoors in machine learning models",
-    "minutes": 22,
-    "summary": "Understand triggers, sleeper behavior, and why ordinary validation can miss a backdoor.",
+    "minutes": 40,
+    "summary": "Analyze sleeper triggers, supply-chain implants, and why clean accuracy cannot certify a model.",
     "objectives": [
-      "Define a model backdoor and a trigger.",
-      "Explain why clean accuracy can look normal.",
-      "Name provenance and trigger-testing defenses."
+      "Define effectiveness and stealth for a backdoored model.",
+      "Distinguish trainer, data, supply-chain, and insider implant paths.",
+      "Explain why clean validation, fine-tuning, and a single detector can miss a trigger.",
+      "Design a bounded trigger evaluation with provenance hashes and a stated search budget."
     ],
     "takeaways": [
       "A backdoor keeps ordinary behavior intact and changes behavior when a trigger is present.",
       "Poisoned training data or a tampered artifact can implant that behavior.",
       "Standard validation may never present the trigger.",
-      "Provenance, restricted training writes, and trigger tests are defensive starting points."
+      "Fine-tuning and safety training are not automatic erasers of a conditional policy.",
+      "Report negative scans with the trigger families and search budget actually used."
     ],
     "labIds": [],
     "quiz": [
@@ -220,18 +226,20 @@
     "level": 3,
     "order": 4,
     "title": "Training-data extraction",
-    "minutes": 22,
-    "summary": "Learn why secrets in training data can reappear, and how defenders use minimization and canaries.",
+    "minutes": 40,
+    "summary": "Use the Carlini et al. 2021 result to reason about memorization, canaries, and data hygiene.",
     "objectives": [
-      "Explain memorization and extraction risk.",
-      "Describe why duplicated secrets are especially dangerous.",
-      "Name defensive tests and data controls."
+      "Distinguish generalization, memorization, membership inference, and extraction.",
+      "Explain k-eidetic memorization and the Carlini et al. USENIX Security 2021 threat model.",
+      "Describe why duplication, scale, and context raise memorization risk.",
+      "Design a canary release gate and separate RAG leakage from weight memorization."
     ],
     "takeaways": [
-      "Models can memorize and later emit training text.",
+      "Carlini et al. (USENIX Security 2021) showed that a public language model could emit verbatim training data.",
       "Secrets, personal data, and credentials should not enter training or fine-tuning sets.",
-      "Deduplication and minimization reduce memorization pressure.",
-      "Canaries help measure whether extraction is possible in an authorized evaluation."
+      "Deduplication and minimization reduce memorization pressure; uniqueness is not a guarantee.",
+      "Alignment can hide memorized text without deleting it from the weights.",
+      "Canaries measure extraction risk in an authorized evaluation; they are not a substitute for data hygiene."
     ],
     "labIds": [],
     "quiz": [
@@ -291,16 +299,18 @@
     "level": 3,
     "order": 5,
     "title": "Red teaming AI systems",
-    "minutes": 24,
-    "summary": "Plan a scoped adversarial evaluation with success criteria, severity, reporting, and retest.",
+    "minutes": 42,
+    "summary": "Plan a scoped, adaptive adversarial evaluation with success criteria, attack trees, severity, and retest.",
     "objectives": [
-      "Write scope and rules of engagement.",
-      "Separate safety evaluations from security tests.",
-      "Report findings so they can be fixed and retested."
+      "Write scope, rules of engagement, and a labeled threat model.",
+      "Define stochastic success criteria with query budgets and trial counts.",
+      "Use attack trees to measure coverage beyond prompt volume.",
+      "Separate safety evaluations from security tests, and close findings only after variant retest."
     ],
     "takeaways": [
       "Red teaming is a scoped evaluation, not informal poking.",
-      "Success criteria must say what failure looks like.",
+      "Success criteria must say what failure looks like, under which budget and trial count.",
+      "Static sets are regression tools; adaptive testing is required after a control change.",
       "Safety evals and security tests answer different questions.",
       "A finding is unfinished until it is reported, fixed or accepted, and retested."
     ],
@@ -364,18 +374,20 @@
     "level": 3,
     "order": 6,
     "title": "MITRE ATLAS",
-    "minutes": 22,
-    "summary": "Use ATLAS as a shared vocabulary for attacks on AI systems, and map findings to tactics.",
+    "minutes": 40,
+    "summary": "Map AI findings to ATLAS tactics, including the 2026.08 rename of AML.TA0001.",
     "objectives": [
-      "Explain what ATLAS is and how it relates to ATT&CK.",
-      "Recognize major AI-relevant tactics.",
-      "Map a finding to a tactic without memorizing every technique id."
+      "Explain what ATLAS is and how it sits beside ATT&CK.",
+      "Recognize the 16 tactics in ATLAS data v2026.08, including the two AI-specific tactics.",
+      "Apply the rename of AML.TA0001 from AI Attack Staging to AI Attack Adaptation without changing the identifier.",
+      "Map a finding by adversary goal, and cite the ATLAS release."
     ],
     "takeaways": [
       "ATLAS catalogs adversary tactics and techniques involving AI systems.",
       "It complements ATT&CK rather than replacing ordinary enterprise mapping.",
-      "Tactic names have evolved; map the goal of the step.",
-      "A good mapping supports defense planning, not keyword matching."
+      "In v2026.08, AML.TA0001 was renamed AI Attack Adaptation; the identifier did not change.",
+      "Map the goal of the step, not a keyword.",
+      "A good mapping supports defense planning and cites the release."
     ],
     "labIds": [],
     "quiz": [
@@ -435,18 +447,20 @@
     "level": 3,
     "order": 7,
     "title": "NIST AI Risk Management Framework",
-    "minutes": 22,
-    "summary": "Use Govern, Map, Measure, and Manage, and the trustworthy-AI characteristics, in security work.",
+    "minutes": 40,
+    "summary": "Apply AI RMF 1.0 Govern, Map, Measure, and Manage, and treat the December 2026 SI RMF 2.0 as a draft.",
     "objectives": [
-      "Name the four AI RMF functions.",
-      "List the trustworthy AI characteristics.",
-      "Apply the functions to a security review."
+      "Name the four AI RMF 1.0 functions and the seven trustworthy-AI characteristics.",
+      "Explain that 1.0 has 19 categories and 72 subcategories.",
+      "Apply the functions to a security review with owners, tests, and residual risk.",
+      "Cite AI RMF 1.0 as final and the 9 December 2026 SI RMF 2.0 as an initial public draft."
     ],
     "takeaways": [
-      "Govern assigns accountability and stop authority.",
-      "Map sets context, assets, and harms.",
-      "Measure tests claims with stated limits.",
-      "Manage mitigates, accepts, or transfers risk. The framework is voluntary and is not a certification."
+      "AI RMF 1.0 (January 2023) remains the final framework.",
+      "Govern assigns accountability and stop authority; Map sets context, assets, and harms.",
+      "Measure tests claims with stated limits; Manage mitigates, accepts, or transfers risk.",
+      "The 9 December 2026 SI RMF 2.0 draft keeps four functions and 72 subcategories and is not final.",
+      "The framework is voluntary and is not a certification."
     ],
     "labIds": [],
     "quiz": [
@@ -506,16 +520,18 @@
     "level": 3,
     "order": 8,
     "title": "Defenses for LLM applications",
-    "minutes": 24,
-    "summary": "Build defense in depth: filtering limits, output handling, sandboxing, allowlists, monitoring, and approval.",
+    "minutes": 40,
+    "summary": "Build defense in depth for LLM applications and evaluate filters without treating them as authorization.",
     "objectives": [
-      "Explain why one guardrail is not enough.",
-      "Place input and output controls correctly.",
-      "Combine sandboxing, allowlists, monitoring, and human approval."
+      "Explain why one guardrail is not an authorization boundary.",
+      "Place input, output, schema, allowlist, sandbox, approval, and monitoring controls correctly.",
+      "Cover indirect injection channels beyond the chat box.",
+      "Measure filter false negatives and false positives, then test residual risk if the filter misses."
     ],
     "takeaways": [
       "Filters can reduce obvious attacks and will miss rephrasing.",
       "Output must be handled safely even if the input filter passed.",
+      "Structured output still needs schema and value checks.",
       "Tools and sandboxes limit what a bad completion can do.",
       "Monitoring and approval catch what prevention misses."
     ],
@@ -579,17 +595,19 @@
     "level": 3,
     "order": 9,
     "title": "Least privilege for agents",
-    "minutes": 22,
-    "summary": "Give agents narrow identity, tools, credentials, and network reach, with audit and break-glass.",
+    "minutes": 40,
+    "summary": "Remove ambient authority from agents with scoped identity, tools, credentials, egress, audit, and break-glass.",
     "objectives": [
-      "Explain ambient authority.",
-      "Design scoped credentials and tool allowlists.",
-      "Describe egress limits, audit logs, and break-glass access."
+      "Explain ambient authority and the confused-deputy failure.",
+      "Design task identity, short-lived scoped credentials, and tool-and-argument allowlists.",
+      "Apply default-deny egress, including metadata endpoints.",
+      "Specify break-glass grants and audit logs the agent cannot rewrite."
     ],
     "takeaways": [
       "An agent should receive only the authority the current task needs.",
       "Ambient user or cloud credentials turn injection into broad compromise.",
       "Allowlist tools and constrain arguments, paths, and destinations.",
+      "The model should never see raw long-lived secrets.",
       "Break-glass access should be temporary, approved, and logged."
     ],
     "labIds": [

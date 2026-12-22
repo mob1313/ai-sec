@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Why can fine-tuning weaken refusals?",
+    "choices": [
+      "Because refusals are a separate hardware lock",
+      "Because refusal behavior is learned in the weights and an update can change it",
+      "Because fine-tuning deletes the system prompt only",
+      "Because GPUs refuse after training"
+    ],
+    "answer": 1,
+    "explanation": "Safety behavior can regress when weights change."
+  },
+  {
+    "id": "q2",
+    "prompt": "What should a team evaluate after a style fine-tune?",
+    "choices": [
+      "Only the style metric",
+      "The task metric and a refusal set, plus tool behavior if tools exist",
+      "Only the training loss",
+      "Only the UI copy"
+    ],
+    "answer": 1,
+    "explanation": "The old safety result expired when the weights changed."
+  },
+  {
+    "id": "q3",
+    "prompt": "Qi and colleagues reported in 2023 that:",
+    "choices": [
+      "Fine-tuning never changes refusals",
+      "Fine-tuning could compromise safety behavior, including in some benign fine-tuning settings",
+      "Watermarks prevent fine-tuning",
+      "Differential privacy removes the need for evaluation"
+    ],
+    "answer": 1,
+    "explanation": "The paper is a reason to re-evaluate, not a reason to skip the task metric."
+  },
+  {
+    "id": "q4",
+    "prompt": "Customer-uploaded fine-tuning data should be treated as:",
+    "choices": [
+      "Trusted policy",
+      "Untrusted input to a training pipeline",
+      "A replacement for access control",
+      "A watermark key"
+    ],
+    "answer": 1,
+    "explanation": "Uploaders can include secrets or data that shifts behavior."
+  },
+  {
+    "id": "q5",
+    "prompt": "Open weights change the safety story because:",
+    "choices": [
+      "The file cannot be copied",
+      "A recipient can fine-tune locally, so provider refusals may not travel with the weights",
+      "Open weights cannot run",
+      "Open weights include the vendor filter"
+    ],
+    "answer": 1,
+    "explanation": "Serving-time controls do not automatically follow a downloaded model."
+  },
+  {
+    "id": "q6",
+    "prompt": "A promotion gate should record:",
+    "choices": [
+      "Only the engineer name",
+      "The base hash, the new hash, and the evaluation results",
+      "Only the learning rate",
+      "Only the chat demo"
+    ],
+    "answer": 1,
+    "explanation": "Rollback and review need the artifact identity and the evidence."
+  },
+  {
+    "id": "q7",
+    "prompt": "This lesson's defensive point is:",
+    "choices": [
+      "Never fine-tune",
+      "Re-evaluate and gate any model whose weights changed",
+      "Publish harmful fine-tuning sets",
+      "Remove logging"
+    ],
+    "answer": 1,
+    "explanation": "Fine-tuning can be legitimate. Unchecked promotion is the failure."
+  }
+]

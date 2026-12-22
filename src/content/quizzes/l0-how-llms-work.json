@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What is the core task of a typical chat LLM at inference time?",
+    "choices": [
+      "Look up the user's question in a verified database.",
+      "Estimate which token is likely to come next given the context.",
+      "Execute the system prompt as program code.",
+      "Prove that each sentence is true."
+    ],
+    "answer": 1,
+    "explanation": "Chat behavior is built on next-token prediction. Retrieval can add documents to the context, but the model itself is not a truth database."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why can a paragraph inside a retrieved document affect the answer?",
+    "choices": [
+      "Retrieved text is ignored unless the user typed it.",
+      "The model only reads the system prompt.",
+      "Retrieved text becomes part of the context that influences later tokens.",
+      "Documents are executed as SQL."
+    ],
+    "answer": 2,
+    "explanation": "The model conditions on the whole context window. Untrusted retrieved text can steer the prediction just as a user message can."
+  },
+  {
+    "id": "q3",
+    "prompt": "What does temperature change?",
+    "choices": [
+      "The size of the training set.",
+      "How randomly the next token is sampled from the model's scores.",
+      "Whether the system prompt is encrypted.",
+      "The legal retention period for logs."
+    ],
+    "answer": 1,
+    "explanation": "Temperature affects sampling randomness. It does not create a security boundary, prove truth, or change what data the model was trained on."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why is a system prompt not a lock?",
+    "choices": [
+      "Models always ignore system prompts.",
+      "The model treats instructions and other context as text that can compete, rather than as enforced access control.",
+      "System prompts are visible only to attackers.",
+      "Browsers delete system prompts."
+    ],
+    "answer": 1,
+    "explanation": "The model may follow the system prompt often, but it does not enforce it the way an authorization check does. Other text in the context can still steer the output."
+  },
+  {
+    "id": "q5",
+    "prompt": "What happens to text that falls out of the context window?",
+    "choices": [
+      "The model secretly remembers the whole chat forever.",
+      "The dropped text cannot influence the next prediction unless the application puts it back.",
+      "The tokenizer stores it in the user's browser.",
+      "Temperature restores the missing tokens."
+    ],
+    "answer": 1,
+    "explanation": "Only tokens inside the current window can influence the next prediction. Longer chats must be dropped or summarized by the application."
+  },
+  {
+    "id": "q6",
+    "prompt": "In Moffatt v. Air Canada, 2024 BCCRT 149, what did the tribunal decide about the chatbot's bereavement-fare advice?",
+    "choices": [
+      "The chatbot was a separate legal entity, so Air Canada had no duty.",
+      "Air Canada was liable for negligent misrepresentation after the chatbot gave inaccurate advice the customer relied on.",
+      "Fluent chatbot answers are legally guaranteed to match official policy.",
+      "The customer had no claim because a link to another page existed."
+    ],
+    "answer": 1,
+    "explanation": "The tribunal found Air Canada liable and rejected the idea that the chatbot was a separate entity responsible for its own words. A company that deploys an assistant owns the information the service presents."
+  },
+  {
+    "id": "q7",
+    "prompt": "Which control actually protects a secret that a chatbot should not reveal?",
+    "choices": [
+      "A system prompt that asks the model to hide the secret, while the secret sits in the context.",
+      "Keeping unauthorized data out of the window, checking permissions before retrieval, and treating model output as untrusted.",
+      "Raising temperature so the model forgets the secret.",
+      "Asking the model to promise it will not repeat confidential text."
+    ],
+    "answer": 1,
+    "explanation": "If a secret enters the context, the product must assume it can appear in the output. Real protection is access control outside the model, not a sticky-note instruction."
+  }
+]

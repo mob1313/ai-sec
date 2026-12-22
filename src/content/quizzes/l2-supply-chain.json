@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "In the 2026 OWASP list, which identifier is Supply Chain?",
+    "choices": [
+      "LLM03:2026",
+      "LLM05:2026",
+      "LLM04:2026",
+      "LLM09:2026"
+    ],
+    "answer": 2,
+    "explanation": "Supply Chain is LLM04:2026. In 2025 it was LLM03:2025. In 2026, LLM03 is Excessive Agency."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why is the name latest a weak model version?",
+    "choices": [
+      "The same name can resolve to different bytes later.",
+      "Names are always hashes.",
+      "Latest models cannot be attacked.",
+      "Vendors never update models."
+    ],
+    "answer": 0,
+    "explanation": "Integrity needs an immutable identifier or hash, not a moving label."
+  },
+  {
+    "id": "q3",
+    "prompt": "What does a hash check give you?",
+    "choices": [
+      "Proof the model is unbiased.",
+      "A guarantee of accuracy.",
+      "A replacement for access control.",
+      "Evidence that the bytes match a previously recorded artifact."
+    ],
+    "answer": 3,
+    "explanation": "Hashes detect substitution. They do not prove the model is safe or fair. Signatures add an attestation from a trusted party."
+  },
+  {
+    "id": "q4",
+    "prompt": "What did the 2024 JFrog report on Hugging Face models illustrate?",
+    "choices": [
+      "Model files are always inert tensors.",
+      "Some uploaded models executed hidden code when loaded, often through pickle-based formats.",
+      "Hub scanners always block unsafe downloads.",
+      "Only datasets can be malicious."
+    ],
+    "answer": 1,
+    "explanation": "Loading untrusted serialized objects is a code path. Prefer non-executing formats such as Safetensors, scan intake, and isolate conversion."
+  },
+  {
+    "id": "q5",
+    "prompt": "What did the PoisonGPT demonstration mainly teach defenders?",
+    "choices": [
+      "A high benchmark score proves a model was not surgically altered.",
+      "Model cards replace hash checks.",
+      "A narrow false fact can survive a general benchmark, and a typosquatted publisher name is not provenance.",
+      "Only closed models can be edited."
+    ],
+    "answer": 2,
+    "explanation": "PoisonGPT was a proof of concept. It showed that average evaluations can miss a targeted integrity failure, and that lookalike names fool hurried intake."
+  },
+  {
+    "id": "q6",
+    "prompt": "What belongs in ML provenance?",
+    "choices": [
+      "Only the marketing name.",
+      "Only the GPU type.",
+      "Only the prompt.",
+      "Source, version, hash, training data reference, and who approved the artifact."
+    ],
+    "answer": 3,
+    "explanation": "Reviewers need to know what was deployed and where it came from, including tokenizer, adapter, and dataset digests."
+  },
+  {
+    "id": "q7",
+    "prompt": "A team evaluates a base model, then serves a merge with a new adapter. What is missing?",
+    "choices": [
+      "The merged artifact is a new digest and needs its own evaluation and pin.",
+      "Nothing, because the base model already passed.",
+      "Adapters cannot change behavior.",
+      "Merges do not need hashes."
+    ],
+    "answer": 0,
+    "explanation": "A merge or adapter swap produces new served bytes. Record the inputs, hash the output, and evaluate the artifact you actually deploy."
+  }
+]

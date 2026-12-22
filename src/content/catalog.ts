@@ -1,6 +1,7 @@
 import type { CheatSheet, GlossaryTerm, Lesson, ResourceGroup } from './types'
 import { levels } from './levels'
 import { labs } from './labs'
+import { challenges } from './challenges'
 
 type LessonMeta = Omit<Lesson, 'body'>
 
@@ -12,16 +13,25 @@ const bodyModules = import.meta.glob('./lessons/*.md', { eager: true, query: '?r
   string,
   string
 >
+const quizModules = import.meta.glob('./quizzes/*.json', { eager: true, import: 'default' }) as Record<
+  string,
+  LessonMeta['quiz']
+>
 
 function bodyFor(id: string): string {
   const entry = Object.entries(bodyModules).find(([path]) => path.endsWith(`/${id}.md`))
   return entry?.[1] ?? `## Content unavailable\n\nThe lesson body for ${id} is missing.`
 }
 
+function quizFor(id: string, fallback: LessonMeta['quiz']): LessonMeta['quiz'] {
+  const entry = Object.entries(quizModules).find(([path]) => path.endsWith(`/${id}.json`))
+  return entry?.[1] ?? fallback
+}
+
 const metas = Object.values(metaModules).flat()
 
 export const lessons: Lesson[] = metas
-  .map((meta) => ({ ...meta, body: bodyFor(meta.id) }))
+  .map((meta) => ({ ...meta, quiz: quizFor(meta.id, meta.quiz), body: bodyFor(meta.id) }))
   .sort((a, b) => a.level - b.level || a.order - b.order)
 
 export const lessonBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]))
@@ -48,7 +58,7 @@ export const resources = ((import.meta.glob('./resources.json', { eager: true, i
 >)['./resources.json'] ?? []) as ResourceGroup[]
 
 export type SearchHit = {
-  kind: 'lesson' | 'lab' | 'glossary' | 'cheatsheet'
+  kind: 'lesson' | 'lab' | 'challenge' | 'glossary' | 'cheatsheet'
   title: string
   summary: string
   href: string
@@ -74,6 +84,10 @@ export function searchAll(query: string): SearchHit[] {
   for (const lab of labs) {
     const score = rank(lab.title, lab.summary, lab.skill, q)
     if (score) hits.push({ kind: 'lab', title: lab.title, summary: lab.summary, href: `/labs/${lab.id}`, score: score + 0.5 })
+  }
+  for (const challenge of challenges) {
+    const score = rank(challenge.title, challenge.summary, challenge.skill, q)
+    if (score) hits.push({ kind: 'challenge', title: challenge.title, summary: challenge.summary, href: `/challenges/${challenge.id}`, score: score + 0.4 })
   }
   for (const term of glossary) {
     const score = rank(term.term, term.definition, '', q)

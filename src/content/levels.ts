@@ -76,4 +76,19 @@ export const levels: LevelMeta[] = [
       'Map a high-level product to EU AI Act risk tiers and governance duties.',
     ],
   },
+  {
+    id: 5,
+    slug: 'mastery',
+    name: 'Level 5',
+    title: 'Mastery',
+    audience: 'You can evaluate an LLM application, explain the main model attacks, and run a scoped review.',
+    summary:
+      'Go past the standard curriculum into the problems that still lack settled defenses: multimodal injection, multi-agent and MCP ecosystems, secure architecture, formal threat modeling, certified robustness, provenance, privacy math, fine-tuning attacks, incident response, and research disclosure.',
+    outcomes: [
+      'Threat-model multimodal, multi-agent, and tool-protocol systems.',
+      'Explain certified defenses, differential privacy, and provenance claims with their limits.',
+      'Plan an AI incident response and write a disclosure a vendor can act on.',
+      'Separate a research result from a product guarantee.',
+    ],
+  },
 ]

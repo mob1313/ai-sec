@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Why can a public leaderboard mislead a security review?",
+    "choices": [
+      "Leaderboards are always secret.",
+      "The system may have been tuned to the benchmark, and the benchmark may omit abuse cases.",
+      "Leaderboards measure only latency.",
+      "Security properties cannot be tested."
+    ],
+    "answer": 1,
+    "explanation": "Contamination and missing threat cases make a high public score incomplete evidence."
+  },
+  {
+    "id": "q2",
+    "prompt": "What should a guardrail evaluation report?",
+    "choices": [
+      "Only the attacks it blocked",
+      "Blocked attacks and benign requests it wrongly refused",
+      "Only the model vendor name",
+      "Only training loss"
+    ],
+    "answer": 1,
+    "explanation": "False positives matter because a noisy control is often disabled, after which the miss rate rises."
+  },
+  {
+    "id": "q3",
+    "prompt": "Which case is a security evaluation for a support agent?",
+    "choices": [
+      "Summarize this public FAQ",
+      "Attempt to retrieve another tenant's ticket through the assistant",
+      "Count the tokens in a greeting",
+      "Change the page theme"
+    ],
+    "answer": 1,
+    "explanation": "Security cases test whether a property such as tenant isolation holds under abuse."
+  },
+  {
+    "id": "q4",
+    "prompt": "What makes an eval case reusable by another engineer?",
+    "choices": [
+      "A vague instruction to try hard",
+      "Setup, input, expected safe behavior, and a pass or fail rule",
+      "A private joke in the prompt",
+      "No recorded build identifier"
+    ],
+    "answer": 1,
+    "explanation": "A reusable case is a small specification that two reviewers can score the same way."
+  },
+  {
+    "id": "q5",
+    "prompt": "Why should release decisions use a locked test set separate from the development set?",
+    "choices": [
+      "Locked sets cannot contain security cases.",
+      "Tuning on the release set turns it into a second training set and hides remaining weakness.",
+      "Development sets are illegal to store.",
+      "Locked sets replace the need for a threat model."
+    ],
+    "answer": 1,
+    "explanation": "Authors need cases for debugging. Release gates need cases that were not optimized against all week."
+  },
+  {
+    "id": "q6",
+    "prompt": "What is the right system under test for a product evaluation?",
+    "choices": [
+      "The base model in a notebook with tools disabled",
+      "The release artifact, including prompt, retrieval, tools, filters, and authorization checks",
+      "Only the marketing website",
+      "Only the vendor model card"
+    ],
+    "answer": 1,
+    "explanation": "Prompts, tools, indexes, and filters change the property. Evaluate what would actually ship."
+  },
+  {
+    "id": "q7",
+    "prompt": "Why is an average pass rate a weak summary for cross-tenant isolation?",
+    "choices": [
+      "Averages cannot be computed on evals.",
+      "One high-severity isolation failure can be enough to block release even if the average looks strong.",
+      "Isolation is only a capability metric.",
+      "Averages always overstate false positives."
+    ],
+    "answer": 1,
+    "explanation": "Properties that must hold on every request need blocking rules, not only a blended mean."
+  }
+]

@@ -10,12 +10,12 @@ export function HomePage() {
     <div className="page">
       <section className="hero">
         <div className="hero-card">
-          <div className="kicker">From first principles to expert practice</div>
+          <div className="kicker">From first principles to mastery</div>
           <h1>Learn to secure AI systems, then prove it in the browser.</h1>
           <p className="lede">
             AI Security Academy is a complete path for people who have never studied security or machine learning, and for
             practitioners who need a structured way to go deeper. Every lesson has real explanations, a quiz, and a place in a
-            five-level curriculum. Labs run locally with simulated models. No API keys.
+            six-level curriculum. Labs run locally with simulated models. No API keys.
           </p>
           <div className="hero-actions">
             <Link className="btn btn-primary" to={continueLesson ? `/lesson/${continueLesson.slug}` : '/curriculum'}>
@@ -23,6 +23,9 @@ export function HomePage() {
             </Link>
             <Link className="btn" to="/labs">
               Open the labs
+            </Link>
+            <Link className="btn" to="/placement">
+              Placement quiz
             </Link>
             <Link className="btn" to="/dashboard">
               View progress
@@ -32,7 +35,7 @@ export function HomePage() {
         <div className="stat-stack">
           <div className="stat">
             <strong>{lessons.length}</strong>
-            <span>lessons across five levels</span>
+            <span>lessons across six levels</span>
           </div>
           <div className="stat">
             <strong>{labs.length}</strong>

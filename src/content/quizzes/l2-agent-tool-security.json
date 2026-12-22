@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "In the 2026 OWASP list, which identifier is Excessive Agency?",
+    "choices": [
+      "LLM06:2026",
+      "LLM10:2026",
+      "LLM03:2026",
+      "LLM04:2026"
+    ],
+    "answer": 2,
+    "explanation": "Excessive Agency is LLM03:2026. In 2025 it was LLM06:2025. In 2026, LLM06 is Unbounded Consumption."
+  },
+  {
+    "id": "q2",
+    "prompt": "What are the three roots of excessive agency?",
+    "choices": [
+      "Excessive functionality, excessive permissions, and excessive autonomy.",
+      "Large vocabulary, long context, and high temperature.",
+      "Slow retrieval, missing citations, and weak embeddings.",
+      "Public models, private models, and adapters."
+    ],
+    "answer": 0,
+    "explanation": "OWASP LLM03:2026 traces damaging actions to tools the product does not need, identities that are too powerful, and high-impact actions that run without an independent check."
+  },
+  {
+    "id": "q3",
+    "prompt": "Who should enforce whether a tool call is allowed?",
+    "choices": [
+      "The model, because it read the policy.",
+      "The user's browser theme.",
+      "The tokenizer.",
+      "The application, using authorization checks on every call."
+    ],
+    "answer": 3,
+    "explanation": "The model proposes. The application decides. Schema validation checks shape, not rights."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why can a tool result be dangerous?",
+    "choices": [
+      "Tool results are never shown to the model.",
+      "The result re-enters the context and can contain new instructions.",
+      "Tools cannot return text.",
+      "Results are always signed by the user."
+    ],
+    "answer": 1,
+    "explanation": "A search hit, issue comment, or file body can carry an indirect injection into the next planning step."
+  },
+  {
+    "id": "q5",
+    "prompt": "What made the GitHub MCP toxic-flow research an agency problem as well as an injection problem?",
+    "choices": [
+      "The model had no tools at all.",
+      "The issue tracker used SQL.",
+      "One session could read a private repository and write a public pull request after being steered by a public issue.",
+      "The user typed a jailbreak into the chat box."
+    ],
+    "answer": 2,
+    "explanation": "The public issue was untrusted input. The damaging composition was private read plus public write, often with weak confirmation."
+  },
+  {
+    "id": "q6",
+    "prompt": "Which approval dialog is a real control?",
+    "choices": [
+      "A confirmation that shows payee, account, amount, and source document, plus a tool check against the vendor master.",
+      "A prompt that says the assistant wants to continue, with no arguments shown.",
+      "An always-allow setting for payment tools.",
+      "A system prompt that says to be careful with money."
+    ],
+    "answer": 0,
+    "explanation": "Humans can consent only to an action they can see. Pair approval with a deterministic check the user cannot accidentally waive."
+  },
+  {
+    "id": "q7",
+    "prompt": "Why should durable agent memory be treated as privileged?",
+    "choices": [
+      "Memory cannot affect later sessions.",
+      "Memory is stored only in the browser theme.",
+      "Memory replaces authorization.",
+      "Untrusted content can write instructions that a later benign request will read and follow."
+    ],
+    "answer": 3,
+    "explanation": "Memory is a persistence path for injection. Separate user-approved preferences from model-inferred notes, and re-check rights when memory is used."
+  }
+]

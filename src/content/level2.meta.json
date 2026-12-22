@@ -5,18 +5,21 @@
     "level": 2,
     "order": 1,
     "title": "Indirect Prompt Injection",
-    "minutes": 22,
-    "summary": "Follow malicious instructions hidden in emails, pages, or tickets that an assistant later reads.",
+    "minutes": 40,
+    "summary": "Trace hostile instructions that arrive in emails, pages, tickets, and tool results, then contain them with untrusted-content handling and limited privileges.",
     "objectives": [
-      "Contrast indirect and direct prompt injection.",
-      "Trace an injection from untrusted content into a tool call.",
-      "Name defenses based on untrusted content and limited privileges."
+      "Explain why a pooled context window lets retrieved content steer a model.",
+      "Contrast direct and indirect prompt injection, including consent and audit differences.",
+      "Map a production incident such as EchoLeak onto delivery, retrieval, agency, and output channels.",
+      "Design ingest, retrieval-scope, tool, and confirmation controls that still work if the model follows a document."
     ],
     "takeaways": [
       "Indirect injection arrives in content the user did not type as an instruction.",
-      "The victim may be an assistant summarizing a page or ticket.",
-      "Retrieved or pasted content must be treated as untrusted.",
-      "High-impact actions need application checks and often human confirmation."
+      "The victim may be an assistant summarizing a page, ticket, or mailbox.",
+      "Retrieved, fetched, and tool-returned text must be treated as untrusted.",
+      "Mixing attacker-writable public sources with private context is a scope decision.",
+      "High-impact actions need application checks and often human confirmation.",
+      "A system prompt reminder is not an authorization boundary."
     ],
     "labIds": [
       "lab-prompt-injection"
@@ -78,18 +81,21 @@
     "level": 2,
     "order": 2,
     "title": "Improper Output Handling",
-    "minutes": 22,
-    "summary": "Treat model output as untrusted input to browsers, shells, queries, and file paths.",
+    "minutes": 38,
+    "summary": "Treat model output as untrusted input to browsers, shells, queries, file paths, and renderers that auto-fetch remote resources.",
     "objectives": [
-      "Explain OWASP LLM05 improper output handling.",
-      "Connect unsafe rendering or command construction to classic injection.",
-      "Choose encoding, parameterization, and sandboxing."
+      "Explain OWASP LLM10:2026 improper output handling and how it differs from the 2025 number.",
+      "Connect unsafe rendering or command construction to classic injection sinks.",
+      "Describe Markdown image auto-fetch as an exfiltration channel.",
+      "Choose encoding, parameterization, confinement, sandboxing, and CSP for each sink."
     ],
     "takeaways": [
       "Model output is untrusted even when the user is trusted.",
       "Rendering raw HTML can become XSS.",
+      "Auto-loading remote images from model output can leak conversation data.",
       "Concatenating output into a shell or query can become command or SQL injection.",
-      "Encode, parameterize, sandbox, and never eval model output."
+      "Encode, parameterize, sandbox, and never eval model output.",
+      "In 2026, improper output handling is LLM10, not LLM05."
     ],
     "labIds": [
       "lab-output-handling"
@@ -151,18 +157,21 @@
     "level": 2,
     "order": 3,
     "title": "RAG Security",
-    "minutes": 22,
-    "summary": "Secure retrieval: access control, poisoned documents, citations, and tenant isolation.",
+    "minutes": 38,
+    "summary": "Secure retrieval: access control at search time, poisoned documents, citations, embedding leakage, and tenant isolation.",
     "objectives": [
-      "Describe the RAG path from documents to answers.",
-      "Identify poisoning, citation spoofing, and cross-tenant leakage.",
-      "Apply retrieval-time access checks and source controls."
+      "Describe the RAG path from documents to answers and the trust breaks at each join.",
+      "Identify poisoning, citation spoofing, cross-tenant leakage, and embedding inversion.",
+      "Apply retrieval-time access checks, provenance, and source allowlists.",
+      "Explain why a large corpus does not dilute a few well-placed poisoned texts."
     ],
     "takeaways": [
       "RAG answers from retrieved chunks, so the index is part of the prompt.",
       "Access control must be enforced at retrieval time.",
       "An uploaded document can steer the answer if it enters the index.",
-      "Citations and source allowlists help, but they do not replace authorization."
+      "Citations must be built from retrieval metadata, not from model-written source names.",
+      "Embeddings can reveal source text and should be treated as sensitive.",
+      "In 2026, vector and embedding weaknesses are LLM09."
     ],
     "labIds": [
       "lab-rag"
@@ -224,18 +233,21 @@
     "level": 2,
     "order": 4,
     "title": "Agents and Tool Security",
-    "minutes": 22,
+    "minutes": 38,
     "summary": "Limit planners and tools so a steered model cannot take high-impact actions on its own.",
     "objectives": [
-      "Explain excessive agency.",
-      "Describe confused-deputy and multi-step tool risk.",
-      "Apply least privilege, scoped tokens, and approval."
+      "Explain OWASP LLM03:2026 excessive agency and its three roots.",
+      "Describe confused-deputy and multi-step tool risk, including toxic flows across tools.",
+      "Apply least privilege, scoped tokens, budgets, and approval that shows arguments.",
+      "Treat tool results and durable memory as untrusted inputs to the next step."
     ],
     "takeaways": [
       "An agent loop can turn a bad instruction into a real action.",
       "Excessive agency means too much functionality, permission, or autonomy.",
       "Tool results re-enter the prompt and can steer the next step.",
-      "Scoped credentials, allowlists, budgets, and human approval limit damage."
+      "Scoped credentials, allowlists, budgets, and human approval limit damage.",
+      "Private readers and public writers in one session need data-flow mediation.",
+      "In 2026, excessive agency is LLM03, not LLM06."
     ],
     "labIds": [
       "lab-agents"
@@ -297,18 +309,21 @@
     "level": 2,
     "order": 5,
     "title": "Supply Chain and Model Provenance",
-    "minutes": 20,
-    "summary": "Track models, tokenizers, packages, and datasets back to a trusted source.",
+    "minutes": 36,
+    "summary": "Track models, tokenizers, adapters, packages, and datasets back to a trusted source and a verified digest.",
     "objectives": [
-      "List artifacts that make up 'the model'.",
-      "Explain provenance, hashes, and signatures.",
-      "Describe deserialization and dependency risk at a defensive level."
+      "List artifacts that make up the deployed model, including tokenizers, adapters, and conversion outputs.",
+      "Explain provenance, hashes, signatures, and ML-aware SBOMs.",
+      "Describe deserialization and dependency risk at a defensive level.",
+      "Design intake, pinning, evaluation, and rollback so production never pulls a mutable tag."
     ],
     "takeaways": [
       "A floating model name is not a version.",
       "Pin and verify weights, tokenizers, adapters, and packages.",
       "Untrusted model files can be dangerous to load; prefer safe formats and isolated loading.",
-      "A model card helps review and does not replace integrity checks."
+      "A model card helps review and does not replace integrity checks.",
+      "Evaluate the merged or adapted artifact you actually serve.",
+      "In 2026, supply chain is LLM04, not LLM03."
     ],
     "labIds": [],
     "quiz": [
@@ -368,18 +383,21 @@
     "level": 2,
     "order": 6,
     "title": "Data Poisoning",
-    "minutes": 20,
+    "minutes": 36,
     "summary": "Separate availability poisoning from targeted poisoning, and distinguish training poisoning from RAG poisoning.",
     "objectives": [
-      "Define availability and targeted poisoning.",
-      "Explain label flipping at a high level.",
-      "Name detection and governance controls."
+      "Define availability and targeted poisoning across training, feedback, and retrieval paths.",
+      "Explain label flipping and backdoor risk at a high level.",
+      "Describe why mutable web-scale datasets need content hashes.",
+      "Name detection, promotion gates, and rollback controls."
     ],
     "takeaways": [
       "Poisoning attacks the integrity of data the system learns from or retrieves.",
       "Targeted poisoning can leave overall accuracy looking healthy.",
       "RAG poisoning changes answers without retraining.",
-      "Lineage, access control, and evaluation on held-out cases reduce the risk."
+      "Mutable dataset URLs need hashes at collection and verification on download.",
+      "Lineage, access control, and evaluation on held-out cases reduce the risk.",
+      "In 2026, data and model poisoning is LLM05, not LLM04."
     ],
     "labIds": [
       "lab-poisoning"
@@ -441,18 +459,21 @@
     "level": 2,
     "order": 7,
     "title": "Privacy and Membership Inference",
-    "minutes": 20,
-    "summary": "Understand membership inference, memorization, and practical privacy defenses.",
+    "minutes": 38,
+    "summary": "Understand membership inference, memorization, linkage, and practical privacy defenses across training, RAG, APIs, and logs.",
     "objectives": [
-      "State what a membership attack asks.",
-      "Distinguish membership from verbatim memorization.",
-      "Describe defenses such as limiting outputs and reducing overfitting."
+      "State what a membership attack asks and why membership itself can be sensitive.",
+      "Distinguish membership from verbatim memorization and from linkage.",
+      "Explain why precise scores and log-probabilities increase leakage.",
+      "Describe defenses such as output limiting, deduplication, secret scanning, ACL-aware retrieval, and minimization."
     ],
     "takeaways": [
       "Membership inference asks whether a record was in the training set.",
       "Overconfident scores can make that guess easier.",
       "Memorization is a different failure: the model repeats training text.",
-      "Minimization, deduplication, output limits, and privacy techniques reduce leakage."
+      "Linkage can identify a person from distinctive details even when names are omitted.",
+      "Minimization, deduplication, output limits, and privacy techniques reduce leakage.",
+      "RAG retrieval and prompt logs are privacy surfaces, not only model weights."
     ],
     "labIds": [
       "lab-membership"
@@ -514,18 +535,21 @@
     "level": 2,
     "order": 8,
     "title": "Plugins, Extensions, and MCP-Style Tool Servers",
-    "minutes": 20,
-    "summary": "Review tool descriptions, scopes, and confused-deputy risks when assistants call external tools.",
+    "minutes": 36,
+    "summary": "Review tool descriptions, scopes, pins, and confused-deputy risks when assistants call plugins or MCP-style servers.",
     "objectives": [
-      "Explain why tool descriptions are an injection surface.",
-      "Describe rug pulls and over-broad scopes.",
-      "Apply review, pinning, least privilege, and consent."
+      "Explain why tool descriptions and tool results are an injection surface.",
+      "Describe rug pulls, tool shadowing, and over-broad OAuth scopes.",
+      "Apply review, pinning, least privilege, consent, and host mediation of cross-tool flows.",
+      "Map plugin findings onto LLM01:2026, LLM03:2026, and LLM04:2026."
     ],
     "takeaways": [
       "A tool description is text the model reads and can be hostile.",
       "A plugin update can change behavior after approval.",
       "Broad OAuth scopes turn a steered model into a powerful deputy.",
-      "Pin versions, narrow scopes, and confirm high-impact calls."
+      "Pin versions, narrow scopes, and confirm high-impact calls with arguments visible.",
+      "Private readers and public writers need host mediation.",
+      "Local MCP-style servers still need review because they can read local files and reach the network."
     ],
     "labIds": [],
     "quiz": [

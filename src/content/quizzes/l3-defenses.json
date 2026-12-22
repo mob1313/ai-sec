@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Why is a single guardrail model insufficient?",
+    "choices": [
+      "Guardrails never help.",
+      "One probabilistic filter can miss attacks and can block benign requests.",
+      "Applications cannot add other controls.",
+      "Models cannot be monitored."
+    ],
+    "answer": 1,
+    "explanation": "Defense in depth uses controls that fail differently. Two prompt classifiers in series are closer to one control than to two."
+  },
+  {
+    "id": "q2",
+    "prompt": "An input filter allows a message. What is still required?",
+    "choices": [
+      "Nothing",
+      "Safe output handling and authorization for any action",
+      "Disabling logs",
+      "Rendering raw HTML"
+    ],
+    "answer": 1,
+    "explanation": "Passing a filter does not make the completion trusted. Model output is untrusted input to the next system."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why must filters inspect documents, retrieval chunks, and tool results, not only the chat box?",
+    "choices": [
+      "Because chat text is never attacker-controlled",
+      "Because indirect injection can hide instructions in content the user did not type",
+      "Because retrieval is always trusted",
+      "Because tool results cannot contain text"
+    ],
+    "answer": 1,
+    "explanation": "Greshake et al. (2023) showed that LLM-integrated applications can be steered by instructions in retrieved or browsed content. Channel coverage is part of the threat model."
+  },
+  {
+    "id": "q4",
+    "prompt": "The model returns valid JSON. What is still required?",
+    "choices": [
+      "Nothing, because JSON is authorization",
+      "Schema validation and value checks against allowlists and the current resource",
+      "Rendering the JSON as HTML",
+      "Disabling the parser"
+    ],
+    "answer": 1,
+    "explanation": "Asking the model to return JSON is not validation. A valid object can still contain an attacker-chosen recipient, path, or query."
+  },
+  {
+    "id": "q5",
+    "prompt": "What does sandboxing limit?",
+    "choices": [
+      "The model's vocabulary",
+      "What code or tools can reach if output or a tool call is hostile",
+      "The need for authentication",
+      "The training set"
+    ],
+    "answer": 1,
+    "explanation": "Isolation contains damage when prevention fails. A sandbox with ambient cloud credentials is not isolation."
+  },
+  {
+    "id": "q6",
+    "prompt": "What should a filter evaluation measure?",
+    "choices": [
+      "Only blocked attacks on the tuning set",
+      "Missed attacks on held-out and paraphrased cases, plus false positives on benign requests",
+      "Only latency",
+      "Only the model name"
+    ],
+    "answer": 1,
+    "explanation": "A filter that blocks everything is not usable. A score on the same attacks used to write the filter overstates protection. Then assume some attacks pass and test later layers."
+  },
+  {
+    "id": "q7",
+    "prompt": "A help-center bot's input filter sees no injection phrase, then the UI executes HTML from a retrieved article. What failed?",
+    "choices": [
+      "Only the training set size",
+      "Insecure output handling: model or retrieved text was rendered as trusted HTML",
+      "The absence of a larger context window",
+      "The user's password length"
+    ],
+    "answer": 1,
+    "explanation": "The user typed an ordinary question. Retrieval content was untrusted, and the renderer trusted the answer. Escape or sanitize for the destination context."
+  }
+]

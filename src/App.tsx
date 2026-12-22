@@ -10,6 +10,8 @@ import { CheatSheetsPage, CheatSheetPage } from './pages/CheatSheetsPage'
 import { ResourcesPage } from './pages/ResourcesPage'
 import { SearchPage } from './pages/SearchPage'
 import { CertificatePage } from './pages/CertificatePage'
+import { ChallengePage, ChallengesPage, ScoreboardPage } from './pages/ChallengesPage'
+import { ExamPage, FlashcardsPage, PlacementPage, RoadmapPage } from './pages/LearnPages'
 
 export default function App() {
   return (
@@ -28,6 +30,13 @@ export default function App() {
         <Route path="/resources" element={<ResourcesPage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/certificate" element={<CertificatePage />} />
+        <Route path="/roadmap" element={<RoadmapPage />} />
+        <Route path="/placement" element={<PlacementPage />} />
+        <Route path="/exam/:levelId" element={<ExamPage />} />
+        <Route path="/flashcards" element={<FlashcardsPage />} />
+        <Route path="/challenges" element={<ChallengesPage />} />
+        <Route path="/challenges/:challengeId" element={<ChallengePage />} />
+        <Route path="/scoreboard" element={<ScoreboardPage />} />
         <Route
           path="*"
           element={

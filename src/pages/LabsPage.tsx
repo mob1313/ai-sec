@@ -12,6 +12,10 @@ import { PoisonLab } from '../labs/PoisonLab'
 import { MembershipLab } from '../labs/MembershipLab'
 import { AdversarialLab } from '../labs/AdversarialLab'
 import { DefenseLab } from '../labs/DefenseLab'
+import { MultimodalLab } from '../labs/MultimodalLab'
+import { McpLab } from '../labs/McpLab'
+import { PrivacyBudgetLab } from '../labs/PrivacyBudgetLab'
+import { IncidentLab } from '../labs/IncidentLab'
 
 const views: Record<string, () => ReactNode> = {
   'lab-prompt-injection': () => <PromptInjectionLab />,
@@ -24,6 +28,10 @@ const views: Record<string, () => ReactNode> = {
   'lab-membership': () => <MembershipLab />,
   'lab-adversarial': () => <AdversarialLab />,
   'lab-defense-filter': () => <DefenseLab />,
+  'lab-multimodal': () => <MultimodalLab />,
+  'lab-mcp': () => <McpLab />,
+  'lab-privacy-budget': () => <PrivacyBudgetLab />,
+  'lab-incident': () => <IncidentLab />,
 }
 
 export function LabsPage() {

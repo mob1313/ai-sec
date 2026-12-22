@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Which AI RMF 1.0 function asks who can halt a deployment?",
+    "choices": [
+      "Map",
+      "Govern",
+      "Tokenize",
+      "Embed"
+    ],
+    "answer": 1,
+    "explanation": "Govern covers roles, accountability, and oversight. Without a named stop authority, Measure reports become orphan findings."
+  },
+  {
+    "id": "q2",
+    "prompt": "What does Measure require besides a score?",
+    "choices": [
+      "A marketing slogan",
+      "A defined test, context from Map, and stated limits",
+      "A larger model",
+      "No documentation"
+    ],
+    "answer": 1,
+    "explanation": "A number without a procedure, build id, query budget, and limits will be over-read. MEASURE 4 also asks whether the measurement process itself is working."
+  },
+  {
+    "id": "q3",
+    "prompt": "Which is a trustworthy-AI characteristic in AI RMF 1.0?",
+    "choices": [
+      "Secure and resilient",
+      "Maximum temperature",
+      "Unlimited agency",
+      "Hidden logs"
+    ],
+    "answer": 0,
+    "explanation": "AI RMF 1.0 lists valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed."
+  },
+  {
+    "id": "q4",
+    "prompt": "How many subcategories does AI RMF 1.0 contain?",
+    "choices": [
+      "4",
+      "19",
+      "72",
+      "114"
+    ],
+    "answer": 2,
+    "explanation": "The 1.0 Core has four functions, 19 categories, and 72 subcategories. The four function names are not the whole framework."
+  },
+  {
+    "id": "q5",
+    "prompt": "On 9 December 2026, what did NIST release?",
+    "choices": [
+      "The final SI RMF 2.0, replacing AI RMF 1.0 immediately",
+      "The initial public draft SI RMF 2.0 (NIST SP 2400-101.ipd), with comments due 8 February 2027",
+      "A certification program for the EU AI Act",
+      "A deletion of the four functions"
+    ],
+    "answer": 1,
+    "explanation": "The December 2026 document is an initial public draft. AI RMF 1.0 (January 2023) remains the final framework. Do not treat the draft as final."
+  },
+  {
+    "id": "q6",
+    "prompt": "What does NIST say about the SI RMF 2.0 draft Core?",
+    "choices": [
+      "It drops Govern, Map, Measure, and Manage",
+      "It keeps four functions and 72 subcategories and is described as backward-compatible",
+      "It is already the final legal text",
+      "It applies only to image classifiers"
+    ],
+    "answer": 1,
+    "explanation": "Backward compatibility is a draft claim about mappings. It is not a reason to cite draft wording as the current final Core."
+  },
+  {
+    "id": "q7",
+    "prompt": "Does adopting the AI RMF certify EU AI Act compliance?",
+    "choices": [
+      "Yes",
+      "No. It is a voluntary risk framework, not a legal determination.",
+      "Only for spam filters",
+      "Only if the model is open source"
+    ],
+    "answer": 1,
+    "explanation": "The RMF helps organize risk work. Legal classification needs the applicable law and counsel. A vendor safety card also does not satisfy your Measure obligations for your application."
+  }
+]

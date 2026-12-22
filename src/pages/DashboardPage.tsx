@@ -66,8 +66,21 @@ export function DashboardPage() {
             </li>
           ))}
       </ul>
+      <h2 style={{ marginTop: 28 }}>Level exams</h2>
+      <ul>
+        {levels.map((level) => (
+          <li key={level.id}>
+            <Link to={`/exam/${level.id}`}>{level.name} exam</Link>
+            {state.examBest[String(level.id)] !== undefined && <span className="muted"> · best {state.examBest[String(level.id)]}%</span>}
+          </li>
+        ))}
+      </ul>
       <p>
         <Link to="/certificate">Open certificate</Link>
+        {' · '}
+        <Link to="/flashcards">Flashcards</Link>
+        {' · '}
+        <Link to="/scoreboard">Scoreboard</Link>
       </p>
       <button
         className="btn"

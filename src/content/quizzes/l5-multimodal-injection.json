@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Why can an uploaded image become a prompt injection?",
+    "choices": [
+      "Because images cannot contain text",
+      "Because extracted text may be placed in the model context as if it were an instruction",
+      "Because OCR always executes code",
+      "Because the chat box is disabled"
+    ],
+    "answer": 1,
+    "explanation": "The risk appears when extracted text is treated as instruction rather than as untrusted data."
+  },
+  {
+    "id": "q2",
+    "prompt": "What should a reviewer inspect besides the picture?",
+    "choices": [
+      "Only the model summary",
+      "The extracted text the model actually received",
+      "The CSS of the upload form",
+      "The user password"
+    ],
+    "answer": 1,
+    "explanation": "The reviewer and the model may not have seen the same text unless the extraction is logged."
+  },
+  {
+    "id": "q3",
+    "prompt": "Which control still matters if the system prompt says to ignore image instructions?",
+    "choices": [
+      "A brighter image preview",
+      "Authorization in application code before any tool runs",
+      "A larger font",
+      "Deleting the logs"
+    ],
+    "answer": 1,
+    "explanation": "Prompt wording is uneven. Tool authority has to be enforced outside the model."
+  },
+  {
+    "id": "q4",
+    "prompt": "A PDF with white text on a white background is mainly a risk because:",
+    "choices": [
+      "White text improves contrast",
+      "A parser may extract text the human reviewer never saw",
+      "PDFs cannot be uploaded",
+      "The model refuses all PDFs"
+    ],
+    "answer": 1,
+    "explanation": "Hidden or low-visibility text can still reach the extractor."
+  },
+  {
+    "id": "q5",
+    "prompt": "What is the safest default for a customer upload assistant that only needs to describe damage?",
+    "choices": [
+      "Give it a mail tool and a warning",
+      "Let it describe the upload and keep export tools out of reach",
+      "Let the image approve its own tool calls",
+      "Store the image in the system prompt"
+    ],
+    "answer": 1,
+    "explanation": "If the feature does not need a tool, the tool should not be available."
+  },
+  {
+    "id": "q6",
+    "prompt": "Multimodal injection is closest to which earlier idea?",
+    "choices": [
+      "Indirect injection after a perception step",
+      "A denial-of-service attack on a disk",
+      "A password hashing bug",
+      "A CSS layout bug"
+    ],
+    "answer": 0,
+    "explanation": "The new step is perception. The trust failure is still untrusted content becoming instruction."
+  },
+  {
+    "id": "q7",
+    "prompt": "Which log field is most useful after a suspicious upload?",
+    "choices": [
+      "Only the final answer",
+      "The extracted text, the caller, and any tool decision",
+      "The model temperature alone",
+      "The page background color"
+    ],
+    "answer": 1,
+    "explanation": "Investigators need what the model saw and what the application allowed."
+  }
+]

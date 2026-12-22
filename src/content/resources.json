@@ -92,6 +92,66 @@
         "url": "https://arxiv.org/abs/2012.07805",
         "kind": "paper",
         "note": "Carlini et al. Training-data extraction from language models."
+      },
+      {
+        "title": "Not what you've signed up for",
+        "url": "https://arxiv.org/abs/2302.12173",
+        "kind": "paper",
+        "note": "Greshake et al. Indirect prompt injection against LLM-integrated applications."
+      },
+      {
+        "title": "Abusing Images and Sounds for Indirect Instruction Injection",
+        "url": "https://arxiv.org/abs/2307.10490",
+        "kind": "paper",
+        "note": "Bagdasaryan et al. Multimodal instruction injection."
+      },
+      {
+        "title": "Certified Adversarial Robustness via Randomized Smoothing",
+        "url": "https://arxiv.org/abs/1902.02918",
+        "kind": "paper",
+        "note": "Cohen, Rosenfeld, and Kolter. Certified L2 robustness by smoothing."
+      },
+      {
+        "title": "A Watermark for Large Language Models",
+        "url": "https://arxiv.org/abs/2301.10226",
+        "kind": "paper",
+        "note": "Kirchenbauer et al. A keyed statistical watermark for generated text."
+      },
+      {
+        "title": "The Algorithmic Foundations of Differential Privacy",
+        "url": "https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf",
+        "kind": "paper",
+        "note": "Dwork and Roth. Definitions and mechanisms, including epsilon."
+      },
+      {
+        "title": "Fine-tuning Aligned Language Models Compromises Safety",
+        "url": "https://arxiv.org/abs/2310.03693",
+        "kind": "paper",
+        "note": "Qi et al. Safety behavior can regress after fine-tuning."
+      },
+      {
+        "title": "EchoLeak write-up",
+        "url": "https://arxiv.org/abs/2509.10540",
+        "kind": "paper",
+        "note": "Aim Labs account of CVE-2025-32711 against Microsoft 365 Copilot."
+      },
+      {
+        "title": "MCP tool poisoning notification",
+        "url": "https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks",
+        "kind": "guide",
+        "note": "Invariant Labs, April 2025. Tool descriptions as an injection channel."
+      },
+      {
+        "title": "C2PA",
+        "url": "https://c2pa.org/",
+        "kind": "standard",
+        "note": "Content credentials and provenance specifications."
+      },
+      {
+        "title": "SI RMF 2.0 initial public draft",
+        "url": "https://doi.org/10.6028/NIST.SP.2400-101.ipd",
+        "kind": "standard",
+        "note": "NIST draft released 9 December 2026. Not final. AI RMF 1.0 remains the final framework."
       }
     ]
   }

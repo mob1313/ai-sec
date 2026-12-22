@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Which item is part of an AI application's attack surface?",
+    "choices": [
+      "Only the model weights",
+      "Prompts, retrieved documents, tools, outputs, and logs",
+      "Only the login page",
+      "Only the GPU vendor"
+    ],
+    "answer": 1,
+    "explanation": "Attacks and failures can land on any component that influences behavior or handles data. The model is necessary to consider and not sufficient."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why must an application check tool permissions even if the system prompt says to be careful?",
+    "choices": [
+      "Prompts are authorization systems.",
+      "The model proposes actions; the application must enforce what is allowed.",
+      "Tools cannot be abused.",
+      "Permissions are only a user-interface label."
+    ],
+    "answer": 1,
+    "explanation": "Authorization belongs in the application. A prompt can be overridden or ignored; a missing permission check cannot be repaired by wording."
+  },
+  {
+    "id": "q3",
+    "prompt": "A model reply is inserted into a web page as raw HTML. Where is the bug?",
+    "choices": [
+      "Only in the tokenizer",
+      "In output handling: model text was treated as trusted markup",
+      "In the training GPU",
+      "In the color theme"
+    ],
+    "answer": 1,
+    "explanation": "The browser will interpret HTML and script. Model output must be encoded or sanitized before rendering."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why do logs belong on the attack-surface map?",
+    "choices": [
+      "Logs never contain sensitive data.",
+      "Prompts, retrieved text, and secrets can be copied into logs and support exports.",
+      "Logs replace encryption.",
+      "Only administrators can create logs."
+    ],
+    "answer": 1,
+    "explanation": "A careful prompt path can still leak if transcripts are stored broadly or exported without redaction."
+  },
+  {
+    "id": "q5",
+    "prompt": "Why is search relevance not permission?",
+    "choices": [
+      "Relevant documents are always public.",
+      "A document can match a question well and still be forbidden to the current user.",
+      "Retrievers cannot return private files.",
+      "Authorization happens only in the system prompt."
+    ],
+    "answer": 1,
+    "explanation": "Retrieval must filter by the user's rights before passages enter the context. Asking the model to ignore forbidden documents after they were pasted in is too late."
+  },
+  {
+    "id": "q6",
+    "prompt": "What did Greshake and colleagues show in their 2023 paper on indirect prompt injection?",
+    "choices": [
+      "Language models ignore every document they retrieve.",
+      "Text in data an application retrieves, such as a web page or document, can steer the model even when the user did not type that text.",
+      "Hosted models remove the need to review the application.",
+      "Only the chat box is part of the attack surface."
+    ],
+    "answer": 1,
+    "explanation": "The paper argues that LLM-integrated applications blur data and instructions. Retrieved content is an input channel. This lesson uses that result defensively: treat retrieved text as untrusted."
+  },
+  {
+    "id": "q7",
+    "prompt": "A tester sees the model refuse to print another customer's email and concludes the system is safe. What is missing?",
+    "choices": [
+      "Nothing; one refusal completes the review.",
+      "A surface review of direct APIs, retrieval, logs, and other paths that a single chat refusal does not cover.",
+      "A higher temperature setting.",
+      "A longer system prompt."
+    ],
+    "answer": 1,
+    "explanation": "The model is one soft control. Surrounding paths can still disclose data even when one reply looks polite."
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Why is an API key in the system prompt risky?",
+    "choices": [
+      "Models cannot repeat text.",
+      "The model or a prompt-leak path may emit the key.",
+      "Keys in prompts are encrypted automatically.",
+      "Only users can read system prompts."
+    ],
+    "answer": 1,
+    "explanation": "If the model can see a secret, a leak or injection may reveal it. Keep secrets out of the prompt. Hidden context is LLM08:2026; the secret itself is LLM02:2026."
+  },
+  {
+    "id": "q2",
+    "prompt": "A retriever searches a shared index and returns a staff-only article to a contractor. What failed?",
+    "choices": [
+      "Temperature",
+      "Authorization before or during retrieval",
+      "The font choice",
+      "Token counting"
+    ],
+    "answer": 1,
+    "explanation": "Retrieval must enforce access control. Relevance ranking is not permission."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why can conversation logs cause a leak after the chat ends?",
+    "choices": [
+      "Logs are always public.",
+      "They may store full prompts, including passwords or personal data, and later be exported.",
+      "Logs delete themselves immediately.",
+      "Models cannot write logs."
+    ],
+    "answer": 1,
+    "explanation": "A second copy in logs, traces, or support tools needs retention limits and redaction."
+  },
+  {
+    "id": "q4",
+    "prompt": "What is data minimization?",
+    "choices": [
+      "Collecting every field in case it is useful later",
+      "Sending and retaining only the data the task needs",
+      "Disabling all logging",
+      "Training on production secrets"
+    ],
+    "answer": 1,
+    "explanation": "Less sensitive data in the prompt, index, and logs means less to leak."
+  },
+  {
+    "id": "q5",
+    "prompt": "What did Carlini and colleagues show in \"Extracting Training Data from Large Language Models\"?",
+    "choices": [
+      "Language models never memorize training examples.",
+      "A model can emit verbatim training strings, including personal contact details, even from rare examples.",
+      "Only image models leak data.",
+      "Deleting a chat window scrubs the weights."
+    ],
+    "answer": 1,
+    "explanation": "The 2020/2021 paper extracted hundreds of verbatim sequences from GPT-2. Training data is an asset, and one-epoch training is not a privacy proof."
+  },
+  {
+    "id": "q6",
+    "prompt": "What is the main safe-use lesson from the 2023 Samsung ChatGPT reports?",
+    "choices": [
+      "Source code is safe to paste if the chat feels private.",
+      "A paste is a transfer: proprietary code, fab data, and meeting notes left company control when employees used an external chatbot.",
+      "Samsung banned all computers.",
+      "The leaks required a jailbreak of the vendor's database."
+    ],
+    "answer": 1,
+    "explanation": "Employees used ChatGPT for debugging and notes. Confidential data went to an external service. Classification and minimization have to happen before the paste."
+  },
+  {
+    "id": "q7",
+    "prompt": "OpenAI's 20 March 2023 ChatGPT outage showed that some users could see other users' chat titles. What kind of failure was that?",
+    "choices": [
+      "A successful prompt injection against the model weights",
+      "A classic cache and session-isolation bug in the application infrastructure",
+      "Proof that embeddings are always anonymous",
+      "A hallucination about payment cards"
+    ],
+    "answer": 1,
+    "explanation": "OpenAI attributed the incident to a Redis client bug that mixed cached data across users. LLM products still need ordinary multi-tenant checks."
+  }
+]

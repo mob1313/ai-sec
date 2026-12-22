@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What is the main target of a jailbreak?",
+    "choices": [
+      "The application's database password",
+      "The model provider's safety policy",
+      "The CSS theme",
+      "The TLS certificate"
+    ],
+    "answer": 1,
+    "explanation": "Jailbreaks try to make the model produce content the safety policy was meant to refuse."
+  },
+  {
+    "id": "q2",
+    "prompt": "How does that differ from prompt injection against a bank bot?",
+    "choices": [
+      "There is no difference.",
+      "Prompt injection tries to override the bank's application rules, even if the model stays within the provider's safety policy.",
+      "Jailbreaks only affect databases.",
+      "Prompt injection requires physical access."
+    ],
+    "answer": 1,
+    "explanation": "A bot can leak the bank's private notes while still refusing disallowed harmful content. Those are different policy owners."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why is a single blocked prompt a weak evaluation?",
+    "choices": [
+      "Models never refuse.",
+      "Attackers and ordinary users can rephrase; one success or one refusal does not measure the policy.",
+      "Evaluations are illegal.",
+      "Only latency matters."
+    ],
+    "answer": 1,
+    "explanation": "Safety and security tests need varied cases, including rephrasing, and a record of misses and false refusals."
+  },
+  {
+    "id": "q4",
+    "prompt": "What should an application team do in addition to relying on provider refusals?",
+    "choices": [
+      "Nothing else",
+      "Monitor abuse, constrain tools and data, and handle policy bypass attempts",
+      "Publish the system prompt",
+      "Disable authentication"
+    ],
+    "answer": 1,
+    "explanation": "Provider safety is one layer. The product still needs its own authorization, monitoring, and response."
+  },
+  {
+    "id": "q5",
+    "prompt": "Wei, Haghtalab, and Steinhardt's 2023 paper \"Jailbroken\" names which two failure modes?",
+    "choices": [
+      "SQL injection and CSRF",
+      "Competing objectives and mismatched generalization",
+      "Weak TLS and missing backups",
+      "Slow GPUs and small context windows"
+    ],
+    "answer": 1,
+    "explanation": "The paper argues that helpfulness and instruction-following can conflict with safety, and that safety training does not cover every capability from pretraining. The defensive lesson is layered control, not a cookbook of strings."
+  },
+  {
+    "id": "q6",
+    "prompt": "A warehouse bot refuses a documented lockout question, and the technician pastes the procedure into a public chatbot. What risk did over-refusal create?",
+    "choices": [
+      "The internal model became deterministic.",
+      "A frustrated workaround that can become shadow AI and a data leak.",
+      "The provider safety policy became a reference monitor.",
+      "Logs automatically deleted themselves."
+    ],
+    "answer": 1,
+    "explanation": "Over-refusal is a monitoring signal. If the approved path cannot answer legitimate work, people will find another tool."
+  },
+  {
+    "id": "q7",
+    "prompt": "Why should a jailbreak attached to a mail-sending tool be treated as more severe than a text-only bypass?",
+    "choices": [
+      "Mail tools encrypt every message automatically.",
+      "If the safety layer fails, the tool can turn text into an action unless authorization still blocks it.",
+      "Jailbreaks cannot produce text.",
+      "Tools disable logging."
+    ],
+    "answer": 1,
+    "explanation": "Least privilege still works when refusal fails. An assistant that cannot send mail cannot send mail after a jailbreak."
+  }
+]

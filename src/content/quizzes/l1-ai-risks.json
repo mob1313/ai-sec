@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Why is natural language a security concern in an LLM app?",
+    "choices": [
+      "Models cannot read text.",
+      "Instructions and data arrive in the same channel, so hostile text can steer behavior.",
+      "Natural language is always encrypted.",
+      "Users cannot type instructions."
+    ],
+    "answer": 1,
+    "explanation": "The model does not have a hard boundary between the developer's instructions and later text. That is different from a parser that treats input as data."
+  },
+  {
+    "id": "q2",
+    "prompt": "A model invents a refund policy and a customer relies on it. Which concern is this closest to?",
+    "choices": [
+      "Only availability",
+      "Integrity and safety of the decision, even if no secret leaked",
+      "Only physical security",
+      "Only password storage"
+    ],
+    "answer": 1,
+    "explanation": "A fluent false answer can cause a wrong business decision. Security reviews include integrity and safety, not only secret theft."
+  },
+  {
+    "id": "q3",
+    "prompt": "What remains true when a team adds an LLM to an existing app?",
+    "choices": [
+      "SQL injection and broken access control no longer matter.",
+      "Classic application controls still apply around the model.",
+      "The model vendor owns all authorization.",
+      "Logs become unnecessary."
+    ],
+    "answer": 1,
+    "explanation": "The LLM adds risks. It does not retire authentication, authorization, injection defenses, or secret handling."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why is training data an asset?",
+    "choices": [
+      "It cannot influence the deployed model.",
+      "Changing or leaking training data can change behavior or expose people.",
+      "Training data is always public.",
+      "Only inference logs matter."
+    ],
+    "answer": 1,
+    "explanation": "Data shapes the model and may contain sensitive records. Both integrity and confidentiality apply."
+  },
+  {
+    "id": "q5",
+    "prompt": "Ask Northline can update order status, and a retrieved FAQ tells it to mark delayed orders as delivered. What failed first?",
+    "choices": [
+      "The model temperature was too low.",
+      "Retrieved text was treated as trusted control-plane input, and the update tool lacked a real authorization check.",
+      "The wiki used Markdown.",
+      "Employees were allowed to search public FAQs."
+    ],
+    "answer": 1,
+    "explanation": "Integrity fails when untrusted retrieved text can drive a write action. Order updates need an authorized API, not a hopeful prompt."
+  },
+  {
+    "id": "q6",
+    "prompt": "In Moffatt v. Air Canada, why is the chatbot case relevant to AI security?",
+    "choices": [
+      "An attacker dumped the airline's password database.",
+      "A fluent chatbot answer conflicted with official policy, a customer relied on it, and the organization still owned the output.",
+      "The tribunal ruled that chatbots are legally separate companies.",
+      "The incident was only a TLS configuration error."
+    ],
+    "answer": 1,
+    "explanation": "The 2024 tribunal decision treated the chatbot as part of Air Canada's website. Misinformation and overreliance caused a real customer harm without a classic database breach."
+  },
+  {
+    "id": "q7",
+    "prompt": "Which control belongs outside the model when an assistant can call tools?",
+    "choices": [
+      "A longer system prompt that asks the model to be careful",
+      "An application check that authorizes the caller, the tool, and the resource before the action runs",
+      "Hiding the tool names only in the user interface",
+      "Raising temperature so answers vary more"
+    ],
+    "answer": 1,
+    "explanation": "The model may propose a tool call. Authorization must still run in code that the prompt cannot rewrite."
+  }
+]

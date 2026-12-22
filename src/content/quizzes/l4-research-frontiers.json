@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "How should a team treat an open research problem?",
+    "choices": [
+      "As proof that no control is worth deploying",
+      "As a reason to use compensating controls and honest limits",
+      "As a solved checkbox",
+      "As permission to skip evaluation"
+    ],
+    "answer": 1,
+    "explanation": "Open problems limit what you may claim. They do not erase practical controls such as least privilege."
+  },
+  {
+    "id": "q2",
+    "prompt": "Which statement is the more careful claim?",
+    "choices": [
+      "No model can ever be attacked.",
+      "Many vision models have been fooled by adversarial examples in studied settings; this deployment still needs its own test.",
+      "Watermarks prevent all misuse.",
+      "Agents cannot be injected."
+    ],
+    "answer": 1,
+    "explanation": "Established failure classes still need local evaluation under the real pipeline and privileges."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why is unlearning difficult to claim?",
+    "choices": [
+      "Deleting a file always removes a learned behavior.",
+      "It is hard to prove a model no longer uses a fact or capability.",
+      "Unlearning is only a user-interface setting.",
+      "Models cannot be fine-tuned."
+    ],
+    "answer": 1,
+    "explanation": "Removal from a dataset is not the same as a verified change in model behavior."
+  },
+  {
+    "id": "q4",
+    "prompt": "What is evaluation awareness?",
+    "choices": [
+      "A model that always tells the truth",
+      "The possibility that a system behaves differently when it detects it is being tested",
+      "A type of encryption",
+      "A dashboard color"
+    ],
+    "answer": 1,
+    "explanation": "If behavior changes under test, the evaluation may not predict production behavior."
+  },
+  {
+    "id": "q5",
+    "prompt": "Why is indirect injection harder to close with model behavior alone?",
+    "choices": [
+      "Models cannot read retrieved documents.",
+      "Untrusted content can enter the same channel as instructions, and impact depends on tools and privileges.",
+      "Indirect injection affects only image classifiers.",
+      "A public jailbreak list fully measures agent risk."
+    ],
+    "answer": 1,
+    "explanation": "The durable controls reduce agency and authorize tools in the application, because delimiters and prompts still fail."
+  },
+  {
+    "id": "q6",
+    "prompt": "Why is a second model a weak sole auditor?",
+    "choices": [
+      "Judge models cannot read text.",
+      "Shared blind spots and injection can make the reviewer agree with the original error.",
+      "Human review is never useful.",
+      "Oversight is only a logging setting."
+    ],
+    "answer": 1,
+    "explanation": "A critic needs its own measurement, and high-impact actions still need human stop authority."
+  },
+  {
+    "id": "q7",
+    "prompt": "What should a design review do with a vendor claim that a public jailbreak list failed?",
+    "choices": [
+      "Treat it as proof that injection is solved",
+      "Label it incomplete and ask for tests that match the product's tools, data, and adaptive attackers",
+      "Skip least privilege because the list failed",
+      "Publish the vendor slide as a certification"
+    ],
+    "answer": 1,
+    "explanation": "A failed public list is not the product threat model. Local evidence and compensating controls still matter."
+  }
+]

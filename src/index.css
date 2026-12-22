@@ -208,7 +208,12 @@ label.row { display: flex; margin: 8px 0; }
 }
 .progress-bar > span { display: block; height: 100%; background: var(--accent); }
 
-.lesson-layout { display: grid; grid-template-columns: 250px 1fr; gap: 24px; align-items: start; }
+.lesson-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; align-items: start; }
+.lesson-layout > * { min-width: 0; }
+.prose { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.prose a { overflow-wrap: anywhere; word-break: break-word; }
+.prose pre, .diagram-pre { max-width: 100%; }
+.prose table { display: block; overflow-x: auto; }
 .side-nav {
   position: sticky;
   top: 84px;
@@ -407,3 +412,15 @@ canvas.pixel {
   .side-nav { position: static; max-height: none; }
   .topbar { flex-wrap: wrap; }
 }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.skill-tree { display: grid; gap: 16px; }
+.skill-level { padding: 18px; }
+.skill-lessons { margin: 0; padding-left: 1.2rem; }
+.skill-lessons li.done a { font-weight: 680; }
+.flashcard { min-height: 220px; }
+fieldset.card { border: 1px solid var(--line); padding: 16px; }
+fieldset.card legend { padding: 0 6px; font-weight: 680; }

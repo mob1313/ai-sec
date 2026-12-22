@@ -7,8 +7,9 @@ export function CurriculumPage() {
   return (
     <div className="page">
       <div className="kicker">Curriculum</div>
-      <h1>Five levels, one continuous path</h1>
-      <p className="lede">Foundations, beginner application risks, intermediate system attacks, advanced model attacks and defenses, then expert operations and governance.</p>
+      <h1>Six levels, from first principles to mastery</h1>
+      <p className="lede">Foundations, beginner application risks, intermediate system attacks, advanced model attacks and defenses, expert operations, then mastery topics that are still research problems.</p>
+      <p><Link to="/placement">Take the placement quiz</Link> · <Link to="/roadmap">Open the skill tree</Link></p>
       {levels.map((level) => (
         <section key={level.id} style={{ marginTop: 28 }}>
           <h2>
@@ -17,6 +18,7 @@ export function CurriculumPage() {
             </Link>
           </h2>
           <p className="muted">{level.audience}</p>
+          <p><Link to={`/exam/${level.id}`}>Take the {level.name} exam</Link></p>
           <div className="grid-2">
             {lessons
               .filter((l) => l.level === level.id)
@@ -56,7 +58,7 @@ export function LevelPage() {
       <div className="grid-2">
         {group.map((lesson) => (
           <Link key={lesson.id} to={`/lesson/${lesson.slug}`} className="card level-card">
-            <span className="pill">{state.completedLessons.includes(lesson.id) ? 'Complete' : `Lesson ${lesson.order}`}</span>
+            <span className="pill">{state.completedLessons.includes(lesson.id) ? 'Complete' : `${lesson.minutes} min`}</span>
             <h3>{lesson.title}</h3>
             <p className="muted">{lesson.summary}</p>
           </Link>

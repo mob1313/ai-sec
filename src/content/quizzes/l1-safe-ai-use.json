@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What should you check before pasting text into an assistant?",
+    "choices": [
+      "Whether the chat window looks modern",
+      "The data classification and whether the tool is approved for that data",
+      "Only the length of the text",
+      "Whether the model name is familiar"
+    ],
+    "answer": 1,
+    "explanation": "The first question is what the text is and whether that tool may receive it."
+  },
+  {
+    "id": "q2",
+    "prompt": "How should generated code be treated?",
+    "choices": [
+      "As production-ready if it compiles",
+      "As untrusted draft work that needs review, tests, and dependency checks",
+      "As safer than human code by default",
+      "As exempt from secret scanning"
+    ],
+    "answer": 1,
+    "explanation": "Compilation does not prove safety. Review for injection, secrets, and invented packages."
+  },
+  {
+    "id": "q3",
+    "prompt": "What is shadow AI?",
+    "choices": [
+      "A dark color theme",
+      "Use of AI tools outside the organization's approved controls",
+      "A model that refuses every request",
+      "An offline backup"
+    ],
+    "answer": 1,
+    "explanation": "Unapproved tools may retain data, train on it, or lack the organization's security review."
+  },
+  {
+    "id": "q4",
+    "prompt": "Which habit reduces leakage?",
+    "choices": [
+      "Pasting full customer exports to save time",
+      "Redacting or minimizing sensitive fields before asking for help",
+      "Disabling all review",
+      "Sharing API keys in the prompt"
+    ],
+    "answer": 1,
+    "explanation": "Ask the question with the minimum data required."
+  },
+  {
+    "id": "q5",
+    "prompt": "You pasted a live API key into an approved assistant. What should you do first?",
+    "choices": [
+      "Wait to see whether the model repeats the key",
+      "Rotate the key and report the incident",
+      "Delete the chat and assume every copy is gone",
+      "Ask the model to forget the key"
+    ],
+    "answer": 1,
+    "explanation": "Treat the key as exposed. Chat deletion does not prove vendor retention, logs, or screenshots are gone."
+  },
+  {
+    "id": "q6",
+    "prompt": "Cyberhaven's 2023 measurements of workplace ChatGPT use mainly showed what?",
+    "choices": [
+      "Employees never paste company data into chatbots.",
+      "A measurable share of workers pasted confidential data, and file-based controls often miss copy-paste transfers.",
+      "Only images can leak through assistants.",
+      "Approved tools cannot log prompts."
+    ],
+    "answer": 1,
+    "explanation": "Contemporary reports described thousands of workers and confidential pastes such as source code and client data. The paste is the transfer."
+  },
+  {
+    "id": "q7",
+    "prompt": "Why is a policy that only says \"do not use AI\" a weak control?",
+    "choices": [
+      "Policies cannot mention tools.",
+      "If people still need summaries and the approved path is missing or unusable, shadow AI will grow.",
+      "Employees cannot read policies.",
+      "Vendors forbid acceptable-use policies."
+    ],
+    "answer": 1,
+    "explanation": "Pair rules with a usable approved tool, examples of allowed and forbidden pastes, and a simple incident path."
+  }
+]

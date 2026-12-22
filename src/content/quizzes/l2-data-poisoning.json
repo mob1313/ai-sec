@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "In the 2026 OWASP list, which identifier is Data and Model Poisoning?",
+    "choices": [
+      "LLM04:2026",
+      "LLM09:2026",
+      "LLM05:2026",
+      "LLM10:2026"
+    ],
+    "answer": 2,
+    "explanation": "Data and Model Poisoning is LLM05:2026. In 2025 it was LLM04:2025. In 2026, LLM04 is Supply Chain."
+  },
+  {
+    "id": "q2",
+    "prompt": "What is targeted poisoning?",
+    "choices": [
+      "Changing behavior on a narrow slice while overall metrics stay healthy.",
+      "Making the whole system randomly worse.",
+      "Deleting the model file.",
+      "Encrypting the database."
+    ],
+    "answer": 0,
+    "explanation": "A fraud model can keep a high overall score and still miss one merchant. Average accuracy can hide a targeted failure."
+  },
+  {
+    "id": "q3",
+    "prompt": "How does RAG poisoning differ from training poisoning?",
+    "choices": [
+      "They are identical.",
+      "RAG poisoning requires GPU access.",
+      "Training poisoning only affects CSS.",
+      "RAG poisoning plants documents that retrieval later inserts, without changing weights."
+    ],
+    "answer": 3,
+    "explanation": "If the hostile text is retrieved, the answer can change even though the model was not retrained. Remediation starts with the corpus and the index."
+  },
+  {
+    "id": "q4",
+    "prompt": "What did Carlini and colleagues show about web-scale training datasets?",
+    "choices": [
+      "URL-based datasets are immutable after publication.",
+      "Content at listed URLs can change later, so poisoning web-scale datasets is practical without editing the published index.",
+      "Only private hospital datasets can be poisoned.",
+      "Hashes of crawled content are unnecessary."
+    ],
+    "answer": 1,
+    "explanation": "The paper described split-view and frontrunning poisoning of mutable sources. Defenders should hash content at collection time and verify on download."
+  },
+  {
+    "id": "q5",
+    "prompt": "Why is a clean validation score not enough?",
+    "choices": [
+      "Validation scores are illegal.",
+      "Accuracy cannot be measured.",
+      "A targeted backdoor or poison may not appear in the ordinary validation set.",
+      "Poisoning always drops accuracy to zero."
+    ],
+    "answer": 2,
+    "explanation": "Evaluate the slices and triggers that matter, not only the average. Keep a gold suite and targeted cases that never enter training."
+  },
+  {
+    "id": "q6",
+    "prompt": "Which control helps against label flipping?",
+    "choices": [
+      "Letting anyone write to the training bucket.",
+      "Removing all evaluation.",
+      "Publishing raw customer data.",
+      "Restricting who can change labels, using gold-standard items, and recording data lineage."
+    ],
+    "answer": 3,
+    "explanation": "Integrity starts with who can change the data and whether changes are traceable. Rare classes need extra review."
+  },
+  {
+    "id": "q7",
+    "prompt": "A product fine-tunes on highly rated user answers. What is the main integrity risk?",
+    "choices": [
+      "A feedback loop can promote attacker-favored answers into the next training set while headline metrics stay high.",
+      "Ratings cannot be farmed.",
+      "Fine-tuning never changes behavior.",
+      "User votes replace dataset hashes."
+    ],
+    "answer": 0,
+    "explanation": "Separate ranking feedback from training data. Sample, scan, review, and run targeted evaluation before promotion."
+  }
+]

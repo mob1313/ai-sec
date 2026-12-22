@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import { useTheme } from '../lib/theme'
 import { useProgress } from '../lib/progress'
 import { lessons, labs } from '../content/catalog'
@@ -7,11 +7,12 @@ import { lessons, labs } from '../content/catalog'
 const links = [
   ['/', 'Home'],
   ['/curriculum', 'Curriculum'],
+  ['/roadmap', 'Roadmap'],
   ['/labs', 'Labs'],
+  ['/challenges', 'Challenges'],
+  ['/flashcards', 'Flashcards'],
   ['/dashboard', 'Dashboard'],
   ['/glossary', 'Glossary'],
-  ['/cheatsheets', 'Cheat sheets'],
-  ['/resources', 'Resources'],
 ] as const
 
 export function Layout() {
@@ -24,7 +25,14 @@ export function Layout() {
 
   return (
     <div className="app-shell">
-      <a className="skip" href="#main">
+      <a
+        className="skip"
+        href="#main"
+        onClick={(event) => {
+          event.preventDefault()
+          document.getElementById('main')?.focus()
+        }}
+      >
         Skip to content
       </a>
       <header className="topbar">
@@ -32,10 +40,11 @@ export function Layout() {
           <span className="brand-mark">AI</span>
           AI Security Academy
         </NavLink>
-        <button className="icon-btn menu-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+        <button className="icon-btn menu-btn" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="primary-nav" aria-label={open ? 'Close menu' : 'Open menu'}>
           Menu
         </button>
-        <nav className={`nav ${open ? 'open' : ''}`} aria-label="Primary">
+
+        <nav id="primary-nav" className={`nav ${open ? 'open' : ''}`} aria-label="Primary">
           {links.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => (isActive ? 'active' : '')} onClick={() => setOpen(false)}>
               {label}
@@ -69,7 +78,7 @@ export function Layout() {
           </button>
         </div>
       </header>
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
       <footer className="footer">
@@ -77,7 +86,15 @@ export function Layout() {
           <span>
             {done}/{lessons.length} lessons · {state.completedLabs.length}/{labs.length} labs
           </span>
-          <span>Simulated labs only. Practice on systems you are authorized to test. Progress stays in this browser.</span>
+          <span>
+            <Link to="/placement">Placement</Link>
+            {' · '}
+            <Link to="/cheatsheets">Cheat sheets</Link>
+            {' · '}
+            <Link to="/resources">Resources</Link>
+            {' · '}
+            <Link to="/scoreboard">Scoreboard</Link>
+          </span>
         </div>
       </footer>
     </div>

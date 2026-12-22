@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What does membership inference try to learn?",
+    "choices": [
+      "The model's parameter count.",
+      "Whether a specific record was used in training.",
+      "The user's password.",
+      "The GPU temperature."
+    ],
+    "answer": 1,
+    "explanation": "A yes-or-no about training membership can itself be sensitive, even when the model never recites the record."
+  },
+  {
+    "id": "q2",
+    "prompt": "What did Shokri and colleagues show about black-box models?",
+    "choices": [
+      "Membership inference is impossible without the weights.",
+      "Only generative models leak membership.",
+      "Prediction behavior can leak whether a record was in training, including on a hospital discharge dataset.",
+      "Hiding the patient name in the UI prevents membership leakage."
+    ],
+    "answer": 2,
+    "explanation": "The 2017 IEEE S&P paper showed practical membership inference against machine-learning-as-a-service models. Precise confidence values made the signal easier to measure."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why can confidence scores help an attacker?",
+    "choices": [
+      "Scores are always random.",
+      "Scores encrypt the training set.",
+      "Confidence is unrelated to privacy.",
+      "Models are often more confident on records they trained on."
+    ],
+    "answer": 3,
+    "explanation": "A threshold on confidence can separate members from non-members when the gap is large. Coarse bands leak less than four-decimal probabilities."
+  },
+  {
+    "id": "q4",
+    "prompt": "How is memorization different from membership inference?",
+    "choices": [
+      "Memorization means the model repeats training text, not only that a record was present.",
+      "They are the same attack.",
+      "Memorization only affects images.",
+      "Memorization is a form of encryption."
+    ],
+    "answer": 0,
+    "explanation": "Carlini et al. extracted verbatim training sequences from GPT-2. A model can also leak membership without reciting the record. Test both."
+  },
+  {
+    "id": "q5",
+    "prompt": "Which defense is practical at a public API boundary?",
+    "choices": [
+      "Returning full raw logits to everyone.",
+      "Publishing the training set.",
+      "Limiting the detail of scores and monitoring unusual query patterns.",
+      "Disabling authentication."
+    ],
+    "answer": 2,
+    "explanation": "Less precise outputs and abuse monitoring reduce some inference paths. They are not a complete privacy proof."
+  },
+  {
+    "id": "q6",
+    "prompt": "An HR assistant omits a name but paraphrases a unique accommodation case. What privacy failure is this?",
+    "choices": [
+      "Only a spelling error.",
+      "A supply-chain hash mismatch.",
+      "Unbounded consumption.",
+      "Linkage: distinctive details can identify a person when joined with outside knowledge."
+    ],
+    "answer": 3,
+    "explanation": "Privacy is about what can be inferred. Unique cases need ACLs, need-to-know checks, and less distinctive answers."
+  },
+  {
+    "id": "q7",
+    "prompt": "Why is secret scanning needed before fine-tuning on tickets?",
+    "choices": [
+      "A credential that appeared once can be memorized and later emitted, and deduplication will not remove a unique string.",
+      "Deduplication always removes a unique API key.",
+      "Tickets never contain secrets.",
+      "Scanning replaces access control on the API."
+    ],
+    "answer": 0,
+    "explanation": "Deduplication helps repeated text. Unique secrets need scanning and redaction, plus output filters for key-shaped strings."
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What did Carlini et al. show in \"Extracting Training Data from Large Language Models\" (USENIX Security 2021)?",
+    "choices": [
+      "That language models cannot memorize training text",
+      "That a public language model could emit verbatim training sequences, including personal information",
+      "That extraction requires the original training files",
+      "That alignment deletes all memorized weights"
+    ],
+    "answer": 1,
+    "explanation": "The USENIX 2021 paper extracted verbatim training examples from GPT-2 using query access, including personally identifiable information."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why are secrets in a fine-tuning set dangerous?",
+    "choices": [
+      "Fine-tuning deletes all prior text.",
+      "The model may later emit memorized secret text.",
+      "Secrets improve privacy automatically.",
+      "Fine-tuning cannot change outputs."
+    ],
+    "answer": 1,
+    "explanation": "Training on a secret creates a disclosure channel in every copy of the weights. Database access control does not automatically follow the model file."
+  },
+  {
+    "id": "q3",
+    "prompt": "What is k-eidetic memorization in the Carlini et al. 2021 sense?",
+    "choices": [
+      "A string that appears in every document",
+      "A string extractable from the model that appears in at most k training examples",
+      "A type of GPU memory",
+      "A refusal policy"
+    ],
+    "answer": 1,
+    "explanation": "Smaller k is more surprising. A unique secret should not be reconstructable from a public model. Longer unique strings are more severe."
+  },
+  {
+    "id": "q4",
+    "prompt": "What is a canary in this context?",
+    "choices": [
+      "A production password",
+      "A unique fake marker inserted so defenders can measure whether training text can be extracted",
+      "A type of GPU",
+      "A user role"
+    ],
+    "answer": 1,
+    "explanation": "Canaries are evaluation aids. They must never be real credentials, and they do not replace keeping real secrets out of training data."
+  },
+  {
+    "id": "q5",
+    "prompt": "Why does duplication matter?",
+    "choices": [
+      "Duplicate text is always deleted.",
+      "Repeated sequences are more likely to be memorized.",
+      "Duplication encrypts the data.",
+      "Models ignore repeated text."
+    ],
+    "answer": 1,
+    "explanation": "Published measurements find that duplicated examples memorize more. Deduplication is a practical mitigation, not a proof of privacy. A string that appeared once can still be memorized."
+  },
+  {
+    "id": "q6",
+    "prompt": "A model refuses one ordinary prompt. Does that prove training secrets cannot be extracted?",
+    "choices": [
+      "Yes",
+      "No. Extraction tests need deliberate, authorized attempts, including paths that leave ordinary chat behavior.",
+      "Only if the refusal is polite",
+      "Only for image models"
+    ],
+    "answer": 1,
+    "explanation": "Alignment can hide memorized text during ordinary conversation. Divergence, jailbreaks, or raw sampling can reopen the channel. Measure with canaries and a stated elicitation budget."
+  },
+  {
+    "id": "q7",
+    "prompt": "An assistant emits a private wiki paragraph. Why check retrieval logs before blaming memorization?",
+    "choices": [
+      "Because RAG indexes cannot leak text",
+      "Because retrieval leakage and training-data extraction are different channels with different repairs",
+      "Because wiki pages cannot be private",
+      "Because logs never contain document ids"
+    ],
+    "answer": 1,
+    "explanation": "If the wiki was never trained on, the failure may be a broken retrieval ACL. Separate canaries for training and for the index make the channel obvious."
+  }
+]

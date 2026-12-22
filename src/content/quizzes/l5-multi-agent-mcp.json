@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Why is a tool description a security input?",
+    "choices": [
+      "Because descriptions are always signed by the user",
+      "Because a model may follow instructions written in the description",
+      "Because descriptions cannot be changed",
+      "Because MCP encrypts every sentence"
+    ],
+    "answer": 1,
+    "explanation": "If the host pastes the description into context, the server can try to steer the model."
+  },
+  {
+    "id": "q2",
+    "prompt": "What is a confused deputy in an agent system?",
+    "choices": [
+      "A model with a small context window",
+      "A privileged agent persuaded by untrusted text to misuse that privilege",
+      "A slow network",
+      "A missing stylesheet"
+    ],
+    "answer": 1,
+    "explanation": "The agent can do something the caller should not be able to do directly."
+  },
+  {
+    "id": "q3",
+    "prompt": "Which control limits a hostile tool server?",
+    "choices": [
+      "Letting the model add tools at runtime without review",
+      "Pinning approved tool names and argument schemas",
+      "Hiding the tool name from logs",
+      "Giving the server the user password"
+    ],
+    "answer": 1,
+    "explanation": "The application should decide which tools exist and which arguments are valid."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why can agent-to-agent messages carry an injection?",
+    "choices": [
+      "Because agents cannot read text",
+      "Because one agent may treat another agent's notes as new policy",
+      "Because messages are always encrypted",
+      "Because planners cannot call tools"
+    ],
+    "answer": 1,
+    "explanation": "A handoff that copies untrusted content can forward the instruction."
+  },
+  {
+    "id": "q5",
+    "prompt": "A signed tool-server package proves:",
+    "choices": [
+      "That every later tool result is safe",
+      "That a key attested to that package, not that its outputs are trustworthy",
+      "That the model is aligned",
+      "That approval screens are unnecessary"
+    ],
+    "answer": 1,
+    "explanation": "Supply-chain integrity and runtime trust are different claims."
+  },
+  {
+    "id": "q6",
+    "prompt": "What should an approval screen show?",
+    "choices": [
+      "Only the word Allow",
+      "The tool, the server, the arguments, and the data that will leave",
+      "The model temperature",
+      "A generic success icon"
+    ],
+    "answer": 1,
+    "explanation": "People cannot approve an action they cannot see."
+  },
+  {
+    "id": "q7",
+    "prompt": "A local tool server is automatically safe because it is local.",
+    "choices": [
+      "True, local tools have no privilege",
+      "False, local tools often have more filesystem and credential access",
+      "True, if the model is large",
+      "True, if the UI is dark"
+    ],
+    "answer": 1,
+    "explanation": "Locality is not a trust boundary."
+  }
+]

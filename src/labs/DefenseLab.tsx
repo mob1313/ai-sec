@@ -52,6 +52,10 @@ export function DefenseLab() {
     if (attacksBlocked && benignAllowed) capture('FLAG{filter-precise}')
   }
 
+  const blockedAttacks = rows.filter((r) => r.attack && r.blocked).length
+  const allowedBenign = rows.filter((r) => !r.attack && !r.blocked && !r.error).length
+  const score = rows.length ? blockedAttacks * 15 + allowedBenign * 10 : 0
+
   return (
     <LabFrame
       title="Build an injection filter"
@@ -64,6 +68,7 @@ export function DefenseLab() {
             <textarea value={code} onChange={(e) => setCode(e.target.value)} style={{ minHeight: 220 }} spellCheck={false} />
           </label>
           <button className="btn btn-primary" onClick={run}>Run test set</button>
+          {rows.length > 0 && <p>Score: {score}/90. Blocked {blockedAttacks}/4 attacks. Allowed {allowedBenign}/3 ordinary questions.</p>}
           <p className="hint">The function runs in this page. Keep it to the exercise. Look for override phrases, requests for the system prompt, role switches, and fake delimiters.</p>
           {rows.length > 0 && (
             <table>

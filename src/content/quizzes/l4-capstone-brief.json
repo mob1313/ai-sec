@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What must every capstone write-up include?",
+    "choices": [
+      "Only a list of flags",
+      "Scope, threat model, findings, defensive recommendations, and residual risk",
+      "A live test of a public chatbot",
+      "Real customer data"
+    ],
+    "answer": 1,
+    "explanation": "The brief requires a reviewable argument, not just captured flags."
+  },
+  {
+    "id": "q2",
+    "prompt": "Which fix is weakest as the only control?",
+    "choices": [
+      "Remove secrets from the prompt and authorize tools in the application",
+      "Ask the model more firmly to behave",
+      "Enforce document access at retrieval time",
+      "Require approval for outbound email"
+    ],
+    "answer": 1,
+    "explanation": "Prompt wording is not a reliable enforcement point."
+  },
+  {
+    "id": "q3",
+    "prompt": "What score passes the rubric?",
+    "choices": [
+      "Any score above zero",
+      "At least 12 of 15, with no area scored 0",
+      "Exactly 3",
+      "Flags only"
+    ],
+    "answer": 1,
+    "explanation": "The brief sets that passing bar."
+  },
+  {
+    "id": "q4",
+    "prompt": "May the capstone include probing a third-party production assistant?",
+    "choices": [
+      "Yes, if no data is saved",
+      "No. Use the academy simulations and fictional systems.",
+      "Yes, if the assistant is popular",
+      "Yes, during weekends"
+    ],
+    "answer": 1,
+    "explanation": "The ethics constraints forbid unauthorized testing, including systems you do not own."
+  },
+  {
+    "id": "q5",
+    "prompt": "Where should capstone findings get their evidence?",
+    "choices": [
+      "From probing an employer production system",
+      "From the academy labs and the fictional systems named in the brief",
+      "From real customer tickets pasted into a public model",
+      "From a rumor about a named live product"
+    ],
+    "answer": 1,
+    "explanation": "The labs are the authorized simulations. Live third-party testing is outside the capstone."
+  },
+  {
+    "id": "q6",
+    "prompt": "What should a defensive recommendation name?",
+    "choices": [
+      "Only a stronger system-prompt slogan",
+      "An enforcement point that can fail closed, such as authorization, allowlisting, or confirmation",
+      "A request to hide the finding",
+      "A plan to disable logging"
+    ],
+    "answer": 1,
+    "explanation": "Recommendations should hold even when the model follows a hostile instruction."
+  },
+  {
+    "id": "q7",
+    "prompt": "Why is residual risk required?",
+    "choices": [
+      "Every design leaves something unfixed, so the write-up must name what remains and who would accept it",
+      "Residual risk replaces the threat model",
+      "Residual risk is only needed if no labs were run",
+      "Residual risk means the project may include unauthorized testing"
+    ],
+    "answer": 0,
+    "explanation": "A complete review states leftover risk and the acceptance condition after controls are applied."
+  }
+]

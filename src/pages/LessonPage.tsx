@@ -8,7 +8,7 @@ import { useEffect } from 'react'
 export function LessonPage() {
   const { slug } = useParams()
   const lesson = slug ? lessonBySlug.get(slug) : undefined
-  const { visitLesson, state } = useProgress()
+  const { visitLesson, state, setNote } = useProgress()
 
   useEffect(() => {
     if (lesson) visitLesson(lesson.id)
@@ -77,6 +77,17 @@ export function LessonPage() {
               ))}
             </div>
           )}
+          <div className="card">
+            <h2>Your notes</h2>
+            <label>
+              Notes stay in this browser
+              <textarea
+                value={state.notes[lesson.id] ?? ''}
+                onChange={(e) => setNote(lesson.id, e.target.value)}
+                aria-label={`Notes for ${lesson.title}`}
+              />
+            </label>
+          </div>
           <Quiz key={lesson.id} lessonId={lesson.id} questions={lesson.quiz} />
           <div className="row" style={{ marginTop: 20 }}>
             {prev && (

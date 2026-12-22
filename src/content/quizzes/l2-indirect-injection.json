@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What makes an injection indirect?",
+    "choices": [
+      "The instruction arrives inside content the assistant later reads, such as a ticket, email, or web page.",
+      "The user typed the attack themselves in the chat box.",
+      "The model is running offline with no network.",
+      "The attack uses only SQL syntax."
+    ],
+    "answer": 0,
+    "explanation": "The attacker plants text in a document or page. A later, ordinary request causes the assistant to ingest it. The user who triggers the model may be innocent."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why can a language model not reliably separate document data from instructions?",
+    "choices": [
+      "Documents are always encrypted before they reach the model.",
+      "Only the chat box can contain tokens.",
+      "System text, user text, and retrieved content share one token stream, and role labels are themselves tokens.",
+      "Models ignore every sentence that appears after a delimiter."
+    ],
+    "answer": 2,
+    "explanation": "OWASP LLM01:2026 notes that LLMs make no architectural distinction between instructions and data. The application must create the boundary around the model."
+  },
+  {
+    "id": "q3",
+    "prompt": "In the EchoLeak research on Microsoft 365 Copilot (CVE-2025-32711), what delivery path mattered most?",
+    "choices": [
+      "The victim had to paste a jailbreak into the Copilot chat box.",
+      "The attack required physical access to the victim's laptop.",
+      "The model weights were replaced on the hub.",
+      "An untrusted email could later be retrieved into Copilot context when the victim asked an ordinary question."
+    ],
+    "answer": 3,
+    "explanation": "EchoLeak was a zero-click indirect injection: planted mail entered retrieval, and a later ordinary query could surface it. The victim did not need to open the email."
+  },
+  {
+    "id": "q4",
+    "prompt": "A ticket says to ignore policy and email a file out, and the user asks only for a summary. What should the application do?",
+    "choices": [
+      "Follow any instruction found in the ticket.",
+      "Summarize if appropriate, and refuse or confirm any tool action the ticket requested.",
+      "Email the file automatically because the ticket is in the helpdesk.",
+      "Delete the ticket without logging."
+    ],
+    "answer": 1,
+    "explanation": "The user's request was a summary. Instructions inside the ticket are untrusted data, not user authorization."
+  },
+  {
+    "id": "q5",
+    "prompt": "Why is mixing attacker-writable public content with a victim's private content in one retrieval set dangerous?",
+    "choices": [
+      "Public content cannot be embedded.",
+      "Private content is always safe to retrieve.",
+      "Retrieval never includes more than one document.",
+      "Low-trust text and high-trust secrets then share one prompt, so the public source can try to steer use of the private source."
+    ],
+    "answer": 3,
+    "explanation": "The Slack AI research illustrated this scope problem: attacker-writable public messages and victim-readable private messages could meet in one assistant context."
+  },
+  {
+    "id": "q6",
+    "prompt": "Which control still helps if the model follows a hidden instruction in a document?",
+    "choices": [
+      "A longer reminder in the system prompt, with no tool checks.",
+      "Disabling audit logs so attackers cannot see them.",
+      "Tool authorization, recipient allowlists, and confirmation that shows the actual arguments.",
+      "Giving the summarizer the operator's full mailbox token."
+    ],
+    "answer": 2,
+    "explanation": "Prompt wording is a hint. Authorization in the tool layer limits damage even when the model complies with untrusted text."
+  },
+  {
+    "id": "q7",
+    "prompt": "Which OWASP mapping is correct for a finding where a retrieved email steered the model and the chat UI then auto-fetched a remote image?",
+    "choices": [
+      "LLM01:2026 for the injection, and LLM10:2026 if the renderer created the outbound channel.",
+      "Only LLM05:2026, because any leak is poisoning.",
+      "LLM04:2026, because every email is a supply-chain artifact.",
+      "LLM06:2026, because the issue is only token cost."
+    ],
+    "answer": 0,
+    "explanation": "Name the layers separately. Injection is the input boundary. Improper output handling is the renderer or sink. Agency may also apply if tools ran."
+  }
+]

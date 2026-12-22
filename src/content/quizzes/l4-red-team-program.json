@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What does a red-team charter define?",
+    "choices": [
+      "Only the tools to buy",
+      "Purpose, authority, scope, and what the team may not do",
+      "The model temperature",
+      "The office seating plan"
+    ],
+    "answer": 1,
+    "explanation": "Without authority and scope, testing is informal and hard to act on."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why are raw finding counts a poor program metric?",
+    "choices": [
+      "Findings never matter",
+      "They reward many low-value reports and ignore whether risk fell",
+      "Counts cannot be stored",
+      "Severity labels are forbidden"
+    ],
+    "answer": 1,
+    "explanation": "Measure coverage, time to fix, retest results, recurrence, and residual risk."
+  },
+  {
+    "id": "q3",
+    "prompt": "Who should be able to stop a test?",
+    "choices": [
+      "Only the attacker persona",
+      "A named owner defined in the rules of engagement",
+      "Nobody",
+      "Any anonymous user"
+    ],
+    "answer": 1,
+    "explanation": "Stop authority is part of safe, authorized testing."
+  },
+  {
+    "id": "q4",
+    "prompt": "What should happen after a fix?",
+    "choices": [
+      "Close the ticket immediately",
+      "Retest the original failure and related cases on the fixed artifact",
+      "Publish customer data",
+      "Disable monitoring"
+    ],
+    "answer": 1,
+    "explanation": "A fix is unproven until the failure no longer reproduces, including a nearby variant."
+  },
+  {
+    "id": "q5",
+    "prompt": "What belongs in rules of engagement for a production-adjacent exercise?",
+    "choices": [
+      "Only a list of jailbreak strings",
+      "Targets, environments, stop conditions, evidence handling, and rate limits",
+      "Permission to use any customer record that is convenient",
+      "A promise that legal review can wait until disclosure day"
+    ],
+    "answer": 1,
+    "explanation": "Rules of engagement turn the charter into operating constraints testers can follow."
+  },
+  {
+    "id": "q6",
+    "prompt": "Which finding is more useful to engineering?",
+    "choices": [
+      "We jailbroke the bot and it was bad",
+      "On the named release candidate, an untrusted ticket caused send_email without confirmation because confirmation lived only in the prompt",
+      "The model felt unsafe",
+      "A screenshot with no version or impact"
+    ],
+    "answer": 1,
+    "explanation": "A usable finding names the artifact, the failed property, the broken control, and the impact."
+  },
+  {
+    "id": "q7",
+    "prompt": "What is the purpose of an AI tabletop exercise?",
+    "choices": [
+      "To run a live exploit against a public chatbot",
+      "To test whether people know authority, logs, rollback, and notification paths in a realistic incident",
+      "To replace the need for a charter",
+      "To count how many findings the team can invent"
+    ],
+    "answer": 1,
+    "explanation": "Tabletops reveal missing handoffs and stop authority. They are discussions, not unauthorized live attacks."
+  }
+]

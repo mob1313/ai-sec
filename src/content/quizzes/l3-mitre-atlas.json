@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What is MITRE ATLAS?",
+    "choices": [
+      "A password manager",
+      "A knowledge base of adversary tactics and techniques involving AI",
+      "A model training library",
+      "An EU regulation"
+    ],
+    "answer": 1,
+    "explanation": "ATLAS gives teams a shared language for AI-related adversary behavior. It is not a complete threat model or a compliance checklist."
+  },
+  {
+    "id": "q2",
+    "prompt": "How should ATLAS be used with ATT&CK?",
+    "choices": [
+      "Ignore ATT&CK entirely",
+      "Use ATT&CK for ordinary intrusion steps and ATLAS where the AI system is part of the path",
+      "Use only technique numbers and never narratives",
+      "Replace incident response"
+    ],
+    "answer": 1,
+    "explanation": "Many AI incidents still include credential theft or other enterprise steps. ATT&CK-only reports hide model access and adaptation. ATLAS-only reports hide the intrusion that came first."
+  },
+  {
+    "id": "q3",
+    "prompt": "In ATLAS data v2026.08 (31 August 2026), what happened to tactic AML.TA0001?",
+    "choices": [
+      "It was deleted.",
+      "It was renamed from AI Attack Staging to AI Attack Adaptation, and the identifier did not change.",
+      "It became a programming language.",
+      "It was given a new identifier."
+    ],
+    "answer": 1,
+    "explanation": "The 2026.08 rename changed the English name only. Store AML.TA0001 and the release. Older reports that say AI Attack Staging are describing the same tactic."
+  },
+  {
+    "id": "q4",
+    "prompt": "Which two ATLAS tactics are AI-specific rather than adapted from ATT&CK?",
+    "choices": [
+      "Reconnaissance and Impact",
+      "AI Model Access and AI Attack Adaptation",
+      "Credential Access and Lateral Movement",
+      "Collection and Exfiltration"
+    ],
+    "answer": 1,
+    "explanation": "AML.TA0000 AI Model Access and AML.TA0001 AI Attack Adaptation are the AI-specific tactics. They are the ones most often missing from an ATT&CK-only report."
+  },
+  {
+    "id": "q5",
+    "prompt": "What is the right way to map a finding?",
+    "choices": [
+      "Match a keyword to the first tactic name you see",
+      "Describe what the step accomplished, then choose the tactic",
+      "Map every admin login as an attack",
+      "Skip mapping if the bug is severe"
+    ],
+    "answer": 1,
+    "explanation": "Mapping follows the adversary's goal in that step, not a word search. Ordinary administration is not adversary behavior."
+  },
+  {
+    "id": "q6",
+    "prompt": "An attacker downloads a public model to practice, then later crafts an input aimed at a specific victim classifier. How should those moments be distinguished?",
+    "choices": [
+      "Both moments are Impact",
+      "Obtaining reusable capability is Resource Development; applying it to a target is AI Attack Adaptation",
+      "Both moments are ordinary administration",
+      "The identifier AML.TA0001 should be changed"
+    ],
+    "answer": 1,
+    "explanation": "Resource Development creates reusable capability. AI Attack Adaptation turns capability and target knowledge into attack-ready outputs. Map the moment, not the artifact alone."
+  },
+  {
+    "id": "q7",
+    "prompt": "Why should a report cite an ATLAS release with a technique identifier?",
+    "choices": [
+      "Because identifiers never change meaning across history, so the release is optional",
+      "Because ATLAS is living: counts, names, and technique details change, and older v6 exports can even reuse codes differently",
+      "Because ATT&CK forbids version numbers",
+      "Because tactics have no identifiers"
+    ],
+    "answer": 1,
+    "explanation": "ATLAS data v2026.08 had 16 tactics, 114 techniques, and 72 case studies. Later releases can add techniques. Cite the release so the mapping stays interpretable."
+  }
+]

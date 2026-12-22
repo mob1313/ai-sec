@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What is ambient authority?",
+    "choices": [
+      "A short-lived scoped token",
+      "Broad permissions the agent inherits without a task-specific grant",
+      "A type of embedding",
+      "A quiz score"
+    ],
+    "answer": 1,
+    "explanation": "If the agent runs as a powerful session, any steered action can spend that power. Saltzer and Schroeder's least-privilege principle is the opposite design."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why is an agent with ambient authority a confused deputy?",
+    "choices": [
+      "Because the model has no tools",
+      "Because a less privileged caller, such as a hostile document, can trick a privileged runtime into misusing its authority",
+      "Because deputies cannot be logged",
+      "Because Hardy required agents to share one password"
+    ],
+    "answer": 1,
+    "explanation": "Hardy (1988) described a privileged program misused by a weaker caller. Prompt injection is often the trick. Privilege design decides the damage."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why allowlist tool arguments as well as tool names?",
+    "choices": [
+      "Names are enough in every system",
+      "A permitted tool can still be abused through a dangerous path, URL, or query",
+      "Arguments cannot cause harm",
+      "Allowlists replace authentication"
+    ],
+    "answer": 1,
+    "explanation": "Least privilege includes what the tool is allowed to touch. http_get is not safe if the URL can be a metadata endpoint."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why should the model never see a raw cloud key?",
+    "choices": [
+      "Because keys improve jailbreaks",
+      "Because a steered model or a code tool can print, send, or log any secret it can read",
+      "Because brokers cannot mint tokens",
+      "Because short-lived tokens are illegal"
+    ],
+    "answer": 1,
+    "explanation": "A credential broker should mint a scoped token for the tool process after policy checks. The interpreter sandbox should start with an empty environment."
+  },
+  {
+    "id": "q5",
+    "prompt": "Why block agent egress to metadata endpoints?",
+    "choices": [
+      "Metadata is always public",
+      "A fetch tool can otherwise retrieve cloud credentials",
+      "Egress rules slow the UI only",
+      "Models cannot call fetch tools"
+    ],
+    "answer": 1,
+    "explanation": "Network limits stop a common confused-deputy path. Default-deny egress, block link-local ranges, and log denied attempts."
+  },
+  {
+    "id": "q6",
+    "prompt": "What makes break-glass acceptable?",
+    "choices": [
+      "A standing admin token in the prompt",
+      "A temporary, approved, narrowly scoped grant with an audit record",
+      "Disabling logs during emergencies",
+      "Sharing one root key"
+    ],
+    "answer": 1,
+    "explanation": "Emergency access still needs scope, expiry, and accountability. Agents should not silently inherit an operator's full break-glass rights."
+  },
+  {
+    "id": "q7",
+    "prompt": "A confirmation dialog is skipped, and the backend still executes any tool call the model emits. What is the primary bug?",
+    "choices": [
+      "The dialog font size",
+      "Ambient authority and missing runtime enforcement: confirmation cannot repair a backend that trusts the model",
+      "The absence of a larger model",
+      "The quiz passing score"
+    ],
+    "answer": 1,
+    "explanation": "Enforce privilege in the tool runtime first. Use confirmation as an additional check for high-impact actions, and show the real arguments."
+  }
+]

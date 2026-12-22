@@ -5,6 +5,7 @@ import { useProgress } from '../lib/progress'
 
 const CHECKS = [
   'I completed a written threat model for one capstone option in the Level 4 brief.',
+  'I completed the night-desk engagement or recorded an equivalent finding with severity, evidence, and a retest.',
   'I recorded findings or defensive decisions with severity and evidence from the simulated labs.',
   'I stayed inside the academy simulations and did not test systems I do not own or have permission to test.',
 ]
@@ -54,7 +55,7 @@ export function CertificatePage() {
           <p>This certifies that</p>
           <h1>{state.name}</h1>
           <p>
-            completed the AI Security Academy curriculum, from foundations through expert practice, including in-browser labs and the
+            completed the AI Security Academy curriculum, from foundations through mastery, including in-browser labs and the
             capstone checklist.
           </p>
           <p className="muted">{date}</p>

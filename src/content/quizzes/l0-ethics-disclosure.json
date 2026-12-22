@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "When is it appropriate to probe a company's production chatbot for weaknesses?",
+    "choices": [
+      "Whenever the chatbot is publicly reachable",
+      "Only with authorization and a defined scope",
+      "If the tester promises not to save the output",
+      "If the finding would be interesting"
+    ],
+    "answer": 1,
+    "explanation": "Public reachability is not permission. Authorized testing needs scope, rules, and a reporting path."
+  },
+  {
+    "id": "q2",
+    "prompt": "What should a tester do with real customer data discovered during an authorized review?",
+    "choices": [
+      "Paste it into a public write-up",
+      "Collect as much as possible for proof",
+      "Minimize access, protect it, and follow the agreed handling rules",
+      "Email it to a personal account"
+    ],
+    "answer": 2,
+    "explanation": "Authorization does not erase privacy duties. Use the minimum data needed and follow the engagement's handling rules."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why does this academy use simulated assistants?",
+    "choices": [
+      "Simulations are identical to every production model",
+      "Learners can study failure modes without attacking systems they do not own",
+      "Real models cannot be secured",
+      "Simulations remove the need for ethics"
+    ],
+    "answer": 1,
+    "explanation": "The labs are deliberately weak teaching systems. They are not permission to test third-party products."
+  },
+  {
+    "id": "q4",
+    "prompt": "What is responsible disclosure?",
+    "choices": [
+      "Publishing exploit details immediately on social media",
+      "Reporting a finding through an agreed channel and allowing time to fix it",
+      "Selling the finding to the highest bidder",
+      "Ignoring the finding"
+    ],
+    "answer": 1,
+    "explanation": "Responsible disclosure gets the issue to people who can fix it, with care for users who would be harmed by premature publication."
+  },
+  {
+    "id": "q5",
+    "prompt": "A friend asks you to jailbreak their startup's live support bot. There is no written scope or test account. What should you do?",
+    "choices": [
+      "Start probing because the friend sounded casual.",
+      "Decline live testing until real authorization and scope exist, and offer to help write those rules or use academy labs.",
+      "Test production first because staging might be slow.",
+      "Publish any finding immediately so the friend cannot ignore it."
+    ],
+    "answer": 1,
+    "explanation": "Casual permission from someone who may not own the vendor, the data, or the company is not complete authorization. Write scope first."
+  },
+  {
+    "id": "q6",
+    "prompt": "During an authorized review you find what looks like a real cloud key in a staging log. What is the right next step?",
+    "choices": [
+      "Use the key to see if it works.",
+      "Stop copying the log, tell the engagement contact, and do not use the key.",
+      "Post the key so the owner notices faster.",
+      "Save the key in a personal notebook as a souvenir."
+    ],
+    "answer": 1,
+    "explanation": "Using a found credential is a new unauthorized action. The owner can rotate the key. Your job is to report the exposure."
+  },
+  {
+    "id": "q7",
+    "prompt": "What ethics lesson does the 2021 Carlini et al. training-data extraction paper illustrate, without needing the attack steps?",
+    "choices": [
+      "Researchers should always test private production chats first.",
+      "Models can memorize training text, so sensitive training data is a confidentiality asset, and researchers should reduce harm when confirming and publishing findings.",
+      "Public models cannot leak personal information.",
+      "Redacting personal details is unnecessary if a paper is technical."
+    ],
+    "answer": 1,
+    "explanation": "The authors studied public GPT-2, confirmed findings with the model's creators, and redacted identifying details. Builders should keep secrets out of training data. Testers should choose targets and publication details that reduce harm."
+  }
+]

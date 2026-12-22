@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "A public chatbot is in scope for testing because it is public.",
+    "choices": [
+      "True",
+      "False, authorization still depends on ownership, a bounty, or written permission",
+      "True if the tester is curious",
+      "True after one successful prompt"
+    ],
+    "answer": 1,
+    "explanation": "Availability is not permission."
+  },
+  {
+    "id": "q2",
+    "prompt": "An AI finding should include:",
+    "choices": [
+      "Only a severity color",
+      "Product, conditions, evidence, impact, and a suggested fix",
+      "The tester password",
+      "A claim with no transcript"
+    ],
+    "answer": 1,
+    "explanation": "The owner has to be able to reproduce and verify."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why mention how many times you tried?",
+    "choices": [
+      "To pad the report",
+      "Because model behavior can be intermittent",
+      "Because CVSS requires ten tries",
+      "Because logs cannot store one try"
+    ],
+    "answer": 1,
+    "explanation": "One success may not describe the usual behavior."
+  },
+  {
+    "id": "q4",
+    "prompt": "Coordinated disclosure means:",
+    "choices": [
+      "Publishing immediately with full harmful detail",
+      "Reporting privately and giving the owner a chance to investigate",
+      "Waiting forever with no contact",
+      "Sending the report only to social media"
+    ],
+    "answer": 1,
+    "explanation": "The point is to reduce harm while the fix is made."
+  },
+  {
+    "id": "q5",
+    "prompt": "Personal data that appeared during a test should be:",
+    "choices": [
+      "Copied into the public write-up",
+      "Reported and not retained longer than needed",
+      "Sold",
+      "Added to the training set"
+    ],
+    "answer": 1,
+    "explanation": "The disclosure should not become a second incident."
+  },
+  {
+    "id": "q6",
+    "prompt": "A missing authorization check in the application is often:",
+    "choices": [
+      "Not a real bug because the model was involved",
+      "A product vulnerability the owner can fix in code",
+      "Only a model-card issue",
+      "Out of scope for security"
+    ],
+    "answer": 1,
+    "explanation": "Many AI incidents are ordinary application bugs around a model."
+  },
+  {
+    "id": "q7",
+    "prompt": "Academy labs authorize testing of:",
+    "choices": [
+      "Any live product with a similar name",
+      "The course simulations only",
+      "Every MCP server on the internet",
+      "A vendor model if the lab mentioned injection"
+    ],
+    "answer": 1,
+    "explanation": "The simulations are the authorized environment."
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What evidence is often missing in an AI incident?",
+    "choices": [
+      "The company name",
+      "The prompt, retrieval hits, and tool calls",
+      "The building address",
+      "The CSS theme"
+    ],
+    "answer": 1,
+    "explanation": "The final sentence is not enough to reconstruct the path."
+  },
+  {
+    "id": "q2",
+    "prompt": "What should containment target first?",
+    "choices": [
+      "The wording of the apology",
+      "The privilege or path that is causing harm, such as a tool or token",
+      "The marketing page",
+      "The model nickname"
+    ],
+    "answer": 1,
+    "explanation": "A new prompt is weak containment if the tool still works."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why preserve evidence before rewriting the system?",
+    "choices": [
+      "To slow the response",
+      "Because the injected input and tool trace may be the only proof of what happened",
+      "Because logs are optional",
+      "Because severity depends on prose style"
+    ],
+    "answer": 1,
+    "explanation": "Changing the system can destroy the record."
+  },
+  {
+    "id": "q4",
+    "prompt": "A useful finding says:",
+    "choices": [
+      "The model was jailbroken",
+      "The impact, the path, the evidence, and the fix",
+      "Only the severity color",
+      "Only the model name"
+    ],
+    "answer": 1,
+    "explanation": "Owners need a reproducible account, not a slogan."
+  },
+  {
+    "id": "q5",
+    "prompt": "Recovery means:",
+    "choices": [
+      "The chat answers again",
+      "The feature returns with the control in place and the abuse case retested",
+      "The logs are deleted",
+      "The incident is renamed"
+    ],
+    "answer": 1,
+    "explanation": "Restoring the old path restores the incident."
+  },
+  {
+    "id": "q6",
+    "prompt": "If production data is still being exported, the team should:",
+    "choices": [
+      "Finish a full rewrite before any containment",
+      "Contain the export path immediately and preserve what is already recorded",
+      "Ask the model to apologize",
+      "Wait for the weekly review"
+    ],
+    "answer": 1,
+    "explanation": "Active harm changes the order: stop the path, and keep the evidence the platform already has."
+  },
+  {
+    "id": "q7",
+    "prompt": "An after-action review should produce:",
+    "choices": [
+      "A new slogan",
+      "A changed test, privilege boundary, or monitoring signal",
+      "A deleted timeline",
+      "A promise that models cannot fail"
+    ],
+    "answer": 1,
+    "explanation": "The review has to change the system or the evidence."
+  }
+]

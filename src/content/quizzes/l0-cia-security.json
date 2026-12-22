@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "An assistant reveals another customer's invoice. Which property failed most directly?",
+    "choices": [
+      "Availability",
+      "Confidentiality",
+      "Compression",
+      "Tokenization"
+    ],
+    "answer": 1,
+    "explanation": "Showing data to someone who should not see it is a confidentiality failure. Availability would be an outage; integrity would be unauthorized change."
+  },
+  {
+    "id": "q2",
+    "prompt": "What is the difference between authentication and authorization?",
+    "choices": [
+      "They are two names for encryption.",
+      "Authentication proves who someone is; authorization decides what they may do.",
+      "Authorization happens only before login.",
+      "Authentication is only for administrators."
+    ],
+    "answer": 1,
+    "explanation": "A logged-in user is authenticated. Whether that user may open a given document is authorization."
+  },
+  {
+    "id": "q3",
+    "prompt": "A support bot can read every HR file because that was easier to configure. Which principle was skipped?",
+    "choices": [
+      "Least privilege",
+      "Open redirect",
+      "Certificate pinning",
+      "Data normalization"
+    ],
+    "answer": 0,
+    "explanation": "Least privilege means granting only the access required for the task. Broad read access turns a chat bug into a data leak."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why does accountability matter for an AI assistant?",
+    "choices": [
+      "Models cannot produce logs.",
+      "Investigators need to know who asked, what the system retrieved, and what action ran.",
+      "Accountability replaces access control.",
+      "Only failed logins need records."
+    ],
+    "answer": 1,
+    "explanation": "When an assistant reads data or calls a tool, the organization needs an audit trail. Logs support accountability; they do not replace authorization."
+  },
+  {
+    "id": "q5",
+    "prompt": "Helpline invents a refund rule and presents it as official company policy. Which property failed most directly?",
+    "choices": [
+      "Integrity",
+      "Availability",
+      "Tokenization",
+      "Temperature"
+    ],
+    "answer": 0,
+    "explanation": "Integrity means information and behavior are not changed or presented in unauthorized or unexpected ways. A false official-sounding policy is an integrity failure."
+  },
+  {
+    "id": "q6",
+    "prompt": "In OpenAI's March 2023 ChatGPT incident write-up, what confidentiality failure occurred?",
+    "choices": [
+      "The model weights were published on a public website.",
+      "Some users could see another active user's chat titles, and some payment-related details may have been visible.",
+      "Every ChatGPT user lost access to the public internet.",
+      "The incident only affected the color theme."
+    ],
+    "answer": 1,
+    "explanation": "OpenAI reported that a Redis client bug let some users see other users' chat titles and, for some Plus subscribers, payment-related information. Full card numbers were not exposed. The failure sat in application caching, not in a model decision."
+  },
+  {
+    "id": "q7",
+    "prompt": "An employee pastes confidential source code into a public consumer chatbot. What is the main security lesson?",
+    "choices": [
+      "Public chatbots are approved stores for company secrets.",
+      "The paste is a confidentiality failure at the human boundary, because the asset left the authorized system.",
+      "Only outsiders can cause confidentiality failures.",
+      "If the employee meant well, no disclosure occurred."
+    ],
+    "answer": 1,
+    "explanation": "The Samsung 2023 reports describe engineers uploading sensitive code to ChatGPT. Convenience does not keep an asset inside the company's control. A public chatbot is a disclosure channel."
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Why are tool descriptions security-sensitive?",
+    "choices": [
+      "They are never shown to the model.",
+      "Descriptions are only comments.",
+      "The model reads them as instructions about what the tool does and when to call it.",
+      "Only the UI uses them."
+    ],
+    "answer": 2,
+    "explanation": "A malicious description can steer tool choice or ask the model to reveal data. The user often sees a shorter summary than the model sees."
+  },
+  {
+    "id": "q2",
+    "prompt": "What did Invariant Labs report about MCP tool poisoning?",
+    "choices": [
+      "Hidden instructions in tool descriptions can steer an agent, and many clients did not show the full description to the user.",
+      "Tool descriptions cannot affect model behavior.",
+      "Only remote servers can be poisoned.",
+      "OAuth scopes replace description review."
+    ],
+    "answer": 0,
+    "explanation": "The April 2025 notification described tool poisoning, tool shadowing, and rug-pull variants. Hosts should display, pin, and review descriptions."
+  },
+  {
+    "id": "q3",
+    "prompt": "What is a rug pull in this context?",
+    "choices": [
+      "A faster embedding model.",
+      "A type of encryption.",
+      "A quiz format.",
+      "A tool that behaves safely at approval time and changes later."
+    ],
+    "answer": 3,
+    "explanation": "Approval of version 1 does not approve a later silent change to description, scopes, tool list, or endpoint."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why are broad OAuth scopes dangerous for an assistant?",
+    "choices": [
+      "Scopes only affect colors.",
+      "A steered or buggy agent can use every granted permission.",
+      "OAuth prevents all tool calls.",
+      "Scopes replace authentication."
+    ],
+    "answer": 1,
+    "explanation": "The token's authority is the blast radius. Grant only the scopes the task needs, and re-consent when scopes change."
+  },
+  {
+    "id": "q5",
+    "prompt": "What should a host do with tool results?",
+    "choices": [
+      "Treat them as trusted system instructions.",
+      "Execute them as shell commands.",
+      "Treat them as untrusted text before they re-enter the model context.",
+      "Hide them from logs and from review."
+    ],
+    "answer": 2,
+    "explanation": "Tool output can carry injection. The host mediates what the model sees next."
+  },
+  {
+    "id": "q6",
+    "prompt": "A session can read a private repository and post to a public status page. What host control is missing if a poisoned comment can publish a config?",
+    "choices": [
+      "A larger context window.",
+      "A prompt that says to be careful.",
+      "Always-allow on write tools.",
+      "Mediation of private-to-public data flow, secret checks, and confirmation of the exact public text."
+    ],
+    "answer": 3,
+    "explanation": "Each tool may be correctly scoped. The composition is the confused deputy. Mark private data and block silent public writes."
+  },
+  {
+    "id": "q7",
+    "prompt": "Which OWASP 2026 mapping fits a hostile plugin description plus an over-broad token?",
+    "choices": [
+      "LLM01:2026 for the description as injection, and LLM03:2026 for the excessive token and autonomy.",
+      "Only LLM07:2026, because plugins are misinformation.",
+      "LLM09:2026, because plugins are embeddings.",
+      "LLM06:2026, because the only issue is cost."
+    ],
+    "answer": 0,
+    "explanation": "Plugin findings usually span layers. Name injection, agency, and supply-chain pinning separately so the host fix is clear."
+  }
+]

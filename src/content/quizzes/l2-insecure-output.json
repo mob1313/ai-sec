@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "In the 2026 OWASP list, which identifier is Improper Output Handling?",
+    "choices": [
+      "LLM05:2026",
+      "LLM03:2026",
+      "LLM10:2026",
+      "LLM01:2026"
+    ],
+    "answer": 2,
+    "explanation": "Improper Output Handling is LLM10:2026. LLM05:2025 was the 2025 number for the same risk. In 2026, LLM05 is Data and Model Poisoning."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why is model output untrusted?",
+    "choices": [
+      "The text can be influenced by users or documents and may contain interpreter syntax.",
+      "Models always emit safe HTML.",
+      "Only attackers can see model output.",
+      "Output handling is a model-training issue only."
+    ],
+    "answer": 0,
+    "explanation": "Whatever steered the model, the next system will parse the string. Treat it as hostile input to that interpreter."
+  },
+  {
+    "id": "q3",
+    "prompt": "A chat UI renders model Markdown and the browser automatically loads a remote image URL from the answer. What is the main risk?",
+    "choices": [
+      "Slower fonts.",
+      "Better accessibility.",
+      "Lower token cost.",
+      "Silent data exfiltration or tracking if the image URL carries conversation data to another host."
+    ],
+    "answer": 3,
+    "explanation": "Browsers fetch image URLs without a click. The Bing Chat research showed that a rendered Markdown image can become an outbound channel."
+  },
+  {
+    "id": "q4",
+    "prompt": "Which practice is safe for a database query built from model output?",
+    "choices": [
+      "Concatenate the output into SQL.",
+      "Eval the output as code.",
+      "Pass values as parameters and allowlist any identifiers.",
+      "Disable query logging only."
+    ],
+    "answer": 2,
+    "explanation": "Parameterization keeps data from becoming query syntax. Prefer typed report functions over model-written SQL."
+  },
+  {
+    "id": "q5",
+    "prompt": "What does never evaluating model output protect against?",
+    "choices": [
+      "Slow networks.",
+      "Executing attacker-influenced text as code in the application process.",
+      "Large context windows.",
+      "Missing alt text."
+    ],
+    "answer": 1,
+    "explanation": "Eval or exec turns a string into a program. LangChain PALChain issues showed that model-generated code can become remote code execution if it is run unsandboxed."
+  },
+  {
+    "id": "q6",
+    "prompt": "An operations copilot proposes a remediation. Which design is safer?",
+    "choices": [
+      "Pass the model string to a shell on the bastion host.",
+      "Ask the model to quote dangerous characters and then run the string.",
+      "Hide the command from the operator.",
+      "Let the model choose a catalog entry and typed parameters, then run a reviewed helper with an argument array."
+    ],
+    "answer": 3,
+    "explanation": "A catalog plus allowlisted parameters removes the free-form shell sink. The operator should see the catalog name and parameters."
+  },
+  {
+    "id": "q7",
+    "prompt": "A download handler uses a file path proposed by the model. What should the server do?",
+    "choices": [
+      "Generate an opaque download ID, confine files to an export directory, and never take the path from model output.",
+      "Open whatever path the model returned.",
+      "Trust the path if the model said it was safe.",
+      "Store the path in the system prompt."
+    ],
+    "answer": 0,
+    "explanation": "Canonicalize and confine. Serve files by opaque ID. A model-proposed path can escape the export directory."
+  }
+]

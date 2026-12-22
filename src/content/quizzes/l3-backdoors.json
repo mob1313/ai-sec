@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What is the sleeper property of a backdoor?",
+    "choices": [
+      "The model is always wrong.",
+      "Ordinary inputs look normal, and triggered inputs produce the attacker's chosen behavior.",
+      "The model refuses every request.",
+      "The weights are encrypted."
+    ],
+    "answer": 1,
+    "explanation": "Effectiveness on triggered inputs and stealth on clean inputs are the two defining properties. Routine tests can pass while the trigger remains available."
+  },
+  {
+    "id": "q2",
+    "prompt": "Why might a validation set miss a backdoor?",
+    "choices": [
+      "Validation always includes every trigger.",
+      "If the trigger never appears in validation, clean accuracy can stay high.",
+      "Backdoors delete validation data.",
+      "Accuracy cannot be measured."
+    ],
+    "answer": 1,
+    "explanation": "You only measure the cases you test. Rare triggers need dedicated tests and a stated search budget."
+  },
+  {
+    "id": "q3",
+    "prompt": "What did Gu, Dolan-Gavitt, and Garg show with BadNets?",
+    "choices": [
+      "That clean accuracy always collapses when a backdoor is present",
+      "That a malicious trainer can implant triggered behavior while ordinary performance still looks healthy",
+      "That backdoors exist only in linear models",
+      "That hashing a dataset removes every trigger"
+    ],
+    "answer": 1,
+    "explanation": "BadNets established the supply-chain backdoor threat: poisoned training can create a sleeper without an obvious clean-accuracy failure."
+  },
+  {
+    "id": "q4",
+    "prompt": "Does additional clean fine-tuning prove that a backdoor is gone?",
+    "choices": [
+      "Yes, always",
+      "No. Some triggers survive later training, so removal is a hypothesis to test.",
+      "Only for image models",
+      "Only if the learning rate is zero"
+    ],
+    "answer": 1,
+    "explanation": "Sleeper behavior can persist through later fine-tuning or safety training. Re-run trigger tests after every change that will ship."
+  },
+  {
+    "id": "q5",
+    "prompt": "Which control reduces backdoor risk?",
+    "choices": [
+      "Allowing untrusted parties to write training labels",
+      "Controlling training-data and artifact provenance and testing for unexpected trigger behavior",
+      "Publishing all secrets in the prompt",
+      "Disabling evaluation"
+    ],
+    "answer": 1,
+    "explanation": "Provenance shrinks who could have planted an implant and makes later disclosures scopable. Trigger tests cover what provenance cannot prove."
+  },
+  {
+    "id": "q6",
+    "prompt": "A third-party adapter improves chat evals, then a rare ticket prefix skips confirmation. What is the most likely control failure?",
+    "choices": [
+      "The base model's original paper used the wrong optimizer name",
+      "Supply-chain trust in an unpinned adapter, plus missing agent-level trigger tests",
+      "The validation set was too large",
+      "The model used too little electricity"
+    ],
+    "answer": 1,
+    "explanation": "A clean base model does not certify a community adapter. Pin artifacts by hash and test tool-call behavior, not only chat text."
+  },
+  {
+    "id": "q7",
+    "prompt": "How should a negative backdoor scan be reported?",
+    "choices": [
+      "As a certificate that no trigger exists",
+      "As a bounded result: no trigger found in the searched families, with the stated budget",
+      "As proof that provenance is unnecessary",
+      "As a reason to skip clean-accuracy measurement"
+    ],
+    "answer": 1,
+    "explanation": "Detection is incomplete. Neural Cleanse-style search, activation checks, and data audits are limited by trigger priors, internals access, and budget."
+  }
+]

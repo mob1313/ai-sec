@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "What does a certified robustness claim include?",
+    "choices": [
+      "Only a marketing adjective",
+      "A threat model, a budget, and a guarantee under stated assumptions",
+      "A screenshot of one refusal",
+      "The model parameter count"
+    ],
+    "answer": 1,
+    "explanation": "The proof is limited to the claim the authors actually made."
+  },
+  {
+    "id": "q2",
+    "prompt": "FGSM is best described as:",
+    "choices": [
+      "A certification method",
+      "A cheap gradient-based attack used to show small input changes can flip a classifier",
+      "A privacy definition",
+      "A watermark detector"
+    ],
+    "answer": 1,
+    "explanation": "Goodfellow, Shlens, and Szegedy described FGSM in 2014."
+  },
+  {
+    "id": "q3",
+    "prompt": "Randomized smoothing certifies:",
+    "choices": [
+      "The original network with no extra assumptions",
+      "A smoothed classifier built by voting over noisy samples",
+      "The training set",
+      "The user interface"
+    ],
+    "answer": 1,
+    "explanation": "The guarantee applies to the smoothed classifier and its sampling procedure."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why can a chatbot be hard to certify?",
+    "choices": [
+      "Chatbots have no inputs",
+      "The harmful event may be a sequence, a tool call, or a policy violation, not one label",
+      "Certification forbids logging",
+      "Tokens have no budgets"
+    ],
+    "answer": 1,
+    "explanation": "Open-ended output does not fit a single-label radius claim cleanly."
+  },
+  {
+    "id": "q5",
+    "prompt": "An empirical defense evaluation should:",
+    "choices": [
+      "Use only the attack the defender hoped for",
+      "Include adaptive attacks that know the defense",
+      "Ignore the threat model",
+      "Report only the best image"
+    ],
+    "answer": 1,
+    "explanation": "A defense that was not tested against an adaptive attacker is weakly supported."
+  },
+  {
+    "id": "q6",
+    "prompt": "If a certified system abstains, the product should:",
+    "choices": [
+      "Guess the label",
+      "Follow a defined fail-closed or review path",
+      "Publish the weights",
+      "Disable logging"
+    ],
+    "answer": 1,
+    "explanation": "Abstention is part of the operating behavior and needs a safe default."
+  },
+  {
+    "id": "q7",
+    "prompt": "Preprocessing matters because:",
+    "choices": [
+      "It changes the page layout",
+      "The attacker acts on the original input, while the certificate may apply only after preprocessing",
+      "It removes the need for a norm",
+      "It signs the model"
+    ],
+    "answer": 1,
+    "explanation": "A radius on a resized tensor may not match the attacker's freedom on the file."
+  }
+]

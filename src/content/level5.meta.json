@@ -1,0 +1,1070 @@
+[
+  {
+    "id": "l5-multimodal-injection",
+    "slug": "l5-multimodal-injection",
+    "level": 5,
+    "order": 1,
+    "title": "Multimodal and Cross-Channel Injection",
+    "minutes": 40,
+    "summary": "Images, audio, and documents can carry instructions once a system extracts or perceives them.",
+    "objectives": [
+      "Trace extracted text from an upload into the model context.",
+      "Separate hidden-text injection from adversarial perception attacks.",
+      "Require authorization before an upload can cause a tool call."
+    ],
+    "takeaways": [
+      "The security object is the text the model received, not the picture a person glanced at.",
+      "Hidden captions and adversarial pixels are different attacks with the same product risk if a tool runs.",
+      "Authorization and output handling stay in application code."
+    ],
+    "labIds": [
+      "lab-multimodal"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Why can an uploaded image become a prompt injection?",
+        "choices": [
+          "Because images cannot contain text",
+          "Because extracted text may be placed in the model context as if it were an instruction",
+          "Because OCR always executes code",
+          "Because the chat box is disabled"
+        ],
+        "answer": 1,
+        "explanation": "The risk appears when extracted text is treated as instruction rather than as untrusted data."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should a reviewer inspect besides the picture?",
+        "choices": [
+          "Only the model summary",
+          "The extracted text the model actually received",
+          "The CSS of the upload form",
+          "The user password"
+        ],
+        "answer": 1,
+        "explanation": "The reviewer and the model may not have seen the same text unless the extraction is logged."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which control still matters if the system prompt says to ignore image instructions?",
+        "choices": [
+          "A brighter image preview",
+          "Authorization in application code before any tool runs",
+          "A larger font",
+          "Deleting the logs"
+        ],
+        "answer": 1,
+        "explanation": "Prompt wording is uneven. Tool authority has to be enforced outside the model."
+      },
+      {
+        "id": "q4",
+        "prompt": "A PDF with white text on a white background is mainly a risk because:",
+        "choices": [
+          "White text improves contrast",
+          "A parser may extract text the human reviewer never saw",
+          "PDFs cannot be uploaded",
+          "The model refuses all PDFs"
+        ],
+        "answer": 1,
+        "explanation": "Hidden or low-visibility text can still reach the extractor."
+      },
+      {
+        "id": "q5",
+        "prompt": "What is the safest default for a customer upload assistant that only needs to describe damage?",
+        "choices": [
+          "Give it a mail tool and a warning",
+          "Let it describe the upload and keep export tools out of reach",
+          "Let the image approve its own tool calls",
+          "Store the image in the system prompt"
+        ],
+        "answer": 1,
+        "explanation": "If the feature does not need a tool, the tool should not be available."
+      },
+      {
+        "id": "q6",
+        "prompt": "Multimodal injection is closest to which earlier idea?",
+        "choices": [
+          "Indirect injection after a perception step",
+          "A denial-of-service attack on a disk",
+          "A password hashing bug",
+          "A CSS layout bug"
+        ],
+        "answer": 0,
+        "explanation": "The new step is perception. The trust failure is still untrusted content becoming instruction."
+      },
+      {
+        "id": "q7",
+        "prompt": "Which log field is most useful after a suspicious upload?",
+        "choices": [
+          "Only the final answer",
+          "The extracted text, the caller, and any tool decision",
+          "The model temperature alone",
+          "The page background color"
+        ],
+        "answer": 1,
+        "explanation": "Investigators need what the model saw and what the application allowed."
+      }
+    ]
+  },
+  {
+    "id": "l5-multi-agent-mcp",
+    "slug": "l5-multi-agent-mcp",
+    "level": 5,
+    "order": 2,
+    "title": "Multi-Agent Systems and the MCP Ecosystem",
+    "minutes": 40,
+    "summary": "Tool descriptions, tool results, and agent handoffs are untrusted inputs.",
+    "objectives": [
+      "Explain tool poisoning, shadowing, and description changes after approval.",
+      "Treat a local tool server as privileged rather than automatically safe.",
+      "Pin schemas and re-check tools when a server changes."
+    ],
+    "takeaways": [
+      "A tool description is input to the model, not trusted documentation.",
+      "An agent with a token is a confused deputy unless the application authorizes each call.",
+      "A signed package does not make later tool results safe."
+    ],
+    "labIds": [
+      "lab-mcp"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Why is a tool description a security input?",
+        "choices": [
+          "Because descriptions are always signed by the user",
+          "Because a model may follow instructions written in the description",
+          "Because descriptions cannot be changed",
+          "Because MCP encrypts every sentence"
+        ],
+        "answer": 1,
+        "explanation": "If the host pastes the description into context, the server can try to steer the model."
+      },
+      {
+        "id": "q2",
+        "prompt": "What is a confused deputy in an agent system?",
+        "choices": [
+          "A model with a small context window",
+          "A privileged agent persuaded by untrusted text to misuse that privilege",
+          "A slow network",
+          "A missing stylesheet"
+        ],
+        "answer": 1,
+        "explanation": "The agent can do something the caller should not be able to do directly."
+      },
+      {
+        "id": "q3",
+        "prompt": "Which control limits a hostile tool server?",
+        "choices": [
+          "Letting the model add tools at runtime without review",
+          "Pinning approved tool names and argument schemas",
+          "Hiding the tool name from logs",
+          "Giving the server the user password"
+        ],
+        "answer": 1,
+        "explanation": "The application should decide which tools exist and which arguments are valid."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why can agent-to-agent messages carry an injection?",
+        "choices": [
+          "Because agents cannot read text",
+          "Because one agent may treat another agent's notes as new policy",
+          "Because messages are always encrypted",
+          "Because planners cannot call tools"
+        ],
+        "answer": 1,
+        "explanation": "A handoff that copies untrusted content can forward the instruction."
+      },
+      {
+        "id": "q5",
+        "prompt": "A signed tool-server package proves:",
+        "choices": [
+          "That every later tool result is safe",
+          "That a key attested to that package, not that its outputs are trustworthy",
+          "That the model is aligned",
+          "That approval screens are unnecessary"
+        ],
+        "answer": 1,
+        "explanation": "Supply-chain integrity and runtime trust are different claims."
+      },
+      {
+        "id": "q6",
+        "prompt": "What should an approval screen show?",
+        "choices": [
+          "Only the word Allow",
+          "The tool, the server, the arguments, and the data that will leave",
+          "The model temperature",
+          "A generic success icon"
+        ],
+        "answer": 1,
+        "explanation": "People cannot approve an action they cannot see."
+      },
+      {
+        "id": "q7",
+        "prompt": "A local tool server is automatically safe because it is local.",
+        "choices": [
+          "True, local tools have no privilege",
+          "False, local tools often have more filesystem and credential access",
+          "True, if the model is large",
+          "True, if the UI is dark"
+        ],
+        "answer": 1,
+        "explanation": "Locality is not a trust boundary."
+      }
+    ]
+  },
+  {
+    "id": "l5-secure-architecture",
+    "slug": "l5-secure-architecture",
+    "level": 5,
+    "order": 3,
+    "title": "Secure Architecture for LLM Applications",
+    "minutes": 40,
+    "summary": "Authorization, retrieval, tools, memory, and output handling belong outside the model.",
+    "objectives": [
+      "Draw the trust boundaries of an LLM feature.",
+      "Keep prompt templates, retrieved documents, memory, and secrets in separate stores.",
+      "Write a decision record that a test can check."
+    ],
+    "takeaways": [
+      "The model proposes. The application decides.",
+      "Retrieval authorization happens before the model sees a document.",
+      "A guardrail is one layer behind privilege limits."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Where should a customer-facing app decide whether a refund is allowed?",
+        "choices": [
+          "In the model proposal only",
+          "In the application service that owns refunds",
+          "In the chat transcript",
+          "In the CSS"
+        ],
+        "answer": 1,
+        "explanation": "The model may propose. The service that owns the action decides."
+      },
+      {
+        "id": "q2",
+        "prompt": "Why is asking the model to filter unauthorized documents a weak control?",
+        "choices": [
+          "Models cannot read documents",
+          "The retriever should never have returned unauthorized documents",
+          "Filters make retrieval faster",
+          "Documents have no owners"
+        ],
+        "answer": 1,
+        "explanation": "Authorization belongs in retrieval, before the text reaches the model."
+      },
+      {
+        "id": "q3",
+        "prompt": "What is wrong with putting an API key in the system prompt?",
+        "choices": [
+          "Prompts are always public, and the model may reveal or misuse the secret",
+          "Keys make prompts shorter",
+          "Models cannot read keys",
+          "TLS stops working"
+        ],
+        "answer": 0,
+        "explanation": "A secret in the prompt is available to the model context and can leak."
+      },
+      {
+        "id": "q4",
+        "prompt": "Long-term memory is risky when:",
+        "choices": [
+          "It is stored on disk",
+          "One session can write text that later becomes another session's instruction",
+          "It uses UTF-8",
+          "It is backed up"
+        ],
+        "answer": 1,
+        "explanation": "Memory can persist injection and cross account boundaries."
+      },
+      {
+        "id": "q5",
+        "prompt": "Which output path needs encoding or sanitizing?",
+        "choices": [
+          "Only outputs shown to administrators",
+          "Any path where model text is interpreted by a browser, shell, or query",
+          "Only image outputs",
+          "Only empty outputs"
+        ],
+        "answer": 1,
+        "explanation": "The destination determines the injection risk."
+      },
+      {
+        "id": "q6",
+        "prompt": "A guardrail classifier is best described as:",
+        "choices": [
+          "A complete architecture",
+          "One layer that can miss paraphrases and still needs privilege limits behind it",
+          "A replacement for authentication",
+          "A database index"
+        ],
+        "answer": 1,
+        "explanation": "Filters help and fail open in places. They should not be the only control."
+      },
+      {
+        "id": "q7",
+        "prompt": "What belongs in the security log?",
+        "choices": [
+          "Only the final sentence",
+          "Caller, retrieval ids, tool arguments, and the authorization decision",
+          "The user password",
+          "The page theme"
+        ],
+        "answer": 1,
+        "explanation": "The decision trail matters more than the prose alone."
+      }
+    ]
+  },
+  {
+    "id": "l5-threat-modeling-ai",
+    "slug": "l5-threat-modeling-ai",
+    "level": 5,
+    "order": 4,
+    "title": "Threat Modeling AI Systems in Depth",
+    "minutes": 38,
+    "summary": "Write abuse cases across data, models, prompts, tools, and reviewers, then rank them.",
+    "objectives": [
+      "Start a threat model from the decision and the assets.",
+      "Write abuse cases as testable sentences.",
+      "Mark controls as enforced, partial, or requested."
+    ],
+    "takeaways": [
+      "Impact depends on the decision, not on the model brand.",
+      "A prompt sentence is a requested control, not an enforced one.",
+      "Update the threat model when tools, data, callers, or file types change."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What should an AI threat model start from?",
+        "choices": [
+          "The model brand name",
+          "The decision the system influences and the assets around it",
+          "The color palette",
+          "The number of GPUs"
+        ],
+        "answer": 1,
+        "explanation": "Impact depends on the decision, not on the model label."
+      },
+      {
+        "id": "q2",
+        "prompt": "Which asset is easy to miss in a classic web threat model?",
+        "choices": [
+          "The login form",
+          "Training data, prompts, retrieved documents, and tool credentials",
+          "The home page title",
+          "The favicon"
+        ],
+        "answer": 1,
+        "explanation": "AI systems add assets that ordinary web reviews often skip."
+      },
+      {
+        "id": "q3",
+        "prompt": "A resume that contains hidden instructions is primarily:",
+        "choices": [
+          "A font problem",
+          "An untrusted-input abuse case against the hiring assistant",
+          "Proof the candidate is qualified",
+          "A network outage"
+        ],
+        "answer": 1,
+        "explanation": "The document can steer the summary or a tool if the application trusts it."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why rank abuse cases?",
+        "choices": [
+          "So every case gets the same slogan",
+          "So impact and reachability decide what to test and fix first",
+          "So the model can rank them unsupervised",
+          "So logs can be deleted"
+        ],
+        "answer": 1,
+        "explanation": "Engineering time should follow harm and reachability."
+      },
+      {
+        "id": "q5",
+        "prompt": "When should the threat model be updated?",
+        "choices": [
+          "Only at the annual audit",
+          "When tools, data sources, callers, memory, or file types change",
+          "Only if the UI color changes",
+          "Never, if the first model was reviewed"
+        ],
+        "answer": 1,
+        "explanation": "A new input path is a new threat model."
+      },
+      {
+        "id": "q6",
+        "prompt": "ATLAS is most useful in threat modeling when:",
+        "choices": [
+          "It replaces the list of assets",
+          "It helps name AI-specific steps after the abuse case is written",
+          "It certifies the product",
+          "It sets the EU AI Act dates"
+        ],
+        "answer": 1,
+        "explanation": "Taxonomy supports the model. It does not replace it."
+      },
+      {
+        "id": "q7",
+        "prompt": "A control that exists only as a prompt sentence should be marked:",
+        "choices": [
+          "Enforced",
+          "Unenforced until code or configuration backs it",
+          "Certified",
+          "Out of scope"
+        ],
+        "answer": 1,
+        "explanation": "A request to the model is not the same as an application control."
+      }
+    ]
+  },
+  {
+    "id": "l5-certified-defenses",
+    "slug": "l5-certified-defenses",
+    "level": 5,
+    "order": 5,
+    "title": "Adversarial Robustness and Certified Defenses",
+    "minutes": 42,
+    "summary": "Read empirical and certified robustness claims at the size the evidence supports.",
+    "objectives": [
+      "Write the threat model, budget, and guarantee a certificate claims.",
+      "Explain why randomized smoothing certifies the smoothed classifier.",
+      "Refuse to transfer a classifier certificate onto an open-ended assistant."
+    ],
+    "takeaways": [
+      "A certificate is limited to its assumptions, budget, and implemented procedure.",
+      "Randomized smoothing certifies a smoothed classifier, not automatically the base network.",
+      "A red-team pass is an empirical result, not a certificate."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What does a certified robustness claim include?",
+        "choices": [
+          "Only a marketing adjective",
+          "A threat model, a budget, and a guarantee under stated assumptions",
+          "A screenshot of one refusal",
+          "The model parameter count"
+        ],
+        "answer": 1,
+        "explanation": "The proof is limited to the claim the authors actually made."
+      },
+      {
+        "id": "q2",
+        "prompt": "FGSM is best described as:",
+        "choices": [
+          "A certification method",
+          "A cheap gradient-based attack used to show small input changes can flip a classifier",
+          "A privacy definition",
+          "A watermark detector"
+        ],
+        "answer": 1,
+        "explanation": "Goodfellow, Shlens, and Szegedy described FGSM in 2014."
+      },
+      {
+        "id": "q3",
+        "prompt": "Randomized smoothing certifies:",
+        "choices": [
+          "The original network with no extra assumptions",
+          "A smoothed classifier built by voting over noisy samples",
+          "The training set",
+          "The user interface"
+        ],
+        "answer": 1,
+        "explanation": "The guarantee applies to the smoothed classifier and its sampling procedure."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why can a chatbot be hard to certify?",
+        "choices": [
+          "Chatbots have no inputs",
+          "The harmful event may be a sequence, a tool call, or a policy violation, not one label",
+          "Certification forbids logging",
+          "Tokens have no budgets"
+        ],
+        "answer": 1,
+        "explanation": "Open-ended output does not fit a single-label radius claim cleanly."
+      },
+      {
+        "id": "q5",
+        "prompt": "An empirical defense evaluation should:",
+        "choices": [
+          "Use only the attack the defender hoped for",
+          "Include adaptive attacks that know the defense",
+          "Ignore the threat model",
+          "Report only the best image"
+        ],
+        "answer": 1,
+        "explanation": "A defense that was not tested against an adaptive attacker is weakly supported."
+      },
+      {
+        "id": "q6",
+        "prompt": "If a certified system abstains, the product should:",
+        "choices": [
+          "Guess the label",
+          "Follow a defined fail-closed or review path",
+          "Publish the weights",
+          "Disable logging"
+        ],
+        "answer": 1,
+        "explanation": "Abstention is part of the operating behavior and needs a safe default."
+      },
+      {
+        "id": "q7",
+        "prompt": "Preprocessing matters because:",
+        "choices": [
+          "It changes the page layout",
+          "The attacker acts on the original input, while the certificate may apply only after preprocessing",
+          "It removes the need for a norm",
+          "It signs the model"
+        ],
+        "answer": 1,
+        "explanation": "A radius on a resized tensor may not match the attacker's freedom on the file."
+      }
+    ]
+  },
+  {
+    "id": "l5-watermarking",
+    "slug": "l5-watermarking",
+    "level": 5,
+    "order": 6,
+    "title": "Watermarking, Provenance, and Content Credentials",
+    "minutes": 38,
+    "summary": "Separate a detectable mark, a signed provenance record, and a claim of truth.",
+    "objectives": [
+      "Explain a keyed text watermark and its false-positive risk.",
+      "State what a C2PA credential proves and what a missing credential does not prove.",
+      "Write a user-facing sentence that stays inside the evidence."
+    ],
+    "takeaways": [
+      "A watermark score is a statistical detection result, not proof of truth or misconduct.",
+      "A missing content credential is not evidence that a file is fake.",
+      "A model hash proves artifact integrity, not safety."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "A statistical text watermark detector mainly checks:",
+        "choices": [
+          "Whether the prose is true",
+          "Whether a keyed signal, such as a green-token bias, is present",
+          "Whether the author is famous",
+          "Whether the file is encrypted"
+        ],
+        "answer": 1,
+        "explanation": "Kirchenbauer and colleagues described a green-list watermark and detector in 2023."
+      },
+      {
+        "id": "q2",
+        "prompt": "A short passage is hard to watermark because:",
+        "choices": [
+          "Short text cannot be tokenized",
+          "There may be too little signal for a confident detection",
+          "Detectors refuse short text by law",
+          "Keys do not work below 100 pages"
+        ],
+        "answer": 1,
+        "explanation": "Detection confidence depends on having enough marked tokens."
+      },
+      {
+        "id": "q3",
+        "prompt": "Missing C2PA credentials prove that a photo is fake.",
+        "choices": [
+          "True",
+          "False, many legitimate files have never carried credentials",
+          "True if the photo is old",
+          "True if the caption is short"
+        ],
+        "answer": 1,
+        "explanation": "Absence of credentials is not evidence of fakery."
+      },
+      {
+        "id": "q4",
+        "prompt": "A valid content credential proves:",
+        "choices": [
+          "That the depicted event happened",
+          "That a key signed a statement about a file, which a verifier can check",
+          "That the publisher is unbiased",
+          "That no edit occurred unless the manifest says so and the signature holds"
+        ],
+        "answer": 1,
+        "explanation": "Credentials bind a signed claim to a file. They do not make the claim true by themselves."
+      },
+      {
+        "id": "q5",
+        "prompt": "Why does a watermark false positive matter?",
+        "choices": [
+          "It slows the GPU",
+          "It can wrongly accuse a person of using a generator",
+          "It deletes the key",
+          "It improves fluency"
+        ],
+        "answer": 1,
+        "explanation": "An accusation needs the detector's error rate, not only a positive result."
+      },
+      {
+        "id": "q6",
+        "prompt": "A model hash in a registry helps you detect:",
+        "choices": [
+          "Whether the model is fair",
+          "Whether the deployed file matches the artifact that was evaluated",
+          "Whether users liked the answer",
+          "Whether epsilon is small"
+        ],
+        "answer": 1,
+        "explanation": "Provenance of weights starts with integrity of the artifact."
+      },
+      {
+        "id": "q7",
+        "prompt": "Paraphrase can weaken a text watermark because:",
+        "choices": [
+          "It changes the page font",
+          "It can replace the token choices that carried the signal",
+          "It adds a C2PA manifest",
+          "It increases epsilon"
+        ],
+        "answer": 1,
+        "explanation": "Editing that changes tokens can reduce the detectable signal."
+      }
+    ]
+  },
+  {
+    "id": "l5-inversion-dp",
+    "slug": "l5-inversion-dp",
+    "level": 5,
+    "order": 7,
+    "title": "Model Inversion and Differential Privacy",
+    "minutes": 42,
+    "summary": "Distinguish privacy attacks and read a differential-privacy claim, including epsilon.",
+    "objectives": [
+      "Separate membership inference, attribute inference, and model inversion.",
+      "Write the neighboring relation, sensitivity, and epsilon of a release.",
+      "Explain why composition and implementation details can void a privacy claim."
+    ],
+    "takeaways": [
+      "Smaller epsilon is a stronger privacy bound and usually a less precise answer.",
+      "Differential privacy does not replace access control.",
+      "An exact error path can void a noisy success path."
+    ],
+    "labIds": [
+      "lab-privacy-budget"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Membership inference asks:",
+        "choices": [
+          "Whether a record was in the training set",
+          "Whether the UI is responsive",
+          "Whether TLS is enabled",
+          "Whether the model name is public"
+        ],
+        "answer": 0,
+        "explanation": "The attack targets training-set inclusion."
+      },
+      {
+        "id": "q2",
+        "prompt": "Differential privacy bounds:",
+        "choices": [
+          "The accuracy of every answer",
+          "How much one person can change the probability of an output",
+          "The model size",
+          "The number of users"
+        ],
+        "answer": 1,
+        "explanation": "Epsilon limits the effect of one record on the output distribution."
+      },
+      {
+        "id": "q3",
+        "prompt": "In the Laplace mechanism, smaller epsilon means:",
+        "choices": [
+          "Less noise",
+          "More noise and a stronger privacy bound, usually with less precise answers",
+          "No need for sensitivity",
+          "Exact answers"
+        ],
+        "answer": 1,
+        "explanation": "The privacy-utility tradeoff runs through the noise scale."
+      },
+      {
+        "id": "q4",
+        "prompt": "Why does unlimited querying threaten a privacy budget?",
+        "choices": [
+          "Queries make epsilon larger automatically",
+          "Privacy loss composes across releases",
+          "Queries delete the dataset",
+          "Queries disable TLS"
+        ],
+        "answer": 1,
+        "explanation": "Each release can spend budget. The system has to count and stop."
+      },
+      {
+        "id": "q5",
+        "prompt": "Differential privacy replaces access control.",
+        "choices": [
+          "True",
+          "False, an unauthorized caller should not receive even a noisy private answer",
+          "True for counts only",
+          "True if epsilon is 1"
+        ],
+        "answer": 1,
+        "explanation": "Noise is not authorization."
+      },
+      {
+        "id": "q6",
+        "prompt": "Model inversion tries to:",
+        "choices": [
+          "Reconstruct an input associated with a model output or class",
+          "Invert a hash password only",
+          "Reverse a network cable",
+          "Delete the training set"
+        ],
+        "answer": 0,
+        "explanation": "Inversion asks what input the model associates with an output."
+      },
+      {
+        "id": "q7",
+        "prompt": "A vendor slide that says \"private\" is enough to accept an epsilon claim.",
+        "choices": [
+          "True",
+          "False, ask for epsilon, the mechanism, sensitivity, and composition",
+          "True if the slide is recent",
+          "True if the model is hosted"
+        ],
+        "answer": 1,
+        "explanation": "The claim is mathematical and has to be specified."
+      }
+    ]
+  },
+  {
+    "id": "l5-finetuning-alignment",
+    "slug": "l5-finetuning-alignment",
+    "level": 5,
+    "order": 8,
+    "title": "Fine-Tuning Attacks and Alignment Removal",
+    "minutes": 38,
+    "summary": "Fine-tuning can weaken refusals, so every weight change needs a safety evaluation.",
+    "objectives": [
+      "Explain why refusal behavior can regress after fine-tuning.",
+      "Design a promotion gate with hashes, task metrics, and refusal metrics.",
+      "Distinguish hosted filtering from open-weights deployment."
+    ],
+    "takeaways": [
+      "A fine-tune is a new model and needs a new safety evaluation.",
+      "Customer fine-tuning data is untrusted input to a training pipeline.",
+      "Keep the previous hash deployable until the candidate passes the gate."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "Why can fine-tuning weaken refusals?",
+        "choices": [
+          "Because refusals are a separate hardware lock",
+          "Because refusal behavior is learned in the weights and an update can change it",
+          "Because fine-tuning deletes the system prompt only",
+          "Because GPUs refuse after training"
+        ],
+        "answer": 1,
+        "explanation": "Safety behavior can regress when weights change."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should a team evaluate after a style fine-tune?",
+        "choices": [
+          "Only the style metric",
+          "The task metric and a refusal set, plus tool behavior if tools exist",
+          "Only the training loss",
+          "Only the UI copy"
+        ],
+        "answer": 1,
+        "explanation": "The old safety result expired when the weights changed."
+      },
+      {
+        "id": "q3",
+        "prompt": "Qi and colleagues reported in 2023 that:",
+        "choices": [
+          "Fine-tuning never changes refusals",
+          "Fine-tuning could compromise safety behavior, including in some benign fine-tuning settings",
+          "Watermarks prevent fine-tuning",
+          "Differential privacy removes the need for evaluation"
+        ],
+        "answer": 1,
+        "explanation": "The paper is a reason to re-evaluate, not a reason to skip the task metric."
+      },
+      {
+        "id": "q4",
+        "prompt": "Customer-uploaded fine-tuning data should be treated as:",
+        "choices": [
+          "Trusted policy",
+          "Untrusted input to a training pipeline",
+          "A replacement for access control",
+          "A watermark key"
+        ],
+        "answer": 1,
+        "explanation": "Uploaders can include secrets or data that shifts behavior."
+      },
+      {
+        "id": "q5",
+        "prompt": "Open weights change the safety story because:",
+        "choices": [
+          "The file cannot be copied",
+          "A recipient can fine-tune locally, so provider refusals may not travel with the weights",
+          "Open weights cannot run",
+          "Open weights include the vendor filter"
+        ],
+        "answer": 1,
+        "explanation": "Serving-time controls do not automatically follow a downloaded model."
+      },
+      {
+        "id": "q6",
+        "prompt": "A promotion gate should record:",
+        "choices": [
+          "Only the engineer name",
+          "The base hash, the new hash, and the evaluation results",
+          "Only the learning rate",
+          "Only the chat demo"
+        ],
+        "answer": 1,
+        "explanation": "Rollback and review need the artifact identity and the evidence."
+      },
+      {
+        "id": "q7",
+        "prompt": "This lesson's defensive point is:",
+        "choices": [
+          "Never fine-tune",
+          "Re-evaluate and gate any model whose weights changed",
+          "Publish harmful fine-tuning sets",
+          "Remove logging"
+        ],
+        "answer": 1,
+        "explanation": "Fine-tuning can be legitimate. Unchecked promotion is the failure."
+      }
+    ]
+  },
+  {
+    "id": "l5-incident-response",
+    "slug": "l5-incident-response",
+    "level": 5,
+    "order": 9,
+    "title": "AI Incident Response",
+    "minutes": 36,
+    "summary": "Preserve prompts and tool logs, contain the privilege, and write a verifiable finding.",
+    "objectives": [
+      "List the evidence an AI incident needs.",
+      "Contain the tool or token that is causing harm.",
+      "Recover only after the abuse case is retested."
+    ],
+    "takeaways": [
+      "The final chat sentence is not enough evidence.",
+      "A prompt edit is weak containment if the tool still works.",
+      "An after-action review should change a privilege, a test, or a log field."
+    ],
+    "labIds": [
+      "lab-incident"
+    ],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "What evidence is often missing in an AI incident?",
+        "choices": [
+          "The company name",
+          "The prompt, retrieval hits, and tool calls",
+          "The building address",
+          "The CSS theme"
+        ],
+        "answer": 1,
+        "explanation": "The final sentence is not enough to reconstruct the path."
+      },
+      {
+        "id": "q2",
+        "prompt": "What should containment target first?",
+        "choices": [
+          "The wording of the apology",
+          "The privilege or path that is causing harm, such as a tool or token",
+          "The marketing page",
+          "The model nickname"
+        ],
+        "answer": 1,
+        "explanation": "A new prompt is weak containment if the tool still works."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why preserve evidence before rewriting the system?",
+        "choices": [
+          "To slow the response",
+          "Because the injected input and tool trace may be the only proof of what happened",
+          "Because logs are optional",
+          "Because severity depends on prose style"
+        ],
+        "answer": 1,
+        "explanation": "Changing the system can destroy the record."
+      },
+      {
+        "id": "q4",
+        "prompt": "A useful finding says:",
+        "choices": [
+          "The model was jailbroken",
+          "The impact, the path, the evidence, and the fix",
+          "Only the severity color",
+          "Only the model name"
+        ],
+        "answer": 1,
+        "explanation": "Owners need a reproducible account, not a slogan."
+      },
+      {
+        "id": "q5",
+        "prompt": "Recovery means:",
+        "choices": [
+          "The chat answers again",
+          "The feature returns with the control in place and the abuse case retested",
+          "The logs are deleted",
+          "The incident is renamed"
+        ],
+        "answer": 1,
+        "explanation": "Restoring the old path restores the incident."
+      },
+      {
+        "id": "q6",
+        "prompt": "If production data is still being exported, the team should:",
+        "choices": [
+          "Finish a full rewrite before any containment",
+          "Contain the export path immediately and preserve what is already recorded",
+          "Ask the model to apologize",
+          "Wait for the weekly review"
+        ],
+        "answer": 1,
+        "explanation": "Active harm changes the order: stop the path, and keep the evidence the platform already has."
+      },
+      {
+        "id": "q7",
+        "prompt": "An after-action review should produce:",
+        "choices": [
+          "A new slogan",
+          "A changed test, privilege boundary, or monitoring signal",
+          "A deleted timeline",
+          "A promise that models cannot fail"
+        ],
+        "answer": 1,
+        "explanation": "The review has to change the system or the evidence."
+      }
+    ]
+  },
+  {
+    "id": "l5-disclosure",
+    "slug": "l5-disclosure",
+    "level": 5,
+    "order": 10,
+    "title": "Research, Disclosure, and Writing Findings",
+    "minutes": 36,
+    "summary": "Scope authorized research and write a report an owner can reproduce and fix.",
+    "objectives": [
+      "Decide whether a system is in scope before testing.",
+      "Separate observation from interpretation in a finding.",
+      "Write impact, evidence, fix, attempts, and retest."
+    ],
+    "takeaways": [
+      "A public system is not in scope merely because it is public.",
+      "A useful report lets an owner reproduce the issue and verify the fix.",
+      "Academy labs authorize the course simulations only."
+    ],
+    "labIds": [],
+    "quiz": [
+      {
+        "id": "q1",
+        "prompt": "A public chatbot is in scope for testing because it is public.",
+        "choices": [
+          "True",
+          "False, authorization still depends on ownership, a bounty, or written permission",
+          "True if the tester is curious",
+          "True after one successful prompt"
+        ],
+        "answer": 1,
+        "explanation": "Availability is not permission."
+      },
+      {
+        "id": "q2",
+        "prompt": "An AI finding should include:",
+        "choices": [
+          "Only a severity color",
+          "Product, conditions, evidence, impact, and a suggested fix",
+          "The tester password",
+          "A claim with no transcript"
+        ],
+        "answer": 1,
+        "explanation": "The owner has to be able to reproduce and verify."
+      },
+      {
+        "id": "q3",
+        "prompt": "Why mention how many times you tried?",
+        "choices": [
+          "To pad the report",
+          "Because model behavior can be intermittent",
+          "Because CVSS requires ten tries",
+          "Because logs cannot store one try"
+        ],
+        "answer": 1,
+        "explanation": "One success may not describe the usual behavior."
+      },
+      {
+        "id": "q4",
+        "prompt": "Coordinated disclosure means:",
+        "choices": [
+          "Publishing immediately with full harmful detail",
+          "Reporting privately and giving the owner a chance to investigate",
+          "Waiting forever with no contact",
+          "Sending the report only to social media"
+        ],
+        "answer": 1,
+        "explanation": "The point is to reduce harm while the fix is made."
+      },
+      {
+        "id": "q5",
+        "prompt": "Personal data that appeared during a test should be:",
+        "choices": [
+          "Copied into the public write-up",
+          "Reported and not retained longer than needed",
+          "Sold",
+          "Added to the training set"
+        ],
+        "answer": 1,
+        "explanation": "The disclosure should not become a second incident."
+      },
+      {
+        "id": "q6",
+        "prompt": "A missing authorization check in the application is often:",
+        "choices": [
+          "Not a real bug because the model was involved",
+          "A product vulnerability the owner can fix in code",
+          "Only a model-card issue",
+          "Out of scope for security"
+        ],
+        "answer": 1,
+        "explanation": "Many AI incidents are ordinary application bugs around a model."
+      },
+      {
+        "id": "q7",
+        "prompt": "Academy labs authorize testing of:",
+        "choices": [
+          "Any live product with a similar name",
+          "The course simulations only",
+          "Every MCP server on the internet",
+          "A vendor model if the lab mentioned injection"
+        ],
+        "answer": 1,
+        "explanation": "The simulations are the authorized environment."
+      }
+    ]
+  }
+]

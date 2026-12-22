@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Why can a model state a false fact confidently?",
+    "choices": [
+      "It retrieves a guaranteed citation every time.",
+      "It predicts likely text, and likely is not the same as true.",
+      "Hallucinations happen only when temperature is zero.",
+      "Only small models fabricate."
+    ],
+    "answer": 1,
+    "explanation": "Next-token prediction can produce fluent text that was never checked against a source."
+  },
+  {
+    "id": "q2",
+    "prompt": "What is slopsquatting?",
+    "choices": [
+      "Compressing model weights",
+      "Registering a package name that models commonly invent, then waiting for a developer to install it",
+      "Rotating API keys",
+      "Signing a model card"
+    ],
+    "answer": 1,
+    "explanation": "If developers install unverified generated dependencies, an invented name can become a real malicious package. That path also touches LLM04:2026 Supply Chain."
+  },
+  {
+    "id": "q3",
+    "prompt": "An operator runs a generated shell command without reading it. What went wrong?",
+    "choices": [
+      "The command was verified by the model",
+      "Generated commands were treated as trusted instructions",
+      "Shells cannot cause harm",
+      "The operator used least privilege"
+    ],
+    "answer": 1,
+    "explanation": "Model output is untrusted. Commands need review and least privilege before execution."
+  },
+  {
+    "id": "q4",
+    "prompt": "What is a practical check for a generated citation?",
+    "choices": [
+      "Assume the citation exists if the sentence sounds formal",
+      "Open the source and confirm it says what the model claimed",
+      "Ask the same model again and accept a matching sentence",
+      "Ignore citations"
+    ],
+    "answer": 1,
+    "explanation": "Verification means checking the source, not asking the model to confirm itself."
+  },
+  {
+    "id": "q5",
+    "prompt": "In the 2026 OWASP list, which item names the broader risk that includes hallucination-driven harm?",
+    "choices": [
+      "LLM09:2026 Misinformation",
+      "LLM07:2026 Misinformation",
+      "LLM01:2026 Unbounded Consumption",
+      "LLM10:2026 Prompt Injection"
+    ],
+    "answer": 1,
+    "explanation": "Misinformation is LLM07:2026. In 2025 it was LLM09:2025. Always pair the number with the year."
+  },
+  {
+    "id": "q6",
+    "prompt": "What did the Mata v. Avianca sanctions opinion emphasize?",
+    "choices": [
+      "Using any AI tool is automatically misconduct.",
+      "AI assistance is not inherently improper, but lawyers still must verify citations; fabricated cases were filed and stood by.",
+      "Courts must accept chatbot output as evidence.",
+      "The model vendor is solely liable for every filing."
+    ],
+    "answer": 1,
+    "explanation": "The 2023 opinion treated verification as a human gatekeeping duty. Fluency is not existence."
+  },
+  {
+    "id": "q7",
+    "prompt": "Spracklen and colleagues measured package hallucinations across many code models. What should a developer conclude?",
+    "choices": [
+      "Commercial models never invent package names.",
+      "Generated package names are untrusted; check the official registry, publisher, and an allowlist before installing.",
+      "Hallucinated names cannot be registered later.",
+      "Only JavaScript models hallucinate packages."
+    ],
+    "answer": 1,
+    "explanation": "The study found widespread invented package names, including repeats. A confident install line is not a supply-chain control."
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Which statement best separates machine learning from ordinary rules-based software?",
+    "choices": [
+      "Machine learning always runs faster than hand-written code.",
+      "Machine learning finds decision patterns from examples, while rules-based software follows rules a person wrote.",
+      "Machine learning cannot make mistakes if the program compiles.",
+      "Machine learning stores every correct answer in a lookup table."
+    ],
+    "answer": 1,
+    "explanation": "A rules engine follows explicit rules. A machine-learning model adjusts internal numbers so examples produce desired outputs. Speed, perfection, and lookup tables are not the distinction."
+  },
+  {
+    "id": "q2",
+    "prompt": "A spam filter is trained on labeled messages, then later scores new mail with a frozen model. Which statement is right?",
+    "choices": [
+      "Scoring new mail is training, because the model sees new data.",
+      "Training and inference are the same operation.",
+      "Training fits the model to labeled examples; inference applies the frozen model to new inputs.",
+      "Inference rewrites the training set after every message."
+    ],
+    "answer": 2,
+    "explanation": "Training updates weights from examples. Inference uses those weights without treating each new message as a training update, unless the product deliberately retrains."
+  },
+  {
+    "id": "q3",
+    "prompt": "Why should a security review include the training dataset and labels?",
+    "choices": [
+      "Datasets cannot affect model behavior.",
+      "Whoever can change labels or examples can change what the model learns.",
+      "Only the inference server matters, because training is offline.",
+      "Datasets are public by definition."
+    ],
+    "answer": 1,
+    "explanation": "Poisoned, biased, or mislabeled data can change future predictions even when application code is unchanged. Offline training is still part of the attack surface."
+  },
+  {
+    "id": "q4",
+    "prompt": "Which example is deep learning?",
+    "choices": [
+      "A tax form that applies published brackets.",
+      "A firewall rule that blocks one IP address.",
+      "A neural network with many layers that classifies images from pixel values.",
+      "A spreadsheet that sums a column."
+    ],
+    "answer": 2,
+    "explanation": "Deep learning uses multi-layer neural networks to learn representations from data. The other examples are ordinary deterministic software."
+  },
+  {
+    "id": "q5",
+    "prompt": "A login tool groups similar sessions and flags unusual ones, with no fraud labels. Which learning style is this?",
+    "choices": [
+      "Supervised learning",
+      "Unsupervised learning",
+      "Reinforcement learning",
+      "A published tax formula"
+    ],
+    "answer": 1,
+    "explanation": "Unsupervised learning looks for structure in unlabeled data. A cluster or anomaly score is a hint for a person to interpret, not an automatic verdict."
+  },
+  {
+    "id": "q6",
+    "prompt": "In the 2018 Reuters report on Amazon's experimental recruiting tool, what did the historical training examples lead the system to do?",
+    "choices": [
+      "Ignore resumes and hire at random.",
+      "Copy patterns from a male-dominated resume history, including penalizing some resumes that mentioned women's activities.",
+      "Replace recruiters with a tax calculator.",
+      "Prove that a numerical score is always fair."
+    ],
+    "answer": 1,
+    "explanation": "Reuters reported that the tool, trained on a decade of resumes, taught itself that male candidates were preferable and penalized signals such as the word women's. Amazon said recruiters never relied solely on the rankings, and the project was abandoned."
+  },
+  {
+    "id": "q7",
+    "prompt": "What is a sound defensive habit before a learned score affects a person?",
+    "choices": [
+      "Trust the score if the vendor called the product AI.",
+      "Inspect the examples, labels, and features; measure outcomes for different groups; and keep a human accountable.",
+      "Assume high average accuracy means every group is treated fairly.",
+      "Hide the training data so reviewers cannot question it."
+    ],
+    "answer": 1,
+    "explanation": "The Amazon case shows that historical examples can encode unfair patterns. A score still needs evidence, group-aware evaluation, and a human owner."
+  }
+]

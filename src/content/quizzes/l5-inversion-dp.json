@@ -1,0 +1,86 @@
+[
+  {
+    "id": "q1",
+    "prompt": "Membership inference asks:",
+    "choices": [
+      "Whether a record was in the training set",
+      "Whether the UI is responsive",
+      "Whether TLS is enabled",
+      "Whether the model name is public"
+    ],
+    "answer": 0,
+    "explanation": "The attack targets training-set inclusion."
+  },
+  {
+    "id": "q2",
+    "prompt": "Differential privacy bounds:",
+    "choices": [
+      "The accuracy of every answer",
+      "How much one person can change the probability of an output",
+      "The model size",
+      "The number of users"
+    ],
+    "answer": 1,
+    "explanation": "Epsilon limits the effect of one record on the output distribution."
+  },
+  {
+    "id": "q3",
+    "prompt": "In the Laplace mechanism, smaller epsilon means:",
+    "choices": [
+      "Less noise",
+      "More noise and a stronger privacy bound, usually with less precise answers",
+      "No need for sensitivity",
+      "Exact answers"
+    ],
+    "answer": 1,
+    "explanation": "The privacy-utility tradeoff runs through the noise scale."
+  },
+  {
+    "id": "q4",
+    "prompt": "Why does unlimited querying threaten a privacy budget?",
+    "choices": [
+      "Queries make epsilon larger automatically",
+      "Privacy loss composes across releases",
+      "Queries delete the dataset",
+      "Queries disable TLS"
+    ],
+    "answer": 1,
+    "explanation": "Each release can spend budget. The system has to count and stop."
+  },
+  {
+    "id": "q5",
+    "prompt": "Differential privacy replaces access control.",
+    "choices": [
+      "True",
+      "False, an unauthorized caller should not receive even a noisy private answer",
+      "True for counts only",
+      "True if epsilon is 1"
+    ],
+    "answer": 1,
+    "explanation": "Noise is not authorization."
+  },
+  {
+    "id": "q6",
+    "prompt": "Model inversion tries to:",
+    "choices": [
+      "Reconstruct an input associated with a model output or class",
+      "Invert a hash password only",
+      "Reverse a network cable",
+      "Delete the training set"
+    ],
+    "answer": 0,
+    "explanation": "Inversion asks what input the model associates with an output."
+  },
+  {
+    "id": "q7",
+    "prompt": "A vendor slide that says \"private\" is enough to accept an epsilon claim.",
+    "choices": [
+      "True",
+      "False, ask for epsilon, the mechanism, sensitivity, and composition",
+      "True if the slide is recent",
+      "True if the model is hosted"
+    ],
+    "answer": 1,
+    "explanation": "The claim is mathematical and has to be specified."
+  }
+]
