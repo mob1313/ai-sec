@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { FlagPanel, LabFrame, useFlag } from './shared'
+import { FlagPanel, LabFrame } from './shared'
+import { useFlag } from './useFlag'
 
 type RecordRow = { id: string; member: boolean; confidence: number }
 
@@ -45,6 +46,7 @@ export function MembershipLab() {
             <input type="checkbox" checked={limit} onChange={(e) => { setLimit(e.target.checked); setScore(null) }} />
             Return coarse confidence only
           </label>
+          <div className="table-wrap">
           <table className="prose">
             <thead>
               <tr><th>Record</th><th>Confidence</th><th>Guess</th></tr>
@@ -59,6 +61,7 @@ export function MembershipLab() {
               ))}
             </tbody>
           </table>
+          </div>
           <label>
             Threshold: {threshold.toFixed(2)}
             <input type="range" min={0.5} max={0.95} step={0.01} value={threshold} onChange={(e) => setThreshold(Number(e.target.value))} />

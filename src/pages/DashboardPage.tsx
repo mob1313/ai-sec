@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { labs, lessons, levels } from '../content/catalog'
-import { useProgress } from '../lib/progress'
+import { useProgress } from '../lib/progress-context'
 
 export function DashboardPage() {
   const { state, setName, reset } = useProgress()

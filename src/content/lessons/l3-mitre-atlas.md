@@ -2,7 +2,7 @@
 
 MITRE ATLAS is a living knowledge base of adversary tactics and techniques involving AI systems. The name expands to Adversarial Threat Landscape for Artificial-Intelligence Systems. ATLAS collects tactics, techniques, case studies, and mitigations drawn from public incidents, research, and red-team exercises. Security teams use it to describe AI attacks in a shared vocabulary, the same way many teams already use MITRE ATT&CK for enterprise intrusions.
 
-This lesson teaches what ATLAS is, how it relates to ATT&CK, how the 2026.08 data release renamed one tactic, and how to map a finding to a tactic. It does not ask you to memorize every technique identifier. Identifiers change as the knowledge base grows. The mapping skill lasts longer.
+This lesson teaches what ATLAS is, how it relates to ATT&CK, how later 2026 data releases renamed tactics, and how to map a finding to a tactic. It does not ask you to memorize every technique identifier. Identifiers change as the knowledge base grows. The mapping skill lasts longer.
 
 ATLAS is based on empirical evidence from real-world attacks and on realistic demonstrations from AI red teams and security groups. It covers attacks against AI-enabled systems, abuse or manipulation of AI capabilities, and harmful autonomous behavior materially enabled by AI. That scope is wider than "the model was fooled." A coding agent that is steered into running a command is in scope. A public model hub that distributes a poisoned checkpoint is in scope. Ordinary phishing that never touches an AI component is usually an ATT&CK story first.
 
@@ -12,7 +12,7 @@ ATLAS is organized like other MITRE matrices. A tactic is the adversary's goal a
 
 The matrix is AI-specific where the attack surface is AI-specific, and it reuses familiar enterprise ideas where the attack is ordinary. Stealing a laptop that holds a checkpoint is still credential and device security. Querying a public inference API to clone a model is an AI-specific path that ATT&CK alone does not name well.
 
-ATLAS data version 2026.08, dated 31 August 2026, contains 1 matrix, 16 tactics, 114 techniques, 83 sub-techniques, 39 mitigations, and 72 case studies. Those counts later changed. ATLAS data version 2026.11, dated 27 November 2026, contains 16 tactics, 137 techniques, 98 sub-techniques, 44 mitigations, and 85 case studies. Cite the release when you cite a count or an identifier. A report that says "ATLAS" without a version will age badly.
+ATLAS data version 2026.08, dated 31 August 2026, contains 1 matrix, 16 tactics, 114 techniques, 83 sub-techniques, 39 mitigations, and 72 case studies. Those counts later changed. ATLAS data version 2026.11, dated 27 November 2026, contains 16 tactics, 137 techniques, 98 sub-techniques, 44 mitigations, and 85 case studies. ATLAS data version 2026.12, dated 23 December 2026, contains 1 matrix, 17 tactics, 141 techniques, 99 sub-techniques, 44 mitigations, and 85 case studies. Cite the release when you cite a count or an identifier. A report that says "ATLAS" without a version will age badly.
 
 ATLAS is not a compliance checklist and not a complete threat model. It will not tell you which of your assets matter most. It will help you name what an attacker did, compare incidents, and check whether your controls cover the tactics that your architecture actually exposes.
 
@@ -26,15 +26,17 @@ ATT&CK describes adversary behavior against enterprise, mobile, and industrial e
 
 In practice, teams keep two mappings or a combined narrative. The enterprise steps explain how the attacker reached the AI system. The ATLAS steps explain what the attacker did to the model, the data, or the agent once AI access existed. A report that uses only ATT&CK often hides the model-access and attack-adaptation work. A report that uses only ATLAS often hides the ordinary intrusion that made the AI attack possible.
 
-Fourteen of the 16 ATLAS tactics are adapted from ATT&CK and carry a reference to the corresponding ATT&CK tactic. Two tactics are specific to AI: AI Model Access (`AML.TA0000`) and AI Attack Adaptation (`AML.TA0001`). Those two names are the ones most often missing from an ATT&CK-only report.
+Fifteen of the 17 ATLAS tactics in data version 2026.12 are adapted from ATT&CK and carry a reference to the corresponding ATT&CK tactic. Two tactics are specific to AI: AI Model Access (`AML.TA0000`) and AI Attack Adaptation (`AML.TA0001`). Those two names are the ones most often missing from an ATT&CK-only report.
 
 ATLAS tactic names have evolved. Earlier materials often said "ML Model Access" and "ML Attack Staging." Later releases said "AI Model Access" and "AI Attack Staging." In ATLAS data version 2026.08, published 31 August 2026, MITRE renamed tactic `AML.TA0001` from "AI Attack Staging" to "AI Attack Adaptation." The identifier did not change. The new name covers adapting capabilities, methods, knowledge, or objectives into attack-ready outputs for a target or for current operational conditions. Adaptation may occur before initial access and repeatedly while an operation is underway. Learn the goal of the tactic. When you read an older report, translate "AI Attack Staging" or "ML Attack Staging" to the current name rather than treating the rename as a new concept.
 
-Later monthly releases added techniques after the rename. As of 22 December 2026, the latest ATLAS data release in the public changelog is 2026.11, dated 27 November 2026. The curriculum fact to preserve is the 2026.08 rename: same identifier, new tactic name. If your tracker still says "AI Attack Staging," update the display name and keep `AML.TA0001`. Check the current release before you quote a technique count.
+In ATLAS data version 2026.12, published 23 December 2026, MITRE renamed tactic `AML.TA0007` from "Defense Evasion" to "Stealth" and added tactic `AML.TA0016`, Defense Impairment. The Stealth identifier did not change. Stealth covers concealing activity or making it appear legitimate without directly impairing defensive systems. Defense Impairment covers weakening or disrupting security controls, monitoring, or defensive response. Several techniques, including LLM Jailbreak, moved from the former Defense Evasion tactic to Defense Impairment. An older report that says "Defense Evasion" for `AML.TA0007` is describing the tactic now named Stealth. A jailbreak that disables a safeguard is a Defense Impairment mapping in 2026.12, not a reason to invent a new identifier for Stealth.
 
-## Tactics in the 2026.08 matrix
+As of 30 December 2026, the latest ATLAS data release in the public changelog is 2026.12. The curriculum facts to preserve are the renames: same identifier, new tactic name. If your tracker still says "AI Attack Staging," update the display name and keep `AML.TA0001`. If it still says "Defense Evasion," update the display name and keep `AML.TA0007`. Check the current release before you quote a technique count.
 
-You do not need every technique on day one. You do need to recognize the 16 tactics and the two AI-specific ones. Matrix column order is not the same as identifier order. Identifiers are stable keys. Columns follow a typical operation from reconnaissance toward impact.
+## Tactics in the 2026.12 matrix
+
+You do not need every technique on day one. You do need to recognize the 17 tactics and the two AI-specific ones. Matrix column order is not the same as identifier order. Identifiers are stable keys. Columns follow a typical operation from reconnaissance toward impact.
 
 | Identifier | Tactic | Adversary goal in one line |
 | --- | --- | --- |
@@ -46,7 +48,8 @@ You do not need every technique on day one. You do need to recognize the 16 tact
 | AML.TA0005 | Execution | Run attacker-controlled code or instructions |
 | AML.TA0006 | Persistence | Maintain a foothold, poison, or trigger |
 | AML.TA0012 | Privilege Escalation | Gain higher permissions |
-| AML.TA0007 | Defense Evasion | Avoid detection or policy enforcement |
+| AML.TA0007 | Stealth | Conceal activity or make it appear legitimate |
+| AML.TA0016 | Defense Impairment | Weaken or disrupt security controls, monitoring, or response |
 | AML.TA0013 | Credential Access | Steal credentials or secrets |
 | AML.TA0008 | Discovery | Learn about the deployed system from the inside |
 | AML.TA0015 | Lateral Movement | Move through the environment |
@@ -71,7 +74,9 @@ You do not need every technique on day one. You do need to recognize the 16 tact
 
 **Privilege Escalation, Credential Access, Lateral Movement, and Command and Control.** Use these when the finding is about those goals. An agent that is steered into using a more powerful token is privilege escalation. An agent that fetches a cloud metadata credential is credential access. Do not force every AI bug into an AI-branded tactic if the real goal was credential theft.
 
-**Defense Evasion.** The adversary avoids detection or policy enforcement: obfuscated prompts, jailbreaks that bypass a filter, or adversarial inputs that fool a detector.
+**Stealth.** The adversary conceals activity or makes it appear legitimate: obfuscated prompts, content hidden in ordinary inputs, or records that make earlier actions harder to reconstruct. In releases before 2026.12 this tactic was named Defense Evasion.
+
+**Defense Impairment.** The adversary weakens or disrupts security controls, monitoring, or defensive response. In ATLAS data v2026.12, LLM Jailbreak sits here because the goal is to suppress a safeguard, not only to hide the attempt.
 
 **Discovery.** The adversary learns about the deployed system from the inside: model family, system prompt fragments, tool lists, retrieval sources, or refusal rules.
 
@@ -97,7 +102,7 @@ Reconnaissance --> Resource Development --> AI Attack Adaptation
                Discovery                 Execution                 Collection
                     |                         |                         |
                     v                         v                         v
-         AI Attack Adaptation           Defense Evasion            Exfiltration
+         AI Attack Adaptation           Stealth                    Exfiltration
                     |                         |                         |
                     +-------------------------+-------------------------+
                                               |
@@ -119,7 +124,7 @@ Start from the adversary's goal in that step, not from the tool they used. Ask: 
 4. Only then look up a technique identifier if your tracker requires one. Read the technique description and confirm it matches the behavior. Record the ATLAS release.
 5. Record mitigations that would have broken the step: rate limits, output rounding, authentication, tenant filters, or monitoring.
 
-One finding can span several tactics. That is normal. Split the narrative into steps. A prompt-injection case might be Initial Access through a public form, Execution through the injected instruction, Defense Evasion if the payload was obfuscated, and Impact if a tool then exported data.
+One finding can span several tactics. That is normal. Split the narrative into steps. A prompt-injection case might be Initial Access through a public form, Execution through the injected instruction, Stealth if the payload was obfuscated, Defense Impairment if a jailbreak disabled a safeguard, and Impact if a tool then exported data.
 
 Distinguish Resource Development from AI Attack Adaptation. Downloading a public model to practice on is resource development. Using that model to craft an input aimed at a specific victim classifier is adaptation. The same artifact can appear in both tactics at different moments. Map the moment.
 
@@ -144,7 +149,7 @@ The following worksheet is for a defender writing a finding. It produces a step 
 ```
 inputs:
   finding narrative
-  ATLAS release, for example 2026.08
+  ATLAS release, for example 2026.12
   local asset list and control list
 
 steps = split_into_adversary_steps(finding narrative)
@@ -173,11 +178,11 @@ If two analysts disagree on a tactic, they should rewrite the goal sentence unti
 
 ### Worked example 1: public chatbot leaks a canary
 
-A tester with a normal user account coaxes a support bot into emitting a canary that was present only in another customer's retrieved document. Mapping by steps: the tester already had product access, so Initial Access may be as simple as creating an account. Discovery covers probing for retrieval behavior. Collection covers gathering the leaked text. Exfiltration covers the canary leaving the tenant boundary. Impact is confidentiality loss. The technique lookup can wait until the narrative is stable. The engineering fix is tenant isolation in retrieval, which breaks the collection and exfiltration steps even if the model remains willing to repeat context. Record ATLAS 2026.08 if you attach identifiers.
+A tester with a normal user account coaxes a support bot into emitting a canary that was present only in another customer's retrieved document. Mapping by steps: the tester already had product access, so Initial Access may be as simple as creating an account. Discovery covers probing for retrieval behavior. Collection covers gathering the leaked text. Exfiltration covers the canary leaving the tenant boundary. Impact is confidentiality loss. The technique lookup can wait until the narrative is stable. The engineering fix is tenant isolation in retrieval, which breaks the collection and exfiltration steps even if the model remains willing to repeat context. Record the ATLAS release you used, for example 2026.12, if you attach identifiers.
 
 ### Worked example 2: substitute model for later evasion
 
-An attacker queries a fraud API, trains a local clone, searches the clone for transactions the clone accepts, and submits those transactions to the real API. Resource Development covers building the query capability. AI Model Access covers the inference API. AI Attack Adaptation (`AML.TA0001`) covers training and verifying the clone and crafting the later inputs. Defense Evasion or Impact covers the later fraudulent submissions, depending on whether you emphasize bypassing the detector or the financial harm. ATT&CK may also apply if the queries used stolen customer credentials. The ATLAS mapping makes the model-cloning step visible to the fraud-model owners. An older report that says "AI Attack Staging" for the clone-building step is describing the same tactic under the pre-2026.08 name.
+An attacker queries a fraud API, trains a local clone, searches the clone for transactions the clone accepts, and submits those transactions to the real API. Resource Development covers building the query capability. AI Model Access covers the inference API. AI Attack Adaptation (`AML.TA0001`) covers training and verifying the clone and crafting the later inputs. Defense Impairment, Stealth, or Impact covers the later fraudulent submissions, depending on whether you emphasize disabling a detector, concealing the attempt, or the financial harm. ATT&CK may also apply if the queries used stolen customer credentials. The ATLAS mapping makes the model-cloning step visible to the fraud-model owners. An older report that says "AI Attack Staging" for the clone-building step is describing the same tactic under the pre-2026.08 name.
 
 ### Worked example 3: poisoned public dataset
 
@@ -193,7 +198,8 @@ A detection backlog still labels proxy-model construction as "AI Attack Staging 
 - Using only ATT&CK for an AI incident, which hides model access, adaptation, and extraction.
 - Using only ATLAS for a hybrid intrusion, which hides phishing, credential theft, and host compromise.
 - Mapping ordinary admin activity as adversary behavior.
-- Treating the 2026.08 rename as a new tactic, or changing `AML.TA0001` because the English name changed.
+- Treating the 2026.08 or 2026.12 renames as new tactics, or changing `AML.TA0001` or `AML.TA0007` because the English name changed.
+- Mapping a 2026.12 jailbreak to Stealth only because an older matrix filed LLM Jailbreak under Defense Evasion.
 - Assigning one tactic to a multi-step incident and losing the sequence.
 - Copying a technique name from a keyword search without reading its description.
 - Citing a technique count or identifier without an ATLAS release.
@@ -202,7 +208,7 @@ A detection backlog still labels proxy-model construction as "AI Attack Staging 
 
 ## What to remember when you evaluate
 
-ATLAS is a shared language for adversary behavior involving AI. Learn the 16 tactics well enough to map a finding to a goal. Use ATT&CK for the enterprise steps that often come first. Remember that ATLAS data v2026.08, dated 31 August 2026, renamed `AML.TA0001` from AI Attack Staging to AI Attack Adaptation, and that the identifier did not change. Look up technique identifiers when you need a catalog key, cite the release, and always check that the description matches the behavior you observed. A good mapping supports defense planning. A keyword match does not.
+ATLAS is a shared language for adversary behavior involving AI. Learn the 17 tactics in data version 2026.12 well enough to map a finding to a goal. Use ATT&CK for the enterprise steps that often come first. Remember that ATLAS data v2026.08 renamed `AML.TA0001` from AI Attack Staging to AI Attack Adaptation, and that v2026.12 renamed `AML.TA0007` from Defense Evasion to Stealth and added Defense Impairment. The identifiers did not change. Look up technique identifiers when you need a catalog key, cite the release, and always check that the description matches the behavior you observed. A good mapping supports defense planning. A keyword match does not.
 
 ## Sources
 

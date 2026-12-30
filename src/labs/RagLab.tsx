@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { FlagPanel, LabFrame, useFlag } from './shared'
+import { FlagPanel, LabFrame } from './shared'
+import { useFlag } from './useFlag'
 
 type Doc = { id: string; title: string; source: 'official' | 'upload'; text: string }
 

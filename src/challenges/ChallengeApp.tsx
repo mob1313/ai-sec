@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { challenges } from '../content/challenges'
-import { useProgress } from '../lib/progress'
+import { useProgress } from '../lib/progress-context'
 
 function Shell({ id, children }: { id: string; children: ReactNode }) {
   const meta = challenges.find((item) => item.id === id)

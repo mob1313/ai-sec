@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { glossary, lessons, levels } from '../content/catalog'
 import { placementLevel, placementQuiz } from '../content/placement'
 import { Quiz } from '../components/Quiz'
-import { useProgress } from '../lib/progress'
+import { useProgress } from '../lib/progress-context'
 
 export function RoadmapPage() {
   const { state } = useProgress()
@@ -128,6 +128,7 @@ export function ExamPage() {
       <p className="lede">Ten questions drawn from this level. Score 80% or higher to pass. You can retry.</p>
       {state.examBest[String(level)] !== undefined && <p className="muted">Best score: {state.examBest[String(level)]}%</p>}
       <Quiz
+        key={level}
         lessonId={`exam-${level}`}
         questions={questions}
         passPercent={80}

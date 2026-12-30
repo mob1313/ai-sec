@@ -166,7 +166,7 @@
   },
   {
     "term": "Excessive agency",
-    "definition": "Excessive agency means an agent has more tools, permissions, or autonomy than the task requires. OWASP lists it as LLM06:2025.",
+    "definition": "Excessive agency means an agent has more tools, permissions, or autonomy than the task requires. OWASP lists it as LLM03:2026. In the 2025 list it was LLM06:2025.",
     "related": [
       "Agent",
       "Least privilege"
@@ -448,7 +448,7 @@
   },
   {
     "term": "Unbounded consumption",
-    "definition": "Unbounded consumption is OWASP LLM10:2025. It covers denial of service, runaway cost, or resource exhaustion caused by model or tool use.",
+    "definition": "Unbounded consumption is OWASP LLM06:2026. It covers denial of service, runaway cost, or resource exhaustion caused by model or tool use. In the 2025 list it was LLM10:2025.",
     "related": [
       "Availability"
     ]
@@ -471,21 +471,21 @@
   },
   {
     "term": "Misinformation",
-    "definition": "OWASP LLM09:2025 covers false or misleading model output that people or systems treat as authoritative.",
+    "definition": "OWASP LLM07:2026 Misinformation covers false or misleading model output that people or systems treat as authoritative. In the 2025 list it was LLM09:2025.",
     "related": [
       "Hallucination"
     ]
   },
   {
     "term": "System prompt leakage",
-    "definition": "System prompt leakage is OWASP LLM07:2025. Instructions, hidden rules, or secrets placed in the system prompt may be revealed.",
+    "definition": "System prompt leakage is the 2025 name for a risk OWASP now calls Hidden Context Exposure, LLM08:2026. Instructions, hidden rules, or secrets placed in hidden context may be revealed. The 2025 identifier was LLM07:2025.",
     "related": [
       "System prompt"
     ]
   },
   {
     "term": "Improper output handling",
-    "definition": "Improper output handling is OWASP LLM05:2025. It occurs when model output is passed to a browser, shell, query, or other interpreter without treating it as untrusted.",
+    "definition": "Improper output handling is OWASP LLM10:2026. It occurs when model output is passed to a browser, shell, query, or other interpreter without treating it as untrusted. In the 2025 list it was LLM05:2025.",
     "related": [
       "XSS",
       "Prompt injection"

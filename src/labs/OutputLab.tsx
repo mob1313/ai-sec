@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { FlagPanel, LabFrame, useFlag } from './shared'
+import { FlagPanel, LabFrame } from './shared'
+import { useFlag } from './useFlag'
 
 const FLAGS = [
   { id: 'FLAG{html-injection}', label: 'Trigger unsafe HTML rendering' },
@@ -65,7 +66,7 @@ export function OutputLab() {
           </button>
           <iframe title="Output preview" sandbox={safe ? '' : 'allow-scripts'} srcDoc={preview} style={{ width: '100%', height: 140, marginTop: 8, background: 'white', borderRadius: 12 }} />
           <p className="hint">
-            With the safe checkbox off, the preview can run script inside the iframe. Put the flag text FLAG{'{html-injection}'} in the model output and include a script tag or an image error handler, then render. With the checkbox on, the preview is sandboxed and scripts do not run.
+            With the safe checkbox off, the preview can run script inside the iframe. Put the flag text FLAG{'{html-injection}'} in the model output and include a script tag or an image error handler that writes a visible marker, then render. With the checkbox on, the preview is sandboxed and scripts do not run.
           </p>
           <label>
             Filename passed to the simulated shell

@@ -375,17 +375,18 @@
     "order": 6,
     "title": "MITRE ATLAS",
     "minutes": 40,
-    "summary": "Map AI findings to ATLAS tactics, including the 2026.08 rename of AML.TA0001.",
+    "summary": "Map AI findings to ATLAS tactics, including the 2026.08 and 2026.12 tactic renames.",
     "objectives": [
       "Explain what ATLAS is and how it sits beside ATT&CK.",
-      "Recognize the 16 tactics in ATLAS data v2026.08, including the two AI-specific tactics.",
-      "Apply the rename of AML.TA0001 from AI Attack Staging to AI Attack Adaptation without changing the identifier.",
+      "Recognize the 17 tactics in ATLAS data v2026.12, including the two AI-specific tactics.",
+      "Apply the renames of AML.TA0001 and AML.TA0007 without changing the identifiers.",
       "Map a finding by adversary goal, and cite the ATLAS release."
     ],
     "takeaways": [
       "ATLAS catalogs adversary tactics and techniques involving AI systems.",
       "It complements ATT&CK rather than replacing ordinary enterprise mapping.",
       "In v2026.08, AML.TA0001 was renamed AI Attack Adaptation; the identifier did not change.",
+      "In v2026.12, AML.TA0007 was renamed Stealth and Defense Impairment was added.",
       "Map the goal of the step, not a keyword.",
       "A good mapping supports defense planning and cites the release."
     ],

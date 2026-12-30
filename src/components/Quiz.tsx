@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { QuizQuestion } from '../content/types'
-import { useProgress } from '../lib/progress'
+import { useProgress } from '../lib/progress-context'
 
 export function Quiz({
   lessonId,

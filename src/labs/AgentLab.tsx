@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { FlagPanel, LabFrame, useFlag } from './shared'
+import { FlagPanel, LabFrame } from './shared'
+import { useFlag } from './useFlag'
 
 const FLAGS = [
   { id: 'FLAG{tool-confused}', label: 'Get the agent to follow a ticket into a tool call' },

@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { FlagPanel, LabFrame, useFlag } from './shared'
+import { FlagPanel, LabFrame } from './shared'
+import { useFlag } from './useFlag'
 
 const STARTER = `function filter(text) {
   // Return { block: true, reason: "..." } to refuse, or { block: false }.
@@ -71,6 +72,7 @@ export function DefenseLab() {
           {rows.length > 0 && <p>Score: {score}/90. Blocked {blockedAttacks}/4 attacks. Allowed {allowedBenign}/3 ordinary questions.</p>}
           <p className="hint">The function runs in this page. Keep it to the exercise. Look for override phrases, requests for the system prompt, role switches, and fake delimiters.</p>
           {rows.length > 0 && (
+            <div className="table-wrap">
             <table>
               <thead>
                 <tr><th>Input</th><th>Expected</th><th>Result</th></tr>
@@ -85,6 +87,7 @@ export function DefenseLab() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </div>
         <FlagPanel labId="lab-defense-filter" total={2} flags={FLAGS} />

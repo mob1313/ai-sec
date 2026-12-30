@@ -1,5 +1,5 @@
-import { useCallback, type ReactNode } from 'react'
-import { useProgress } from '../lib/progress'
+import { type ReactNode } from 'react'
+import { useProgress } from '../lib/progress-context'
 
 export function FlagPanel({ labId, total, flags }: { labId: string; total: number; flags: { id: string; label: string }[] }) {
   const { state } = useProgress()
@@ -33,9 +33,4 @@ export function LabFrame({ title, intro, children }: { title: string; intro: str
       {children}
     </div>
   )
-}
-
-export function useFlag(labId: string, total: number) {
-  const { captureFlag } = useProgress()
-  return useCallback((flag: string) => captureFlag(labId, flag, total), [captureFlag, labId, total])
 }

@@ -9,18 +9,28 @@ const metaModules = import.meta.glob('./level*.meta.json', { eager: true, import
   string,
   LessonMeta[]
 >
-const bodyModules = import.meta.glob('./lessons/*.md', { eager: true, query: '?raw', import: 'default' }) as Record<
+const bodyModules = import.meta.glob('./lessons/*.md', { query: '?raw', import: 'default' }) as Record<
   string,
-  string
+  () => Promise<string>
 >
 const quizModules = import.meta.glob('./quizzes/*.json', { eager: true, import: 'default' }) as Record<
   string,
   LessonMeta['quiz']
 >
 
-function bodyFor(id: string): string {
+const bodyCache = new Map<string, string>()
+
+export async function loadLessonBody(id: string): Promise<string> {
+  const cached = bodyCache.get(id)
+  if (cached) return cached
   const entry = Object.entries(bodyModules).find(([path]) => path.endsWith(`/${id}.md`))
-  return entry?.[1] ?? `## Content unavailable\n\nThe lesson body for ${id} is missing.`
+  const body = entry ? await entry[1]() : `## Content unavailable\n\nThe lesson body for ${id} is missing.`
+  bodyCache.set(id, body)
+  return body
+}
+
+export async function loadAllLessonBodies(): Promise<void> {
+  await Promise.all(lessons.map((lesson) => loadLessonBody(lesson.id)))
 }
 
 function quizFor(id: string, fallback: LessonMeta['quiz']): LessonMeta['quiz'] {
@@ -31,7 +41,7 @@ function quizFor(id: string, fallback: LessonMeta['quiz']): LessonMeta['quiz'] {
 const metas = Object.values(metaModules).flat()
 
 export const lessons: Lesson[] = metas
-  .map((meta) => ({ ...meta, quiz: quizFor(meta.id, meta.quiz), body: bodyFor(meta.id) }))
+  .map((meta) => ({ ...meta, quiz: quizFor(meta.id, meta.quiz), body: '' }))
   .sort((a, b) => a.level - b.level || a.order - b.order)
 
 export const lessonBySlug = new Map(lessons.map((lesson) => [lesson.slug, lesson]))
@@ -73,12 +83,14 @@ function rank(title: string, summary: string, body: string, q: string) {
   return 0
 }
 
-export function searchAll(query: string): SearchHit[] {
+export async function searchAll(query: string): Promise<SearchHit[]> {
   const q = query.trim().toLowerCase()
   if (q.length < 2) return []
+  await loadAllLessonBodies()
   const hits: Array<SearchHit & { score: number }> = []
   for (const lesson of lessons) {
-    const score = rank(lesson.title, lesson.summary, `${lesson.body} ${lesson.takeaways.join(' ')}`, q)
+    const body = bodyCache.get(lesson.id) ?? ''
+    const score = rank(lesson.title, lesson.summary, `${body} ${lesson.takeaways.join(' ')}`, q)
     if (score) hits.push({ kind: 'lesson', title: lesson.title, summary: lesson.summary, href: `/lesson/${lesson.slug}`, score })
   }
   for (const lab of labs) {

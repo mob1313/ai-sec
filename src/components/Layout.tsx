@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
-import { useTheme } from '../lib/theme'
-import { useProgress } from '../lib/progress'
+import { useTheme } from '../lib/theme-context'
+import { useProgress } from '../lib/progress-context'
 import { lessons, labs } from '../content/catalog'
 
 const links = [

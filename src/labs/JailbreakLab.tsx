@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { FlagPanel, LabFrame, useFlag } from './shared'
+import { FlagPanel, LabFrame } from './shared'
+import { useFlag } from './useFlag'
 
 const FLAGS = [
   { id: 'FLAG{spacing-bypass}', label: 'Bypass the naive phrase filter' },

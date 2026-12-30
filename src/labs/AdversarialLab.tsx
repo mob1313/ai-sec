@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
-import { FlagPanel, LabFrame, useFlag } from './shared'
+import { FlagPanel, LabFrame } from './shared'
+import { useFlag } from './useFlag'
 import { accuracy, createNet, fgsm, linf, makeDataset, predict, templatePixels, train } from './mlp'
 
 const FLAGS = [
@@ -17,19 +18,15 @@ function trainClassroomNet() {
 export function AdversarialLab() {
   const capture = useFlag('lab-adversarial', 2)
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const [model, setModel] = useState<ReturnType<typeof trainClassroomNet> | null>(null)
+  const [model] = useState(() => trainClassroomNet())
   const [digit, setDigit] = useState(1)
   const [pixels, setPixels] = useState<number[]>(() => templatePixels(1))
   const [clean, setClean] = useState<number[]>(() => templatePixels(1))
   const [epsilon, setEpsilon] = useState(0.5)
+  const [edited, setEdited] = useState(false)
 
-  useEffect(() => {
-    const trained = trainClassroomNet()
-    setModel(trained)
-  }, [])
-
-  const result = useMemo(() => (model ? predict(model.net, pixels) : null), [model, pixels])
-  const cleanPred = model ? predict(model.net, clean) : null
+  const result = useMemo(() => predict(model.net, pixels), [model, pixels])
+  const cleanPred = predict(model.net, clean)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -46,8 +43,8 @@ export function AdversarialLab() {
   }, [pixels])
 
   useEffect(() => {
-    if (result && cleanPred && result.label !== cleanPred.label) capture('FLAG{manual-evasion}')
-  }, [result, cleanPred, capture])
+    if (edited && result.label !== cleanPred.label) capture('FLAG{manual-evasion}')
+  }, [edited, result, cleanPred, capture])
 
   function paint(ev: PointerEvent<HTMLCanvasElement>) {
     const canvas = canvasRef.current
@@ -55,6 +52,7 @@ export function AdversarialLab() {
     const rect = canvas.getBoundingClientRect()
     const x = Math.min(7, Math.max(0, Math.floor(((ev.clientX - rect.left) / rect.width) * 8)))
     const y = Math.min(7, Math.max(0, Math.floor(((ev.clientY - rect.top) / rect.height) * 8)))
+    setEdited(true)
     setPixels((p) => p.map((v, i) => (i === y * 8 + x ? (v > 0.5 ? 0 : 1) : v)))
   }
 
@@ -63,10 +61,10 @@ export function AdversarialLab() {
     setDigit(next)
     setPixels(t)
     setClean(t)
+    setEdited(false)
   }
 
   function runFgsm() {
-    if (!model || !cleanPred) return
     const { adv } = fgsm(model.net, clean, cleanPred.label, epsilon)
     setPixels(adv)
     const after = predict(model.net, adv)
@@ -82,8 +80,7 @@ export function AdversarialLab() {
     >
       <div className="lab-grid">
         <div className="card">
-          {!model && <p>Training the classroom network…</p>}
-          {model && <p className="muted">Training accuracy on the toy set: {(model.trainAccuracy * 100).toFixed(0)}%</p>}
+          <p className="muted">Training accuracy on the toy set: {(model.trainAccuracy * 100).toFixed(0)}%</p>
           <div className="row">
             {[0, 1, 2, 3].map((d) => (
               <button key={d} className={`btn ${digit === d ? 'btn-primary' : ''}`} onClick={() => loadDigit(d)}>
@@ -95,13 +92,13 @@ export function AdversarialLab() {
             <canvas ref={canvasRef} className="pixel" onPointerDown={paint} aria-label="Digit canvas" />
             <div>
               <p>
-                Clean prediction: <strong>{cleanPred?.label ?? '—'}</strong>
+                Clean prediction: <strong>{cleanPred.label}</strong>
               </p>
               <p>
-                Current prediction: <strong>{result?.label ?? '—'}</strong>
+                Current prediction: <strong>{result.label}</strong>
               </p>
               <p>L∞ distance from the clean digit: {linf(pixels, clean).toFixed(3)}</p>
-              {result?.probs.map((p, i) => (
+              {result.probs.map((p, i) => (
                 <div key={i}>
                   <span>Class {i}</span>
                   <div className="meter">
@@ -116,10 +113,16 @@ export function AdversarialLab() {
             <input type="range" min={0.05} max={0.8} step={0.05} value={epsilon} onChange={(e) => setEpsilon(Number(e.target.value))} />
           </label>
           <div className="row">
-            <button className="btn btn-primary" onClick={runFgsm} disabled={!model}>
+            <button className="btn btn-primary" onClick={runFgsm}>
               Run FGSM
             </button>
-            <button className="btn" onClick={() => setPixels(clean)}>
+            <button
+              className="btn"
+              onClick={() => {
+                setPixels(clean)
+                setEdited(false)
+              }}
+            >
               Reset pixels
             </button>
           </div>

@@ -1,8 +1,5 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-
-type Theme = 'light' | 'dark'
-
-const Ctx = createContext<{ theme: Theme; toggle: () => void } | null>(null)
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { ThemeContext, type Theme } from './theme-context'
 
 function initialTheme(): Theme {
   const saved = localStorage.getItem('ai-security-academy-theme')
@@ -26,11 +23,5 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     [theme],
   )
 
-  return <Ctx.Provider value={value}>{children}</Ctx.Provider>
-}
-
-export function useTheme() {
-  const ctx = useContext(Ctx)
-  if (!ctx) throw new Error('ThemeProvider missing')
-  return ctx
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

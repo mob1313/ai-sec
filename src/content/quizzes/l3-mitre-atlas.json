@@ -81,6 +81,6 @@
       "Because tactics have no identifiers"
     ],
     "answer": 1,
-    "explanation": "ATLAS data v2026.08 had 16 tactics, 114 techniques, and 72 case studies. Later releases can add techniques. Cite the release so the mapping stays interpretable."
+    "explanation": "ATLAS data v2026.08 had 16 tactics, 114 techniques, and 72 case studies. Data v2026.12, dated 23 December 2026, has 17 tactics. Cite the release so the mapping stays interpretable."
   }
 ]

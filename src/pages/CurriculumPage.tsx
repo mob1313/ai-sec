@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { lessons, levels } from '../content/catalog'
-import { useProgress } from '../lib/progress'
+import { useProgress } from '../lib/progress-context'
 
 export function CurriculumPage() {
   const { state } = useProgress()

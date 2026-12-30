@@ -263,7 +263,7 @@
           "A slow retriever"
         ],
         "answer": 1,
-        "explanation": "OWASP LLM06 is about capability and permission, not just wording."
+        "explanation": "OWASP LLM03:2026 is about capability and permission, not just wording. In 2025 the same risk was LLM06:2025."
       },
       {
         "id": "q2",

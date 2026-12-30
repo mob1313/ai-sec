@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { labs } from '../content/catalog'
-import { useProgress } from '../lib/progress'
+import { useProgress } from '../lib/progress-context'
 import { PromptInjectionLab } from '../labs/PromptInjectionLab'
 import { JailbreakLab } from '../labs/JailbreakLab'
 import { LeakageLab } from '../labs/LeakageLab'

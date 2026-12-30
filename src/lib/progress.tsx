@@ -1,33 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import {
+  ProgressContext,
+  type CardState,
+  type ProgressApi,
+  type ProgressState,
+} from './progress-context'
 
 const KEY = 'ai-security-academy-progress-v1'
-
-export type CardState = {
-  ease: number
-  interval: number
-  due: number
-  reps: number
-}
-
-export type ChallengeScore = {
-  solved: boolean
-  score: number
-  hints: number
-}
-
-export type ProgressState = {
-  name: string
-  completedLessons: string[]
-  quizBest: Record<string, number>
-  completedLabs: string[]
-  flags: Record<string, string[]>
-  lastLesson: string | null
-  notes: Record<string, string>
-  placementLevel: number | null
-  examBest: Record<string, number>
-  cards: Record<string, CardState>
-  challenges: Record<string, ChallengeScore>
-}
 
 const empty: ProgressState = {
   name: '',
@@ -61,23 +40,6 @@ function load(): ProgressState {
     return empty
   }
 }
-
-type ProgressApi = {
-  state: ProgressState
-  setName: (name: string) => void
-  recordQuiz: (lessonId: string, percent: number) => void
-  completeLesson: (lessonId: string) => void
-  visitLesson: (lessonId: string) => void
-  captureFlag: (labId: string, flag: string, total: number) => void
-  setNote: (lessonId: string, note: string) => void
-  setPlacement: (level: number) => void
-  recordExam: (level: number, percent: number) => void
-  reviewCard: (term: string, grade: 'again' | 'hard' | 'good' | 'easy') => void
-  recordChallenge: (id: string, score: number, hints: number) => void
-  reset: () => void
-}
-
-const Ctx = createContext<ProgressApi | null>(null)
 
 function nextCard(prev: CardState | undefined, grade: 'again' | 'hard' | 'good' | 'easy'): CardState {
   const ease = prev?.ease ?? 2.5
@@ -174,11 +136,5 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [state, setName, recordQuiz, completeLesson, visitLesson, captureFlag, setNote, setPlacement, recordExam, reviewCard, recordChallenge, reset],
   )
 
-  return <Ctx.Provider value={api}>{children}</Ctx.Provider>
-}
-
-export function useProgress() {
-  const ctx = useContext(Ctx)
-  if (!ctx) throw new Error('ProgressProvider missing')
-  return ctx
+  return <ProgressContext.Provider value={api}>{children}</ProgressContext.Provider>
 }

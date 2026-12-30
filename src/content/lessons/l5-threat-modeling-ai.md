@@ -35,7 +35,7 @@ Level 0 introduced threat modeling with assets, attackers, and controls. This le
 - **Denial of service:** unbounded token use, recursive agent loops, or a review queue flooded by generated tickets.
 - **Elevation of privilege:** an agent uses a service account to do what the caller could not do.
 
-MITRE ATLAS helps name AI-specific steps after the abuse case is written. It does not replace the asset list. As of ATLAS data v2026.11, published 27 November 2026, the knowledge base contains 16 tactics. Cite the release you used. See [MITRE ATLAS](https://atlas.mitre.org/).
+MITRE ATLAS helps name AI-specific steps after the abuse case is written. It does not replace the asset list. As of ATLAS data v2026.12, published 23 December 2026, the knowledge base contains 17 tactics. Cite the release you used. See [MITRE ATLAS](https://atlas.mitre.org/).
 
 ## Enforced versus requested
 

@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { challenges } from '../content/challenges'
 import { ChallengeApp } from '../challenges/ChallengeApp'
-import { useProgress } from '../lib/progress'
+import { useProgress } from '../lib/progress-context'
 
 export function ChallengesPage() {
   const { state } = useProgress()
@@ -59,20 +59,22 @@ export function ScoreboardPage() {
         <input type="text" value={state.name} onChange={(e) => setName(e.target.value)} />
       </label>
       <p><strong>{state.name || 'Learner'}</strong> · {total} points</p>
-      <table>
-        <thead>
-          <tr><th>Challenge</th><th>Difficulty</th><th>Score</th></tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.id}>
-              <td><Link to={`/challenges/${row.id}`}>{row.title}</Link></td>
-              <td>{row.difficulty}</td>
-              <td>{row.solved ? row.score : '—'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Challenge</th><th>Difficulty</th><th>Score</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.id}>
+                <td><Link to={`/challenges/${row.id}`}>{row.title}</Link></td>
+                <td>{row.difficulty}</td>
+                <td>{row.solved ? row.score : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }

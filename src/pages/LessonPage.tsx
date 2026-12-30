@@ -1,18 +1,38 @@
 import { Link, useParams } from 'react-router-dom'
-import { lessonBySlug, lessons, labs } from '../content/catalog'
+import { lessonBySlug, lessons, labs, loadLessonBody } from '../content/catalog'
 import { Markdown } from '../lib/markdown'
 import { Quiz } from '../components/Quiz'
-import { useProgress } from '../lib/progress'
-import { useEffect } from 'react'
+import { useProgress } from '../lib/progress-context'
+import { useEffect, useState } from 'react'
 
 export function LessonPage() {
   const { slug } = useParams()
   const lesson = slug ? lessonBySlug.get(slug) : undefined
   const { visitLesson, state, setNote } = useProgress()
+  const [loaded, setLoaded] = useState<{ id: string; body: string; error: boolean } | null>(null)
 
   useEffect(() => {
     if (lesson) visitLesson(lesson.id)
   }, [lesson, visitLesson])
+
+  useEffect(() => {
+    if (!lesson) return
+    let live = true
+    loadLessonBody(lesson.id)
+      .then((text) => {
+        if (live) setLoaded({ id: lesson.id, body: text, error: false })
+      })
+      .catch(() => {
+        if (live) setLoaded({ id: lesson.id, body: '', error: true })
+      })
+    return () => {
+      live = false
+    }
+  }, [lesson])
+
+  const bodyReady = Boolean(lesson && loaded?.id === lesson.id)
+  const body = bodyReady ? loaded?.body ?? '' : ''
+  const bodyError = bodyReady && Boolean(loaded?.error)
 
   if (!lesson) {
     return (
@@ -58,7 +78,9 @@ export function LessonPage() {
               ))}
             </ul>
           </div>
-          <Markdown source={lesson.body.replace(/^# .+\n+/, '')} />
+          {bodyError ? <p>This lesson could not be loaded. Refresh the page and try again.</p> : null}
+          {!body && !bodyError ? <p className="muted">Loading lesson…</p> : null}
+          {body ? <Markdown source={body.replace(/^# .+\n+/, '')} /> : null}
           <div className="card takeaways">
             <h2>Key takeaways</h2>
             <ul>

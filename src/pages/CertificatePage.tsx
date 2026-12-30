@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { labs, lessons, levels } from '../content/catalog'
-import { useProgress } from '../lib/progress'
+import { useProgress } from '../lib/progress-context'
 
 const CHECKS = [
   'I completed a written threat model for one capstone option in the Level 4 brief.',
